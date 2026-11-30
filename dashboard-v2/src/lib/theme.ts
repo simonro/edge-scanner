@@ -1,8 +1,41 @@
-export type ThemeName = 'navy' | 'daylight'
+export type ThemeName = 'navy' | 'graphite' | 'midnight' | 'carbon' | 'contrast' | 'daylight' | 'paper'
 export const THEMES: { key: ThemeName; label: string; short: string }[] = [
   { key: 'navy', label: 'Navy (dark)', short: '\u263E' },
+  { key: 'graphite', label: 'Graphite (dark)', short: '\u263E' },
+  { key: 'midnight', label: 'Midnight (dark)', short: '\u263E' },
+  { key: 'carbon', label: 'Carbon (dark)', short: '\u263E' },
+  { key: 'contrast', label: 'High contrast (dark)', short: '\u25D0' },
   { key: 'daylight', label: 'Daylight (light)', short: '\u2600' },
+  { key: 'paper', label: 'Paper (light)', short: '\u2600' },
 ]
+export const isTheme = (t: unknown): t is ThemeName => THEMES.some(x => x.key === t)
+
+/** Style = type, density and how a row is drawn. Independent of the color theme.
+ *  classic: the original look. tape: condensed type, L/S chips, RVOL bars, older
+ *  alerts fade. ledger: two-line rows (setup over trigger), calm chips. */
+export type StyleName = 'classic' | 'tape' | 'ledger'
+export const STYLES: { key: StyleName; label: string; hint: string }[] = [
+  { key: 'classic', label: 'Classic', hint: 'The original look' },
+  { key: 'tape', label: 'Tape', hint: 'Condensed and dense, bigger letters' },
+  { key: 'ledger', label: 'Ledger', hint: 'Two-line rows, calmer' },
+]
+export const isStyle = (s: unknown): s is StyleName => STYLES.some(x => x.key === s)
+const STYLE_KEY = 'scanner-v2-style'
+export const STYLE_EVENT = 'scanner-style'
+export function readStyle(): StyleName {
+  try {
+    const s = localStorage.getItem(STYLE_KEY)
+    if (isStyle(s)) return s
+  } catch { /* ignore */ }
+  return 'classic'
+}
+export function applyStyle(s: StyleName) {
+  document.documentElement.setAttribute('data-style', s)
+  try { localStorage.setItem(STYLE_KEY, s) } catch { /* ignore */ }
+  window.dispatchEvent(new CustomEvent(STYLE_EVENT, { detail: s }))
+}
+/** Default table row height per style (a window may pass its own). */
+export const STYLE_ROW_H: Record<StyleName, number> = { classic: 24, tape: 28, ledger: 30 }
 // V2 keeps its own key: V1 reads 'scanner-theme' and only knows graphite / warm / daylight.
 const KEY = 'scanner-v2-theme'
 export const THEME_EVENT = 'scanner-theme'
@@ -10,7 +43,7 @@ export const THEME_EVENT = 'scanner-theme'
 export function readTheme(): ThemeName {
   try {
     const t = localStorage.getItem(KEY)
-    if (t === 'navy' || t === 'daylight') return t
+    if (isTheme(t)) return t
   } catch { /* ignore */ }
   return 'navy'
 }

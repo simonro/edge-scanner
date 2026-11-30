@@ -39,6 +39,17 @@ const condNum = (a: Alert, k: string): number | null => {
 }
 
 // plain helper (not a component) so this file stays fast-refresh friendly
+/** What fired, in words: shared by the Trigger column and the Ledger style's second line. */
+export const triggerText = (a: Alert): string =>
+  (a.custom ? (a.trigger_note || a.trigger_label || a.entry_trigger) : (a.entry_trigger?.replace(/_/g, ' ') ?? a.trigger)) ?? ''
+const rvolOf = (a: Alert): number | null => ctxNum(a, 'rvol') ?? a.rvol ?? condNum(a, 'rvol')
+/** RVOL with a small bar (drawn by the Tape style only) and a hot mark at 3x and up. */
+const rvolCell = (a: Alert): ReactNode => {
+  const v = rvolOf(a)
+  if (v == null) return DASH
+  return <span className={`rv${v >= 3 ? ' hot' : ''}`}><i className="rv-bar"><i style={{ width: `${Math.min(100, (v / 5) * 100)}%` }} /></i>{fmtX(v)}</span>
+}
+
 const pct = (v: number | null, d = 2): ReactNode =>
   v == null ? DASH : <span className={v > 0 ? 'up' : v < 0 ? 'down' : ''}>{fmtPct(v, d)}</span>
 
@@ -48,11 +59,11 @@ export const SCANNER_COLUMNS: Record<string, Column<Alert>> = {
   symbol: { id: 'symbol', label: 'Symbol', width: '96px', cell: a => <span className="row" style={{ gap: 4 }}><span className="sym">{a.symbol}</span><SymbolActions symbol={a.symbol} /></span>, sortValue: a => a.symbol },
   dir: { id: 'dir', label: 'Side', width: '68px', cell: a => <DirBadge dir={a.direction} />, sortValue: a => a.direction },
   price: { id: 'price', label: 'Price', width: '64px', num: true, cell: a => fmtPrice(a.price), sortValue: a => a.price },
-  setup: { id: 'setup', label: 'Setup', width: 'minmax(150px, 2fr)', cell: a => <SetupBadge setup={a.setup} label={a.setup_label} color={a.setup_color} fallback={feedSetupName(a)} />, sortValue: a => a.setup_label ?? a.setup ?? feedSetupName(a) ?? '' },
+  setup: { id: 'setup', label: 'Setup', width: 'minmax(150px, 2fr)', cell: a => <span className="setup-cell"><SetupBadge setup={a.setup} label={a.setup_label} color={a.setup_color} fallback={feedSetupName(a)} /><span className="setup-sub" title={a.trigger_note ?? undefined}>{triggerText(a)}</span></span>, sortValue: a => a.setup_label ?? a.setup ?? feedSetupName(a) ?? '' },
   tier: { id: 'tier', label: 'Tier', width: '40px', num: true, cell: a => (a.tier == null ? DASH : String(a.tier)), sortValue: a => a.tier ?? null },
-  trigger: { id: 'trigger', label: 'Trigger', width: 'minmax(90px, 1.2fr)', cell: a => <span className="dim ellipsis" title={a.trigger_note ?? undefined}>{a.custom ? (a.trigger_note || a.trigger_label || a.entry_trigger) : (a.entry_trigger?.replace(/_/g, ' ') ?? a.trigger)}</span>, sortValue: a => a.trigger },
+  trigger: { id: 'trigger', label: 'Trigger', width: 'minmax(90px, 1.2fr)', cell: a => <span className="dim ellipsis" title={a.trigger_note ?? undefined}>{triggerText(a)}</span>, sortValue: a => a.trigger },
   score: { id: 'score', label: 'Score', width: '48px', num: true, cell: a => <b>{a.score}</b>, sortValue: a => a.score },
-  rvol: { id: 'rvol', label: 'RVOL', width: '54px', num: true, cell: a => fmtX(ctxNum(a, 'rvol') ?? a.rvol ?? condNum(a, 'rvol')), sortValue: a => ctxNum(a, 'rvol') ?? a.rvol ?? condNum(a, 'rvol') },
+  rvol: { id: 'rvol', label: 'RVOL', width: '54px', num: true, cell: rvolCell, sortValue: rvolOf },
   gap: { id: 'gap', label: 'Gap', width: '58px', num: true, cell: a => pct(ctxNum(a, 'gap_pct'), 1), sortValue: a => ctxNum(a, 'gap_pct') },
   rs: { id: 'rs', label: 'RS', width: '58px', num: true, cell: a => pct(ctxNum(a, 'rs_vs_spy_pct')), sortValue: a => ctxNum(a, 'rs_vs_spy_pct') },
   rrs: { id: 'rrs', label: 'RRS', width: '50px', num: true, cell: a => fmtNum(condNum(a, 'rrs_d1'), 1), sortValue: a => condNum(a, 'rrs_d1') },

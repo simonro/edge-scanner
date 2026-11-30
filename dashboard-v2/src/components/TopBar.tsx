@@ -4,7 +4,7 @@ import { useSettings } from '../stores/settingsStore'
 import { useFeeds, visibleSources, SOURCE_LABEL, SOURCE_SHORT } from '../stores/feedsStore'
 import { useCapabilities } from '../stores/capabilitiesStore'
 import type { ClockInfo, WindowType } from '../types'
-import { THEMES } from '../lib/theme'
+import { STYLES, THEMES } from '../lib/theme'
 import { nowET } from '../lib/time'
 import { audioReady, unlockAudio, playTone } from '../lib/audio'
 import { usePoll } from '../lib/usePoll'
@@ -152,16 +152,25 @@ function MoreMenu() {
   const activeId = useScreens(s => s.activeId)
   const theme = useSettings(s => s.theme)
   const setTheme = useSettings(s => s.setTheme)
+  const style = useSettings(s => s.style)
+  const setStyle = useSettings(s => s.setStyle)
   const setMenuHidden = useSettings(s => s.setMenuHidden)
   const close = () => setOpen(false)
   return (
     <div style={{ position: 'relative' }}>
-      <button className={`btn icon${open ? ' on' : ''}`} title="More: save layout, theme, hide this bar, fullscreen" aria-label="More" onClick={() => setOpen(o => !o)}>⋯</button>
+      <button className={`btn icon${open ? ' on' : ''}`} title="More: save layout, style, theme, hide this bar, fullscreen" aria-label="More" onClick={() => setOpen(o => !o)}>⋯</button>
       <Menu open={open} onClose={close} right style={{ minWidth: 220 }}>
         <MenuItem icon="💾" disabled={!activeId} onClick={() => {
           close(); if (!activeId) return
           const n = prompt('Save layout as', ''); if (n && n.trim()) useScreens.getState().duplicateScreen(activeId, n)
         }}>Save layout as new screen…</MenuItem>
+        <MenuSep />
+        <MenuHead>Style</MenuHead>
+        {STYLES.map(st => (
+          <MenuItem key={st.key} icon={st.key === 'classic' ? '\u25A4' : st.key === 'tape' ? '\u2261' : '\u2630'} on={style === st.key} onClick={() => { setStyle(st.key); close() }}>
+            {st.label} <span className="faint">{st.hint}</span>
+          </MenuItem>
+        ))}
         <MenuSep />
         <MenuHead>Theme</MenuHead>
         {THEMES.map(th => (

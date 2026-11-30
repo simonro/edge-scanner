@@ -1,5 +1,6 @@
 import type { Alert } from '../types'
 import { useSetups, systemTone } from '../stores/setupsStore'
+import { useSettings } from '../stores/settingsStore'
 
 /** Built-in setups are named and toned from the backend's setup list (by
  *  direction); custom setups use the color chosen in Config > Setups and their
@@ -12,13 +13,22 @@ export function SetupBadge({ setup, label, color, fallback }: { setup: string | 
   if (!setup) return fallback ? <span className="badge muted ellipsis" title={fallback}>{fallback}</span> : null
   if (custom || setup.startsWith('cs_')) {
     const c = color ?? custom?.color ?? 'var(--accent)'
-    return <span className="badge custom" style={{ color: c, borderColor: c }} title={setup}>{label ?? custom?.name ?? setup}</span>
+    // The dot and the inner span let the Tape and Ledger styles redraw the badge in CSS
+    // (colored text, or a color dot beside neutral text) without touching this markup.
+    return <span className="badge custom" style={{ color: c, borderColor: c }} title={setup}><i className="badge-dot" /><span className="badge-t">{label ?? custom?.name ?? setup}</span></span>
   }
   return <span className={`badge sys-${systemTone(sys?.direction)}`} title={setup}>{sys?.name ?? label ?? setup}</span>
 }
 
 export function DirBadge({ dir }: { dir: Alert['direction'] }) {
-  // Arrow + word + color: direction never depends on hue alone.
+  // Arrow + word + color, or a lettered chip: direction never depends on hue alone.
+  const style = useSettings(s => s.style)
+  if (style === 'tape') {
+    return <span className={`dir-chip ${dir}`} title={dir === 'long' ? 'Long' : dir === 'short' ? 'Short' : 'No side'}>{dir === 'long' ? 'L' : dir === 'short' ? 'S' : '\u00B7'}</span>
+  }
+  if (style === 'ledger') {
+    return <span className={`badge ${dir}`}>{dir === 'long' ? '▲ Long' : dir === 'short' ? '▼ Short' : '-'}</span>
+  }
   return <span className={`badge ${dir}`}>{dir === 'long' ? '▲ LONG' : dir === 'short' ? '▼ SHORT' : '-'}</span>
 }
 

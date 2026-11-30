@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="navy">
+<html lang="en" data-theme="navy" data-style="classic">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/v2/favicon.svg" />
@@ -10,7 +10,9 @@
       // key: V1 only knows graphite / warm / daylight.
       try {
         var t = localStorage.getItem('scanner-v2-theme');
-        if (t === 'daylight' || t === 'navy') document.documentElement.setAttribute('data-theme', t);
+        if (/^(navy|graphite|midnight|carbon|contrast|daylight|paper)$/.test(t)) document.documentElement.setAttribute('data-theme', t);
+        var s = localStorage.getItem('scanner-v2-style');
+        if (/^(classic|tape|ledger)$/.test(s)) document.documentElement.setAttribute('data-style', s);
       } catch (e) {}
     </script>
   </head>

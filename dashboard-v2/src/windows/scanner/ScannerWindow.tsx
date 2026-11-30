@@ -14,6 +14,7 @@ import { SCANNER_COLUMNS, SCANNER_COLUMN_LIST, filterAlerts, barClose } from './
 import { DirBadge } from '../../components/Badge'
 import { fmtPrice, fmtX } from '../../lib/format'
 import { fmtTimeET } from '../../lib/time'
+import type { StyleName } from '../../lib/theme'
 
 function ttsText(a: Alert): string {
   return `${spellSymbol(a.symbol)} ${a.direction} ${setupName(a)}`
@@ -114,6 +115,18 @@ function ScannerToolbar({ win, shown, held, queued, onHold }: {
   )
 }
 
+/** Columns whose default width a style's larger type outgrows (a dragged width still wins). */
+const STYLE_COL_W: Partial<Record<StyleName, Record<string, string>>> = {
+  tape: { rvol: '78px', price: '70px' },
+  ledger: { time: '62px', dir: '80px', price: '74px', rvol: '58px', gap: '64px' },
+}
+
+/** Older alerts step back (the Tape style fades them): 15 and 45 minutes. */
+const ageClass = (a: Alert): string => {
+  const min = (Date.now() - Date.parse(a.timestamp)) / 60_000
+  return min > 45 ? 'age-3' : min > 15 ? 'age-2' : ''
+}
+
 export function ScannerWindow({ win }: { win: ScannerConfig }) {
   const alerts = useFeeds(s => s.alerts)
   const status = useFeeds(s => s.status)
@@ -132,7 +145,16 @@ export function ScannerWindow({ win }: { win: ScannerConfig }) {
     const fresh = cut < 0 ? alerts : alerts.slice(0, cut)
     return filterAlerts(fresh, { ...win, maxRows: Number.MAX_SAFE_INTEGER }, hasSystem).length
   }, [held, alerts, win, hasSystem])
-  const columns = useMemo(() => win.columns.map(id => SCANNER_COLUMNS[id]).filter(Boolean), [win.columns])
+  const uiStyle = useSettings(s => s.style)
+  // Ledger folds the trigger under the setup name, so its own column goes;
+  // Tape gives RVOL room for its bar.
+  const columns = useMemo(() => win.columns
+    .filter(id => !(uiStyle === 'ledger' && id === 'trigger' && win.columns.includes('setup')))
+    .map(id => {
+      const w = STYLE_COL_W[uiStyle]?.[id]
+      return w && SCANNER_COLUMNS[id] ? { ...SCANNER_COLUMNS[id], width: w } : SCANNER_COLUMNS[id]
+    })
+    .filter(Boolean), [win.columns, uiStyle])
   const mountSeq = useRef(lastSeq)
   const seenSeq = useRef(lastSeq)
   const newKeys = useRef(new Set<string>())
@@ -171,7 +193,8 @@ export function ScannerWindow({ win }: { win: ScannerConfig }) {
       selectedKey={selected ? alertKey(selected) : null}
       onRowClick={select}
       onSelect={select}
-      rowClass={a => `${win.rowTint ? (a.direction === 'short' ? 'tint-short' : a.direction === 'long' ? 'tint-long' : '') : ''}${newKeys.current.has(alertKey(a)) && lastSeq > mountSeq.current ? ' row-new' : ''}`}
+      rowHeight={uiStyle === 'ledger' && win.columns.includes('setup') ? 40 : undefined}
+      rowClass={a => `${ageClass(a)} ${win.rowTint ? (a.direction === 'short' ? 'tint-short' : a.direction === 'long' ? 'tint-long' : '') : ''}${newKeys.current.has(alertKey(a)) && lastSeq > mountSeq.current ? ' row-new' : ''}`}
       emptyText={empty}
       colWidths={win.colWidths}
       onColWidths={colWidths => useScreens.getState().updateWindow(win.id, { colWidths })}
