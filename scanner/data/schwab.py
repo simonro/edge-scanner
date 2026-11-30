@@ -344,6 +344,9 @@ class SchwabFeed(DataFeed):
         self.quote_streamed_symbols: list[str] = []   # bars built from the live quote stream
         self.polled_symbols: list[str] = []           # bars built from polled quotes
         self.quote_bars = None                        # the QuoteBarBuilder, once streaming
+        # Live ticks for a few symbols another local app holds (scanner/watch.py).
+        from scanner.watch import WatchRelay
+        self.watch = WatchRelay()
 
     # ── Candle parsing ────────────────────────────────────────────────────────
 
@@ -616,6 +619,8 @@ class SchwabFeed(DataFeed):
     # The streamer's own answer (code 19) overrides these if Schwab changes them.
     CHART_EQUITY_CAP = 300        # real 1-minute bars
     LEVELONE_CAP = 3000           # live quotes
+    WATCH_RESERVE = 10            # of those, kept free for the watch relay (SCHWAB_WATCH_RESERVE=0 gives them back)
+    QUOTE_FIELDS = "0,3,8,9,10,11"   # key, last, total volume, last size, day high, day low
     QUOTES_PER_REQUEST = 500      # REST quotes
     POLL_SECONDS = 10.0           # one pass over the polled symbols
     # No batch history endpoint: callers that would re-download bars for the whole
@@ -657,7 +662,7 @@ class SchwabFeed(DataFeed):
     BAR_VOLUME_SHARE = 0.77
 
     @staticmethod
-    def handle_quotes(raw, builder) -> None:
+    def handle_quotes(raw, builder, only=None) -> None:
         """Feed LEVELONE_EQUITIES updates to a QuoteBarBuilder. Fields: 3 last
         price, 8 total volume, 9 last size (shares), 10 day high, 11 day low. The streamer sends only
         the fields that changed, so any of them may be missing."""
@@ -669,6 +674,11 @@ class SchwabFeed(DataFeed):
             if block.get("service") != "LEVELONE_EQUITIES":
                 continue
             for c in block.get("content", []) or []:
+                # With `only`, just the scanner's own quote-stream symbols build bars:
+                # quotes that stream because the watch relay asked for them must not
+                # change how a polled symbol's bars are built.
+                if only is not None and c.get("key") not in only:
+                    continue
                 try:
                     builder.on_quote(c.get("key"), last=_num(c.get("3")), total_volume=_num(c.get("8")),
                                      day_high=_num(c.get("10")), day_low=_num(c.get("11")),
@@ -701,6 +711,9 @@ class SchwabFeed(DataFeed):
         import schwabdev
         stream = schwabdev.Stream(self._client)
         self._stream = stream
+        from scanner.watch import WatchRelay
+        if getattr(self, "watch", None) is None:
+            self.watch = WatchRelay()
         self._stop_evt.clear()
 
         # Bars now arrive from three threads (stream, quote flush, poller) and the
@@ -715,8 +728,15 @@ class SchwabFeed(DataFeed):
         cap = self.CHART_EQUITY_CAP
         self.streamed_symbols = list(symbols[:cap])
         rest = list(symbols[cap:])
-        self.quote_streamed_symbols = rest[: self.LEVELONE_CAP] if synthetic else []
-        self.polled_symbols = rest[self.LEVELONE_CAP:] if synthetic else []
+        # A few quote-stream slots stay free for the watch relay (scanner/watch.py).
+        try:
+            reserve = max(0, int(os.environ.get("SCHWAB_WATCH_RESERVE", self.WATCH_RESERVE)))
+        except ValueError:
+            reserve = self.WATCH_RESERVE
+        quote_room = max(0, self.LEVELONE_CAP - reserve)
+        self.quote_streamed_symbols = rest[:quote_room] if synthetic else []
+        self.polled_symbols = rest[quote_room:] if synthetic else []
+        self._own_quote_keys = frozenset(self.quote_streamed_symbols)   # replaced, never mutated
         self.unstreamed_symbols = [] if synthetic else rest
         self.quote_bars = builder = QuoteBarBuilder(_emit)
         tiers_lock = threading.Lock()
@@ -728,6 +748,11 @@ class SchwabFeed(DataFeed):
             builder.set_scale(sym, self.BAR_VOLUME_SHARE)
 
         def _receiver(raw) -> None:
+            # Decode once: every handler below accepts the decoded message.
+            try:
+                raw = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+            except (TypeError, ValueError):
+                return
             chart_cap = self.parse_symbol_cap(raw, "CHART_EQUITY")
             if chart_cap is not None and chart_cap < len(self.streamed_symbols):
                 # Schwab accepted fewer real-bar symbols than expected: the overflow
@@ -748,13 +773,34 @@ class SchwabFeed(DataFeed):
                 with tiers_lock:
                     over = self.quote_streamed_symbols[quote_cap:]
                     self.quote_streamed_symbols = self.quote_streamed_symbols[:quote_cap]
+                    self._own_quote_keys = frozenset(self.quote_streamed_symbols)
                     for sym in over:
                         builder.track(sym, grace=self.POLL_SECONDS + 5.0)
                     self.polled_symbols = over + self.polled_symbols
                 log.warning("Schwab accepted %d quote-stream symbols; %d moved to polling", quote_cap, len(over))
             self.handle_message(raw, _emit)
             if synthetic:
-                self.handle_quotes(raw, builder)
+                self.handle_quotes(raw, builder, self._own_quote_keys)
+            try:
+                self.watch.on_message(raw)
+            except Exception as exc:
+                log.debug("watch relay: message skipped: %s", exc)
+
+        def _watch_sync() -> None:
+            """Subscribe what the watch relay newly wants, unsubscribe what ran out.
+            Runs on this thread only, once a second, so changes never overlap."""
+            with tiers_lock:
+                tapped = set(self.quote_streamed_symbols)
+            for command, rid, syms in self.watch.plan(tapped):
+                # The SAME fields the scanner's own quote subscription uses: a
+                # different list could change what Schwab sends for every symbol.
+                req = stream.level_one_equities(syms, self.QUOTE_FIELDS, command)
+                req["requestid"] = rid            # the relay's own id, so the answer is its own
+                # record=False: the stream library must not remember these. It replays
+                # what it remembers on a reconnect from its own thread; the relay sees
+                # the new login instead and asks again (scanner/watch.py).
+                stream.send(req, record=False)
+                log.info("watch relay: %s %s", command, ",".join(syms))
 
         if self.unstreamed_symbols:
             self._warn_cap(cap)
@@ -765,7 +811,7 @@ class SchwabFeed(DataFeed):
         for i in range(0, len(self.streamed_symbols), _CHUNK):
             stream.send(stream.chart_equity(self.streamed_symbols[i : i + _CHUNK], "0,1,2,3,4,5,6,7,8"))
         for i in range(0, len(self.quote_streamed_symbols), _CHUNK):
-            stream.send(stream.level_one_equities(self.quote_streamed_symbols[i : i + _CHUNK], "0,3,8,9,10,11"))
+            stream.send(stream.level_one_equities(self.quote_streamed_symbols[i : i + _CHUNK], self.QUOTE_FIELDS))
         log.info("Schwab: %d symbols on real bars, %d on streamed quotes, %d on polled quotes",
                  len(self.streamed_symbols), len(self.quote_streamed_symbols), len(self.polled_symbols))
         if synthetic and rest:
@@ -810,8 +856,15 @@ class SchwabFeed(DataFeed):
             threading.Thread(target=_flush, daemon=True, name="schwab-quote-bars").start()
             threading.Thread(target=_poll, daemon=True, name="schwab-quote-poll").start()
 
-        while not self._stop_evt.wait(1.0):
-            pass
+        self.watch.attached = True
+        try:
+            while not self._stop_evt.wait(1.0):
+                try:
+                    _watch_sync()
+                except Exception as exc:
+                    log.warning("watch relay: sync failed: %s", exc)
+        finally:
+            self.watch.detach()
 
     def _warn_cap(self, cap: int) -> None:
         n, total = len(self.unstreamed_symbols), len(self.unstreamed_symbols) + len(self.streamed_symbols)

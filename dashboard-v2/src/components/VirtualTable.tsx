@@ -1,6 +1,8 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import type { SortDir } from '../types'
+import { useSettings } from '../stores/settingsStore'
+import { STYLE_ROW_H } from '../lib/theme'
 
 export interface Column<T> {
   id: string
@@ -34,10 +36,12 @@ export interface VirtualTableProps<T> {
 const MIN_COL_PX = 28
 
 export function VirtualTable<T>({
-  rows, columns, rowKey, onRowClick, onRowDoubleClick, rowClass, rowStyle, selectedKey, onSelect, defaultSort, rowHeight = 24, emptyText,
+  rows, columns, rowKey, onRowClick, onRowDoubleClick, rowClass, rowStyle, selectedKey, onSelect, defaultSort, rowHeight: rowHeightProp, emptyText,
   colWidths, onColWidths,
 }: VirtualTableProps<T>) {
   const parentRef = useRef<HTMLDivElement>(null)
+  const uiStyle = useSettings(s => s.style)
+  const rowHeight = rowHeightProp ?? STYLE_ROW_H[uiStyle]
   const [sort, setSort] = useState<{ id: string; dir: SortDir } | null>(defaultSort ?? null)
   const [localWidths, setLocalWidths] = useState<Record<string, number>>({})
   const [dragging, setDragging] = useState<string | null>(null)
@@ -66,6 +70,8 @@ export function VirtualTable<T>({
     estimateSize: () => rowHeight,
     overscan: 12,
   })
+  // Row height follows the style: drop the cached sizes when it changes.
+  useEffect(() => { rowVirtualizer.measure() }, [rowHeight, rowVirtualizer])
 
   // Keyboard: the selection is tracked by row key, so it survives sorting and new
   // rows arriving; the arrow keys step from wherever that row currently is.

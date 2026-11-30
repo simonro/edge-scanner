@@ -14,6 +14,7 @@ REM Start it before the open: Schwab back-fills today's bars for the top 600 sym
 REM ---------------------------------------------------------------------------
 set "UNIVERSE_ARG="
 if exist "data\universe_all.csv" set "UNIVERSE_ARG=--universe data/universe_all.csv"
+if exist "data\universe_15.csv" set "UNIVERSE_ARG=--universe data/universe_15.csv"
 
 set "HISTORY_DAYS=380"
 

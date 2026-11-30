@@ -360,6 +360,30 @@ def register_v2_routes(app: FastAPI, app_state, **state_kw) -> V2State:
         from scanner.update_check import info
         return JSONResponse(info().as_dict())
 
+    # ── Watch relay: live ticks for symbols another local app holds (scanner/watch.py) ──
+
+    @app.post("/api/v2/watch")
+    async def v2_watch_lease(body: dict = Body(...)) -> JSONResponse:
+        """Lease live ticks for up to 10 stock symbols: {"symbols": [...], "ttl": 60}.
+        Renew before the lease runs out; a symbol left out simply expires."""
+        relay = getattr(app_state.feed, "watch", None)
+        if relay is None:
+            return JSONResponse({"available": False, "watching": {}, "refused": {},
+                                 "reason": "this data provider has no live quote stream to relay"})
+        body = body if isinstance(body, dict) else {}
+        symbols = body.get("symbols")
+        if not isinstance(symbols, list):
+            return JSONResponse({"error": "symbols must be a list"}, status_code=400)
+        return JSONResponse(clean(relay.lease(symbols, body.get("ttl") or 60)))
+
+    @app.get("/api/v2/watch/ticks")
+    async def v2_watch_ticks(symbols: str = "", after: int = 0) -> JSONResponse:
+        """Ticks newer than `after` (a seq from an earlier answer) for leased symbols."""
+        relay = getattr(app_state.feed, "watch", None)
+        if relay is None:
+            return JSONResponse({"available": False, "symbols": {}})
+        return JSONResponse(clean(relay.ticks([x for x in symbols.split(",") if x.strip()], after)))
+
     @app.get("/api/v2/clock")
     async def v2_clock() -> JSONResponse:
         now = datetime.now(_ET)

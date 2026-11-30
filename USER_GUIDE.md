@@ -17,7 +17,7 @@ multi-window browser dashboard.
 6. [Configuration](#6-configuration)
 7. [Scripts Reference](#7-scripts-reference)
 8. [Data and Files](#8-data-and-files)
-9. [For Developers: Alert Feed](#9-for-developers-alert-feed)
+9. [For Developers: Alert Feed and Tick Relay](#9-for-developers-alert-feed-and-tick-relay)
 10. [Adding a data provider](#10-adding-a-data-provider)
 11. [Troubleshooting](#11-troubleshooting)
 12. [Disclaimer](#12-disclaimer)
@@ -271,11 +271,20 @@ or `NEWS_RSS_SOURCES=` (empty) for Alpaca only.
   long ago it arrived. In regular hours it turns amber after 90 seconds without a bar and red after three
   minutes: the alert connection can be fine while the data has stopped. The browser tab shows the provider
   too, so two scanners side by side are easy to tell apart.
-- **⋯** holds the rarer controls: save the layout as a new screen, theme, hide the bar, fullscreen.
+- **⋯** holds the rarer controls: save the layout as a new screen, style, theme, hide the bar, fullscreen.
 
-### Themes and shortcuts
+### Styles, themes and shortcuts
 
-Two themes ship, a dark default and a light one, under **⋯** in the top bar. Shortcuts: `Ctrl+K` add a window, `Ctrl+L` lock or
+Look and color are two separate choices under **⋯** in the top bar, saved per browser.
+
+- **Style** is the type, the density and how a row is drawn. **Classic** is the original look. **Tape** uses a condensed
+  font, so letters are larger in the same narrow window: side is an L or S chip, the setup name carries the setup's color,
+  relative volume gets a small bar, and alerts older than 15 and 45 minutes step back. **Ledger** uses two-line rows (the
+  setup with its trigger underneath, so the Trigger column is folded in), calmer chips and a color dot per setup.
+- **Theme** is the palette. Five dark (Navy, the default, Graphite, Midnight, Carbon, High contrast) and two light
+  (Daylight, Paper). Any theme works with any style.
+
+Shortcuts: `Ctrl+K` add a window, `Ctrl+L` lock or
 unlock the layout, `Ctrl+,` open Config, `Esc` close menus and dialogs.
 
 ---
@@ -460,7 +469,7 @@ you want a longer history.
 
 ---
 
-## 9. For Developers: Alert Feed
+## 9. For Developers: Alert Feed and Tick Relay
 
 The scanner serves everything on port **7777**:
 
@@ -485,6 +494,29 @@ The scanner serves everything on port **7777**:
   match your filter (newest first), then one `{"type": "alert", "alert": {...}}` frame per new alert.
 
 Custom setup ids are stable: renaming a setup in the dashboard changes only its display name.
+
+### Tick relay for other local apps
+
+On Schwab data the scanner holds the account's one streamer, so another app on the same computer
+cannot open its own. The tick relay lets it read live quote ticks for a few symbols through the
+scanner instead. [Edge Trader for Schwab](https://github.com/simonro/edge-trader-for-schwab) uses it;
+the README has the user side ([Works with Edge Trader](README.md#works-with-edge-trader-for-schwab)).
+
+- `POST /api/v2/watch` with `{"symbols": ["NVDA", "AAPL"], "ttl": 60}` leases up to 10 stock symbols
+  for `ttl` seconds (at most 180). Send the full list again before the lease runs out; a symbol left
+  out simply expires. The answer lists each watched symbol with its status under `watching`, and each
+  refused one with the reason under `refused`.
+- `GET /api/v2/watch/ticks?symbols=NVDA,AAPL&after=0` returns ticks newer than `after` (pass the last
+  `seq` you received). A tick is the receive time, last price, last trade size and the day's volume.
+  Schwab bundles trades, so this is not time and sales.
+- Read `status` per symbol: only `live` carries ticks (`pending`, `rejected` and `stale` do not).
+  `epoch` changes on a new Schwab connection or after a 5 second silence: never join ticks from two
+  epochs into one bar. A tick with `snap` true is a baseline: use its price, not its volume difference
+  to the tick before. `dropped` true means ticks fell out of the buffer before you read them.
+- On Alpaca data both endpoints answer `"available": false`.
+- `SCHWAB_WATCH_RESERVE` (default 10) keeps that many Schwab quote-stream slots free for the relay.
+  Symbols the scanner already streams are only listened to; the relay never changes the scanner's own
+  bars or alerts.
 
 ---
 

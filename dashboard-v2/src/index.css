@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700;800&display=swap");
 
 /* ============================================================
    Edge Scanner: design tokens (navy = dark default, daylight = light mode)
@@ -595,3 +595,139 @@ textarea.input { resize: vertical; line-height: 1.4; }
 .wf-title.renamable { cursor: text; border-radius: 3px; padding: 0 2px; }
 .wf-title.renamable:hover { background: var(--panel); }
 .wf-title-input { height: 20px; width: 160px; padding: 0 4px; font-size: 11.5px; font-weight: 600; background: var(--bg-2); border: 1px solid var(--accent); border-radius: 3px; color: var(--text); outline: none; }
+
+
+/* ============================================================
+   More themes (2026-11-18). Each is a full token block, like navy and daylight.
+   The dark ones share the link / heat / indicator colors below.
+   ============================================================ */
+[data-theme="graphite"], [data-theme="midnight"], [data-theme="carbon"], [data-theme="contrast"] {
+  color-scheme: dark;
+  --shadow: 0 1px 0 rgba(255,255,255,.03), 0 8px 24px rgba(0,0,0,.5);
+  --link-red: #ef5350; --link-green: #66bb6a; --link-blue: #42a5f5; --link-yellow: #ffca28; --link-purple: #ab47bc;
+  --heat-orange: #f0a030; --heat-blue: #2f6fd6; --heat-purple: #a86fd6;
+  --ind-vwap: #5b9bff; --ind-ema9: #4caf50; --ind-ema21: #ef5350; --ind-sma50: #ffca28;
+  --ind-sma100: #ab47bc; --ind-sma200: #26c6da; --ind-pd: #e8edf5; --ind-pm: #ffa726;
+}
+[data-theme="graphite"] {
+  --bg: #16191e; --bg-2: #0f1114; --panel: #16191e; --panel-2: #1c2026; --row-hover: #222730; --row-sel: #2a3140;
+  --border: #2a3038; --border-soft: #1f242b; --text: #eceef2; --text-dim: #a3abb8; --text-faint: #8a93a2;
+  --up: #3ecf8e; --down: #ff6b6b; --up-text: #4ad79a; --down-text: #ff8080; --warn: #f0b955;
+  --up-soft: #17332a; --down-soft: #3a2024; --accent: #7aa2ff;
+}
+[data-theme="midnight"] {
+  --bg: #111a2e; --bg-2: #0a1020; --panel: #111a2e; --panel-2: #17223a; --row-hover: #1d2a46; --row-sel: #253659;
+  --border: #25345a; --border-soft: #19243c; --text: #e9eefb; --text-dim: #a2b1cf; --text-faint: #8696b8;
+  --up: #35d6a0; --down: #ff7a85; --up-text: #45dcaa; --down-text: #ff8e97; --warn: #ffcf70;
+  --up-soft: #12362f; --down-soft: #3b1f2b; --accent: #6ea8ff;
+}
+[data-theme="carbon"] {
+  --bg: #1a1917; --bg-2: #121110; --panel: #1a1917; --panel-2: #22201d; --row-hover: #2a2824; --row-sel: #36322b;
+  --border: #36332d; --border-soft: #262420; --text: #f3f0ea; --text-dim: #b4ada1; --text-faint: #968f82;
+  --up: #52d273; --down: #ff6f61; --up-text: #5fd97e; --down-text: #ff8578; --warn: #ffb224;
+  --up-soft: #1c3622; --down-soft: #3d211d; --accent: #ffb224;
+}
+[data-theme="contrast"] {
+  --bg: #0b0b0c; --bg-2: #000000; --panel: #0b0b0c; --panel-2: #141416; --row-hover: #1d1d21; --row-sel: #2a2a33;
+  --border: #45454d; --border-soft: #26262b; --text: #ffffff; --text-dim: #d0d0d6; --text-faint: #a8a8b2;
+  --up: #4dff9a; --down: #ff8080; --up-text: #4dff9a; --down-text: #ff9a9a; --warn: #ffd866;
+  --up-soft: #0f3a22; --down-soft: #471c1c; --accent: #8fb7ff;
+}
+[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f6f7f9; --bg-2: #eef0f3; --panel: #ffffff; --panel-2: #f6f7f9; --row-hover: #f0f3f7; --row-sel: #e3ebfb;
+  --border: #dfe3e9; --border-soft: #ebeef2; --text: #14181f; --text-dim: #4d5766; --text-faint: #667181;
+  --up: #0b8a55; --down: #d0312d; --up-text: #0a7a4b; --down-text: #c02a26; --warn: #9a6700;
+  --up-soft: #e2f4ea; --down-soft: #fbe6e5; --accent: #2457d6;
+  --shadow: 0 1px 2px rgba(20,24,31,.08), 0 8px 24px rgba(20,24,31,.08);
+  --link-red: #d0312d; --link-green: #0b8a55; --link-blue: #2457d6; --link-yellow: #b98900; --link-purple: #7c3aed;
+  --heat-orange: #e0891a; --heat-blue: #2f6fd6; --heat-purple: #8e5bc2;
+  --ind-vwap: #2563eb; --ind-ema9: #2e9e4f; --ind-ema21: #d84343; --ind-sma50: #d99a00;
+  --ind-sma100: #8e44ad; --ind-sma200: #0e8fa3; --ind-pd: #2b3440; --ind-pm: #e07b00;
+}
+/* the primary button's label must stay readable on a light accent */
+[data-theme="carbon"] .btn.primary, [data-theme="contrast"] .btn.primary,
+[data-theme="graphite"] .btn.primary, [data-theme="midnight"] .btn.primary { color: #10131a; }
+
+/* ============================================================
+   Styles (2026-11-18): type, density and row drawing, independent of the theme.
+   data-style="classic" changes nothing. Shared by tape and ledger first.
+   ============================================================ */
+.badge-dot, .setup-sub, .rv-bar { display: none; }
+.setup-cell { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.badge.custom .badge-t { overflow: hidden; text-overflow: ellipsis; }
+.rv.hot { color: var(--warn); font-weight: 600; }
+
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-head > div { text-transform: none; letter-spacing: 0; font-weight: 500; }
+/* rows are calm: side keeps its edge bar, the full-row wash goes */
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.tint-long,
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.tint-short { background: none; }
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.tint-long:hover,
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.tint-short:hover { background: var(--row-hover); }
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.sel,
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.sel:hover { background: var(--row-sel); }
+html:is([data-style="tape"], [data-style="ledger"]) .tbl-row.row-new { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+
+/* ---------- Tape: condensed type buys bigger letters in the same narrow window ---------- */
+html[data-style="tape"] {
+  --font-sans: "Sofia Sans Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "Sofia Sans Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --wf-head-h: 30px; --r-md: 4px;
+}
+html[data-style="tape"], html[data-style="tape"] body, html[data-style="tape"] #root { font-size: 14.5px; }
+html[data-style="tape"] .mono, html[data-style="tape"] .num { font-variant-numeric: tabular-nums; }
+html[data-style="tape"] .wf-title { font-size: 15px; font-weight: 700; }
+html[data-style="tape"] .wf-sub { font-size: 13.5px; }
+html[data-style="tape"] .btn { font-size: 14px; }
+html[data-style="tape"] .btn.sm { font-size: 13.5px; height: 24px; }
+html[data-style="tape"] .seg button { font-size: 13.5px; }
+html[data-style="tape"] .tbl-head { height: 24px; background: var(--panel); }
+html[data-style="tape"] .tbl-head > div { font-size: 12.5px; font-weight: 600; }
+html[data-style="tape"] .tbl-row > div { font-size: 15px; }
+html[data-style="tape"] .tbl-row .sym { font-size: 16.5px; font-weight: 800; letter-spacing: .02em; }
+html[data-style="tape"] .tbl-row .dim { font-size: 14px; }
+html[data-style="tape"] .dir-chip { width: 20px; height: 20px; border-radius: 3px; display: inline-grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+html[data-style="tape"] .dir-chip.long { background: var(--up); color: #06210f; }
+html[data-style="tape"] .dir-chip.short { background: var(--down); color: #2b0805; }
+html[data-style="tape"] .dir-chip:not(.long):not(.short) { border: 1px dashed var(--text-faint); color: var(--text-faint); }
+[data-theme="daylight"][data-style="tape"] .dir-chip.long, [data-theme="paper"][data-style="tape"] .dir-chip.long,
+[data-theme="daylight"][data-style="tape"] .dir-chip.short, [data-theme="paper"][data-style="tape"] .dir-chip.short { color: #fff; }
+/* setup: colored text, no box */
+html[data-style="tape"] .badge { font-size: 13px; height: 19px; }
+html[data-style="tape"] .badge.custom { display: inline; line-height: inherit; border: 0; background: none; padding: 0; font-size: 15px; font-weight: 600; height: auto; letter-spacing: 0; min-width: 0; max-width: 100%; }
+html[data-style="tape"] .rv { display: inline-flex; align-items: center; gap: 6px; }
+html[data-style="tape"] .rv-bar { display: block; width: 30px; height: 5px; border-radius: 2px; background: var(--border-soft); overflow: hidden; }
+html[data-style="tape"] .rv-bar > i { display: block; height: 100%; background: var(--text-faint); }
+html[data-style="tape"] .rv.hot { color: var(--text); font-weight: 700; }
+html[data-style="tape"] .rv.hot .rv-bar > i { background: var(--warn); }
+/* age: the newest alerts are full strength, older ones step back */
+html[data-style="tape"] .tbl-row.age-2:not(.sel) > div:not(:first-child) { opacity: .85; }
+html[data-style="tape"] .tbl-row.age-3:not(.sel) > div:not(:first-child) { opacity: .7; }
+
+/* ---------- Ledger: two-line rows, calm chips, color only on side and on what is fresh ---------- */
+html[data-style="ledger"] {
+  --font-sans: Geist, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --wf-head-h: 32px; --r-md: 10px;
+}
+html[data-style="ledger"], html[data-style="ledger"] body, html[data-style="ledger"] #root { font-size: 13.5px; }
+html[data-style="ledger"] .wf-title { font-size: 13.5px; font-weight: 600; }
+html[data-style="ledger"] .wf-head { background: var(--panel); }
+html[data-style="ledger"] .btn { font-size: 13px; border-radius: 8px; }
+html[data-style="ledger"] .btn.sm { font-size: 12.5px; height: 24px; }
+html[data-style="ledger"] .seg button { font-size: 12.5px; }
+html[data-style="ledger"] .tbl-head { height: 26px; background: var(--panel); }
+html[data-style="ledger"] .tbl-head > div { font-size: 12px; }
+html[data-style="ledger"] .tbl-row > div { font-size: 13.5px; }
+html[data-style="ledger"] .tbl-row .num { font-size: 13px; letter-spacing: -.02em; }
+html[data-style="ledger"] .tbl-row .sym { font-size: 14.5px; font-weight: 650; }
+html[data-style="ledger"] .badge { height: 21px; font-size: 12.5px; font-weight: 600; border-radius: 6px; letter-spacing: 0; }
+html[data-style="ledger"] .badge.long { color: var(--up-text); background: color-mix(in oklab, var(--up) 14%, transparent); }
+html[data-style="ledger"] .badge.short { color: var(--down-text); background: color-mix(in oklab, var(--down) 14%, transparent); }
+/* setup: a color dot beside neutral text, the trigger underneath */
+html[data-style="ledger"] .badge.custom { display: inline-flex; align-items: center; line-height: 1.25; border: 0; background: none; padding: 0; gap: 7px; font-size: 13.5px; font-weight: 500; height: auto; max-width: 100%; }
+html[data-style="ledger"] .badge.custom .badge-dot { display: block; width: 8px; height: 8px; border-radius: 2px; background: currentColor; flex: none; }
+html[data-style="ledger"] .badge.custom .badge-t { color: var(--text); }
+html[data-style="ledger"] .setup-cell { display: flex; flex-direction: column; justify-content: center; line-height: 1.25; }
+html[data-style="ledger"] .setup-sub { display: block; color: var(--text-dim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; padding-left: 15px; }
+html[data-style="ledger"] .tbl-row.row-new > div:first-child { color: var(--accent); font-weight: 600; }

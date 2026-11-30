@@ -9,9 +9,13 @@ REM To scan a wider list, build it once and this script picks it up:
 REM   python scripts/build_universe.py --out data/universe_all.csv
 REM A file passed with --universe is used verbatim (no age check, no weekly
 REM rebuild), so rebuild it by hand when its liquidity numbers get stale.
+REM A $15+ list takes priority when present: it skips the low-priced names no
+REM setup profile picks and uses well under half the memory of the full list.
+REM   python scripts/build_universe.py --min-price 15 --min-dollar-vol-m 0 --min-atr-pct 0 --out data/universe_15.csv
 REM ---------------------------------------------------------------------------
 set "UNIVERSE_ARG="
 if exist "data\universe_all.csv" set "UNIVERSE_ARG=--universe data/universe_all.csv"
+if exist "data\universe_15.csv" set "UNIVERSE_ARG=--universe data/universe_15.csv"
 
 REM ---------------------------------------------------------------------------
 REM Daily history, in CALENDAR days. 380 covers about 252 sessions, the longest

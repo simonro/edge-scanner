@@ -176,8 +176,8 @@ def test_large_universe_is_covered_in_three_tiers_in_the_order_given(monkeypatch
     chart = [k for svc, keys in sent if svc == "CHART_EQUITY" for k in keys]
     quotes = [k for svc, keys in sent if svc == "LEVELONE_EQUITIES" for k in keys]
     assert chart == symbols[:300]                          # real bars: the first 300
-    assert quotes == symbols[300:3300]                     # live quotes: the next 3,000
-    assert feed.polled_symbols == symbols[3300:]           # polled quotes: the rest
+    assert quotes == symbols[300:3290]                     # live quotes: the next 2,990 (10 kept for the watch relay)
+    assert feed.polled_symbols == symbols[3290:]           # polled quotes: the rest
     assert feed.unstreamed_symbols == []                   # nothing is left unscanned
     assert "Schwab coverage: 300 symbols on real 1-minute bars" in capsys.readouterr().out
 

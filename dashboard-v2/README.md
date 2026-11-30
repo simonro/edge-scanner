@@ -89,7 +89,7 @@ Changes apply on the next bar without a restart.
   daily chart, news and stock info) and **Price Action** (an Alerts scanner beside intraday and
   daily charts and news, plus a second link group: RVOL leaders and 5-min movers driving a
   1-minute chart). Both stay available under Screens > Starter layouts.
-- Per-browser preferences (active screen, theme, hidden menu, global mute) live in `localStorage`.
+- Per-browser preferences (active screen, style, theme, hidden menu, global mute) live in `localStorage`.
 
 ## Shortcuts
 
@@ -103,8 +103,10 @@ dialogs.
 - `src/windows/`: one folder per window type, plus `registry.ts` and `defaults.ts`.
 - `src/stores/`: zustand stores (feed, screens, setups, settings, profiles and more).
 - `src/lib/`: API client, WebSocket client, formatting, audio.
-- `src/index.css`: design tokens. It is the only file allowed to contain color literals; two
-  themes ship (`navy`, the dark default, and `daylight`).
+- `src/index.css`: design tokens. It is the only file allowed to contain color literals. Seven
+  themes ship as `[data-theme]` token blocks (`navy` is the dark default) and three styles as `[data-style]`
+  layers (`classic`, `tape`, `ledger`): a style changes type, density and row drawing, never colors. Both
+  lists live in `src/lib/theme.ts`.
 
 ## License
 

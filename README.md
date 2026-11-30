@@ -50,6 +50,8 @@ cannot reach the scanner through your browser.
 - **Goes out, once at startup:** one anonymous request to GitHub's public releases page, to tell you
   in the dashboard when a newer release exists. GitHub sees your IP and the scanner version, nothing else. Nothing is
   downloaded or installed; the update is `git pull`. Turn it off with `UPDATE_CHECK=0` in `.env`.
+- **Shared on this computer only:** if you connect Edge Trader for Schwab, it reads live ticks for
+  the symbols it asks for over `http://127.0.0.1`. Nothing about it leaves your computer.
 - **Never collected:** no analytics, no crash reports, no usage data. The project has no server.
 
 ## What's inside
@@ -68,6 +70,10 @@ cannot reach the scanner through your browser.
   plugged in: see [adding a data provider](USER_GUIDE.md#adding-a-data-provider).
 - **A feed for other programs.** `ws://localhost:7777/ws/alerts`, with server-side filters by
   source, setup or symbol.
+- **Live prices for Edge Trader (new in 1.3.9).** On Schwab data, the scanner can pass live quote
+  ticks for a few symbols to [Edge Trader for Schwab](https://github.com/simonro/edge-trader-for-schwab)
+  running on the same computer, so the two apps share one Schwab connection. See
+  [Works with Edge Trader](#works-with-edge-trader-for-schwab).
 - **Extensible.** Optional engine plugins can add built-in setups and data providers
   (`scanner/plugins.py`).
 
@@ -88,6 +94,41 @@ daily chart, news and stock info all follow it.
 runs on. Alerts, parameters, a plain-English summary and a per-stock check are the other tabs.
 
 ![The Config window: the setup list on the left, and on the right the selected setup's alert mode, direction, sessions, notes and universe filter](docs/screenshot-setup-builder.png)
+
+## Works with Edge Trader for Schwab
+
+[Edge Trader for Schwab](https://github.com/simonro/edge-trader-for-schwab) is a free order and
+position companion for Schwab day traders. On its own it reads Schwab quotes every 3 seconds, because
+Schwab allows one live streamer per login and Edge Scanner holds it. When Edge Scanner runs on Schwab
+data, Edge Trader (1.7.0 or newer) can borrow live ticks from it instead:
+
+| In Edge Trader | Without Edge Scanner | With Edge Scanner on Schwab data |
+|---|---|---|
+| Chart and Level 1 line | updates every 3 s | updates on every quote |
+| Near stop, near target, +1R alerts | about 3 to 6 s late | about 1 s |
+| Rejection and early volume alerts | wait for Schwab's 1-minute candle | from the live ticks |
+| P&L and Live R | 3 s quote read | 3 s quote read (unchanged) |
+
+How to connect:
+
+1. Run Edge Scanner on Schwab data: `DATA_PROVIDER=schwab` with `start_scanner.bat` (port 7777), or
+   `start_scanner_schwab.bat` (port 7787). Use the same Schwab login as Edge Trader.
+2. Start Edge Trader. It looks for the scanner on 7787 and 7777 once a minute and shows
+   **Edge Scanner found · Connect** next to its Quotes chip. Click Connect. Another port can be typed
+   under "Other address".
+3. The chip turns to **Quotes · live**.
+
+What it does and does not do: Edge Trader leases up to 10 stock symbols at a time (the positions you
+hold first), renews the lease every 20 seconds, and reads their ticks about twice a second, all over
+`http://127.0.0.1`. The scanner adds them to its own Schwab quote stream and drops them when the lease
+runs out. Nothing leaves your computer, no order goes through the scanner, and the scanner's own bars
+and alerts are not changed by it. Ten quote-stream slots are kept free for this;
+`SCHWAB_WATCH_RESERVE=0` in `.env` gives them back to the scanner. On Alpaca data the relay answers
+that no live stream is available.
+
+For developers, the endpoints are `POST /api/v2/watch` (`{"symbols": [...], "ttl": 60}`) and
+`GET /api/v2/watch/ticks?symbols=...&after=<seq>`, described in the
+[user guide](USER_GUIDE.md#tick-relay-for-other-local-apps).
 
 ## Requirements
 
@@ -187,6 +228,7 @@ exists. To be told by GitHub instead, use **Watch, then Custom, then Releases** 
 | `DATA_PROVIDER` | `alpaca` | `alpaca`, `schwab`, or a provider you add yourself |
 | `SCHWAB_APP_KEY`, `SCHWAB_APP_SECRET`, `SCHWAB_CALLBACK_URL` | none | Charles Schwab market data |
 | `NEWS_RSS_SOURCES` | `yahoo,nasdaq` | Free per-symbol news feeds. Empty turns them off |
+| `SCHWAB_WATCH_RESERVE` | `10` | Schwab quote-stream slots kept free for Edge Trader's live ticks. `0` gives them back |
 
 ## Layout
 
