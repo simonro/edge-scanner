@@ -14,6 +14,8 @@ import { useScreens } from '../../stores/screensStore'
 import { CompanyLogo, Empty, Field, SymbolInput, Toggle } from '../../components/primitives'
 import { useFundamentals } from '../../lib/useFundamentals'
 import { usePoll } from '../../lib/usePoll'
+import { PruittMatrix } from './PruittMatrix'
+import { SectorRrs } from './SectorRrs'
 
 const TF_API: Record<ChartTimeframe, string> = {
   '1m': '1min', '5m': '5min', '15m': '15min', '30m': '30min', '1H': '1hour', '4H': '4hour', '1D': '1day', '1W': '1week',
@@ -79,7 +81,9 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
   const fund = useFundamentals(symbol)
   const tf: ChartTimeframe = TFS.includes(win.timeframe) ? win.timeframe : '5m'
   const session = SESSION_TFS.includes(tf)          // VWAP / EXT / PD / PM make sense
-  const pollMs = session ? 30_000 : 120_000
+  // Intraday frames refresh every 3 s: the server splices the scanner's live
+  // 1-minute bars onto them, so each new bar shows within seconds of its close.
+  const pollMs = session ? 3_000 : 120_000
 
   // Every response carries the symbol and frame it was fetched for. usePoll keeps
   // its last result when the symbol changes, so without the key a slow fetch left
@@ -117,11 +121,11 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
       grid: { vertLines: { color: pal.grid }, horzLines: { color: pal.grid } },
       crosshair: { mode: CrosshairMode.Normal },
       rightPriceScale: { borderColor: pal.border, scaleMargins: { top: 0.06, bottom: 0.22 } },
-      timeScale: { borderColor: pal.border, timeVisible: true, secondsVisible: false, rightOffset: 3 },
+      timeScale: { borderColor: pal.border, timeVisible: true, secondsVisible: false, rightOffset: 1 },
       handleScroll: true, handleScale: true,
     })
     const candles = chart.addCandlestickSeries({
-      upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down,
+      upColor: 'rgba(0,0,0,0)', downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down,
     })
     const volume = chart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false })
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
@@ -136,7 +140,7 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     const onTheme = () => {
       const p = readChartPalette()
       chart.applyOptions({ layout: { background: { type: ColorType.Solid, color: p.bg }, textColor: p.text }, grid: { vertLines: { color: p.grid }, horzLines: { color: p.grid } }, rightPriceScale: { borderColor: p.border }, timeScale: { borderColor: p.border } })
-      candles.applyOptions({ upColor: p.up, downColor: p.down, borderUpColor: p.up, borderDownColor: p.down, wickUpColor: p.up, wickDownColor: p.down })
+      candles.applyOptions({ upColor: 'rgba(0,0,0,0)', downColor: p.down, borderUpColor: p.up, borderDownColor: p.down, wickUpColor: p.up, wickDownColor: p.down })
       const L = refs.current?.lines
       L?.vwap?.applyOptions({ color: p.vwap }); L?.ema9?.applyOptions({ color: p.ema9 }); L?.ema21?.applyOptions({ color: p.ema21 })
       L?.sma50?.applyOptions({ color: p.sma50 }); L?.sma100?.applyOptions({ color: p.sma100 }); L?.sma200?.applyOptions({ color: p.sma200 })
@@ -144,6 +148,22 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     window.addEventListener(THEME_EVENT, onTheme)
     return () => { window.removeEventListener(THEME_EVENT, onTheme); ro.disconnect(); chart.remove(); refs.current = null }
   }, [])
+
+  // Custom SimpleVol colors (port of Dale's thinkScript: 50 avg, 10 lookback, 0.20 dry)
+  const simpleVolColor = (rows: { o: number; c: number; v: number }[], i: number): string => {
+    const b = rows[i], from = Math.max(0, i - 49)
+    let sum = 0
+    for (let j = from; j <= i; j++) sum += rows[j].v
+    const avg = sum / (i - from + 1)
+    let maxRed = 0
+    for (let j = Math.max(0, i - 10); j < i; j++) if (rows[j].c < rows[j].o && rows[j].v > maxRed) maxRed = rows[j].v
+    const green = b.c >= b.o, above = b.v > avg
+    if (green && above && b.v > maxRed) return '#00FFFF'   // Pocket Pivot
+    if (green && above) return '#EBEA00'                   // High Up Vol
+    if (!green && above) return '#6666FF'                  // High Down Vol
+    if (b.v <= avg * 0.2) return '#FF3600'                 // Dry Vol
+    return '#007171'                                       // Normal Vol
+  }
 
   // data + overlays
   const visibleBars = useMemo(() => {
@@ -160,7 +180,7 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
 
     r.chart.timeScale().applyOptions({ timeVisible: tf !== '1D' && tf !== '1W' })
     r.candles.setData(visibleBars.map(b => ({ time: ts(b.t), open: b.o, high: b.h, low: b.l, close: b.c })))
-    r.volume.setData(o.volume ? visibleBars.map(b => ({ time: ts(b.t), value: b.v, color: b.c >= b.o ? pal.upSoft : pal.downSoft })) : [])
+    r.volume.setData(o.volume ? visibleBars.map((b, i) => ({ time: ts(b.t), value: b.v, color: simpleVolColor(visibleBars, i) })) : [])
     r.volume.applyOptions({ visible: o.volume })
 
     const line = (key: keyof Refs['lines'], color: string, width: 1 | 2 = 1, style = LineStyle.Solid, title = ''): Line => {
@@ -235,8 +255,18 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
       const lastDay = etDate(visibleBars[n - 1].t)
       let firstOfDay = n - 1
       while (firstOfDay > 0 && etDate(visibleBars[firstOfDay - 1].t) === lastDay) firstOfDay--
-      if (session && firstOfDay > 0) r.chart.timeScale().setVisibleLogicalRange({ from: firstOfDay - 2, to: n + 3 })
+      // Custom zoom: open on a set number of candles per timeframe (Daily about
+      // 6 months, 5m about 65 bars), newest candle at the right edge.
+      const SHOW_BARS: Record<ChartTimeframe, number> = {
+        '1m': 90, '5m': 65, '15m': 65, '30m': 65, '1H': 65, '4H': 65, '1D': 130, '1W': 104,
+      }
+      void firstOfDay
+      const show = SHOW_BARS[tf] ?? 100
+      if (n > show) r.chart.timeScale().setVisibleLogicalRange({ from: n - show, to: n + 1 })
       else r.chart.timeScale().fitContent()
+      // Custom: a new symbol or timeframe always re-fits the price scale to its candles
+      // (dragging the price axis turns auto-scale off, and it used to stay off).
+      r.chart.priceScale('right').applyOptions({ autoScale: true })
       fitKeyRef.current = fitKey
     }
     hadDataRef.current = visibleBars.length > 0
@@ -263,9 +293,24 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
             {c.label}
           </button>
         ))}
+        <button className={`chip ind${win.overlays.matrix !== false ? ' on' : ''}`} style={{ ['--ind' as string]: '#F3C500' }}
+          onClick={() => set({ overlays: { ...win.overlays, matrix: win.overlays.matrix === false } })} title="Pruitt Matrix">
+          Matrix
+        </button>
+        {symbol !== 'SPY' && (
+          <button className={`chip ind${win.overlays.rrs === true ? ' on' : ''}`} style={{ ['--ind' as string]: '#39FF00' }}
+            onClick={() => set({ overlays: { ...win.overlays, rrs: win.overlays.rrs !== true } })} title="RRS vs SPY: ticker, sector, industry">
+            RRS
+          </button>
+        )}
       </div>
       <div style={{ flex: 1, position: 'relative', minHeight: 0 }}>
         <div ref={hostRef} className="chart-host" />
+        {symbol && win.overlays.matrix !== false && <PruittMatrix symbol={symbol} />}
+        {symbol && symbol !== 'SPY' && win.overlays.rrs === true && (
+          <SectorRrs symbol={symbol}
+            daily={tf === '1D' || tf === '1W'} top={win.overlays.matrix !== false ? 22 : 4} />
+        )}
         {!symbol && <div style={{ position: 'absolute', inset: 0 }}><Empty title="No symbol">Pick a link color or type a symbol.</Empty></div>}
         {symbol && !current && <div className="chart-loading pulse">Loading {symbol} {tf}…</div>}
         {symbol && error && <div style={{ position: 'absolute', top: 6, left: 8 }} className="down">{error}</div>}
@@ -280,7 +325,7 @@ export function ChartSettings({ win, onChange }: { win: ChartConfig; onChange(p:
   const saveChartDefaults = useScreens(s => s.saveChartDefaults)
   const savedDefaults = useScreens(s => (s.activeId ? s.screens[s.activeId]?.chartOverlays : undefined))
   const isSaved = !!savedDefaults && (Object.keys(o) as (keyof ChartOverlays)[]).every(k => savedDefaults[k] === o[k])
-  const t =(k: keyof ChartOverlays, label: string) => <Toggle checked={o[k]} onChange={v => onChange({ overlays: { ...o, [k]: v } })} label={label} />
+  const t =(k: keyof ChartOverlays, label: string) => <Toggle checked={!!o[k]} onChange={v => onChange({ overlays: { ...o, [k]: v } })} label={label} />
   return (
     <>
       <div className="grid2">

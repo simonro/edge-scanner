@@ -105,6 +105,8 @@ export type ChartTimeframe = '1m' | '5m' | '15m' | '30m' | '1H' | '4H' | '1D' | 
 export interface ChartOverlays {
   vwap: boolean; ema9: boolean; ema21: boolean; volume: boolean
   sma50: boolean; sma100: boolean; sma200: boolean; pdHL: boolean; pmHL: boolean
+  matrix?: boolean   // custom: Pruitt Matrix strip (on unless set false)
+  rrs?: boolean      // custom: RRS boxes (off unless turned on with the chart's RRS button)
 }
 export interface ChartConfig extends WindowBase {
   type: 'chart'

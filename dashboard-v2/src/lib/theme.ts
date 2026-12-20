@@ -105,7 +105,8 @@ export function readChartPalette(): ChartPalette {
   const v = (name: string) => resolveColor(`var(${name})`)
   return {
     bg: v('--panel'), text: v('--text-dim'), grid: v('--border-soft'), border: v('--border'),
-    up: v('--up'), down: v('--down'), upSoft: v('--up-soft'), downSoft: v('--down-soft'),
+    // Custom candle colors (blue up, orange down) for easier viewing
+    up: 'rgba(255,241,117,0.64)', down: 'rgba(255,241,117,0.64)', upSoft: 'rgba(46,134,255,0.45)', downSoft: 'rgba(255,140,0,0.45)',
     accent: v('--accent'), dim: v('--text-faint'),
     vwap: v('--ind-vwap'), ema9: v('--ind-ema9'), ema21: v('--ind-ema21'),
     sma50: v('--ind-sma50'), sma100: v('--ind-sma100'), sma200: v('--ind-sma200'), pd: v('--ind-pd'), pm: v('--ind-pm'),
