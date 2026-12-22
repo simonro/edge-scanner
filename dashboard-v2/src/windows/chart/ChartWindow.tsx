@@ -16,6 +16,7 @@ import { useFundamentals } from '../../lib/useFundamentals'
 import { usePoll } from '../../lib/usePoll'
 import { PruittMatrix } from './PruittMatrix'
 import { SectorRrs } from './SectorRrs'
+import { getMmts, MmtsBands, MMTS_LOOK, MMTS_SYMBOLS, statesForBars } from './mmts'
 
 const TF_API: Record<ChartTimeframe, string> = {
   '1m': '1min', '5m': '5min', '15m': '15min', '30m': '30min', '1H': '1hour', '4H': '4hour', '1D': '1day', '1W': '1week',
@@ -65,6 +66,7 @@ interface Refs {
   volume: ISeriesApi<'Histogram'>
   lines: Partial<Record<'vwap' | 'ema9' | 'ema21' | 'sma50' | 'sma100' | 'sma200', Line>>
   priceLines: IPriceLine[]
+  mmts: MmtsBands
 }
 
 const ts = (t: string) => toSecET(t) as UTCTimestamp
@@ -111,6 +113,11 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     return () => { alive = false }
   }, [symbol])
 
+  // Custom: MMTS shading (Nasdaq trend), only on the market charts and only when its button is on
+  const isMarket = !!symbol && MMTS_SYMBOLS.includes(symbol)
+  const mmtsOn = isMarket && win.overlays.mmts === true
+  const { data: mmts, error: mmtsError } = usePoll(getMmts, 120_000, mmtsOn, [mmtsOn])
+
   // create the chart ONCE per mount; everything else is applyOptions/setData
   useEffect(() => {
     const host = hostRef.current
@@ -129,7 +136,9 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     })
     const volume = chart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false })
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
-    refs.current = { chart, candles, volume, lines: {}, priceLines: [] }
+    const mmts = new MmtsBands()
+    candles.attachPrimitive(mmts)
+    refs.current = { chart, candles, volume, lines: {}, priceLines: [], mmts }
 
     const ro = new ResizeObserver(entries => {
       const r = entries[0]?.contentRect
@@ -272,6 +281,11 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     hadDataRef.current = visibleBars.length > 0
   }, [visibleBars, bars, daily, win.overlays, session, symbol, tf, win.extended, selAlert])
 
+  // Custom: MMTS bands behind the candles
+  useEffect(() => {
+    refs.current?.mmts.set(mmtsOn ? statesForBars(visibleBars, tf, mmts ?? null) : [])
+  }, [visibleBars, tf, mmts, mmtsOn])
+
   const set = (patch: Partial<ChartConfig>) => useScreens.getState().updateWindow(win.id, patch)
   const toggleOverlay = (k: keyof ChartOverlays) => set({ overlays: { ...win.overlays, [k]: !win.overlays[k] } })
   const smaNote = (period: number) => (visibleBars.length && visibleBars.length < period ? ` (needs ${period} ${tf} bars, have ${visibleBars.length})` : '')
@@ -301,6 +315,13 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
           <button className={`chip ind${win.overlays.rrs === true ? ' on' : ''}`} style={{ ['--ind' as string]: '#39FF00' }}
             onClick={() => set({ overlays: { ...win.overlays, rrs: win.overlays.rrs !== true } })} title="RRS vs SPY: ticker, sector, industry">
             RRS
+          </button>
+        )}
+        {isMarket && (
+          <button className={`chip ind${mmtsOn ? ' on' : ''}`} style={{ ['--ind' as string]: mmtsOn && mmts ? MMTS_LOOK[mmts.now].color : '#20B2AA' }}
+            onClick={() => set({ overlays: { ...win.overlays, mmts: !mmtsOn } })}
+            title={mmtsOn && mmts ? `Nasdaq trend (MMTS): ${MMTS_LOOK[mmts.now].label} since ${mmts.since}, data through ${mmts.asOf} (${mmts.source}). Teal = Buy, blue = Reduce, orange = Cash. Today can still change until the close.` : 'Nasdaq trend (MMTS): teal = Buy, blue = Reduce, orange = Cash'}>
+            {mmtsOn && mmts ? `MMTS ${MMTS_LOOK[mmts.now].label}` : mmtsOn && mmtsError ? 'MMTS no data' : 'MMTS'}
           </button>
         )}
       </div>

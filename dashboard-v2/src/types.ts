@@ -107,6 +107,7 @@ export interface ChartOverlays {
   sma50: boolean; sma100: boolean; sma200: boolean; pdHL: boolean; pmHL: boolean
   matrix?: boolean   // custom: Pruitt Matrix strip (on unless set false)
   rrs?: boolean      // custom: RRS boxes (off unless turned on with the chart's RRS button)
+  mmts?: boolean     // custom: MMTS market trend shading (off unless turned on; SPY / QQQ charts only)
 }
 export interface ChartConfig extends WindowBase {
   type: 'chart'
