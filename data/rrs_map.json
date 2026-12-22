@@ -1,0 +1,3641 @@
+{
+"built": "2026-12-20",
+"symbols": {
+"A": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"AA": {
+"sector": "XLB",
+"industry": "XME"
+},
+"AAOI": {
+"sector": "XLK",
+"industry": null
+},
+"AAON": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"AAPL": {
+"sector": "XLK",
+"industry": null
+},
+"ABBV": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"ABNB": {
+"sector": "XLY",
+"industry": null
+},
+"ABT": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"ABVX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ACGL": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"ACM": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"ACN": {
+"sector": "XLK",
+"industry": null
+},
+"ADBE": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ADC": {
+"sector": "XLRE",
+"industry": null
+},
+"ADI": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ADM": {
+"sector": "XLP",
+"industry": null
+},
+"ADP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ADSK": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"AEE": {
+"sector": "XLU",
+"industry": null
+},
+"AEHR": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AEIS": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"AEM": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"AEO": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"AEP": {
+"sector": "XLU",
+"industry": null
+},
+"AER": {
+"sector": "XLI",
+"industry": null
+},
+"AFL": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"AFRM": {
+"sector": "XLF",
+"industry": null
+},
+"AGI": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"AGX": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"AHR": {
+"sector": "XLRE",
+"industry": null
+},
+"AIG": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"AIZ": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"AJG": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"AKAM": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ALAB": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ALB": {
+"sector": "XLB",
+"industry": null
+},
+"ALC": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"ALGN": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"ALK": {
+"sector": "XLI",
+"industry": "JETS"
+},
+"ALKS": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"ALL": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"ALLE": {
+"sector": "XLI",
+"industry": null
+},
+"ALLY": {
+"sector": "XLF",
+"industry": null
+},
+"ALNY": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"AMAT": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AMBA": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AMCR": {
+"sector": "XLY",
+"industry": null
+},
+"AMD": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AME": {
+"sector": "XLI",
+"industry": null
+},
+"AMG": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"AMGN": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"AMH": {
+"sector": "XLRE",
+"industry": null
+},
+"AMKR": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AMP": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"AMRZ": {
+"sector": "XLB",
+"industry": null
+},
+"AMT": {
+"sector": "XLRE",
+"industry": null
+},
+"AMZN": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"ANET": {
+"sector": "XLK",
+"industry": null
+},
+"ANF": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"ANT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"AON": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"APA": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"APD": {
+"sector": "XLB",
+"industry": null
+},
+"APG": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"APH": {
+"sector": "XLK",
+"industry": null
+},
+"APO": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"APP": {
+"sector": "XLC",
+"industry": null
+},
+"APTV": {
+"sector": "XLY",
+"industry": null
+},
+"AR": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"ARE": {
+"sector": "XLRE",
+"industry": null
+},
+"ARES": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"ARGX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ARM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ARMK": {
+"sector": "XLI",
+"industry": null
+},
+"ARWR": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"AS": {
+"sector": "XLY",
+"industry": null
+},
+"ASH": {
+"sector": "XLB",
+"industry": null
+},
+"ASML": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ASND": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ASO": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"ASTS": {
+"sector": "XLK",
+"industry": null
+},
+"ASX": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ATI": {
+"sector": "XLI",
+"industry": null
+},
+"ATO": {
+"sector": "XLU",
+"industry": null
+},
+"AU": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"AVAV": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"AVGO": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AWK": {
+"sector": "XLU",
+"industry": null
+},
+"AXON": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"AXP": {
+"sector": "XLF",
+"industry": null
+},
+"AXSM": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"AXTI": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"AZN": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"AZO": {
+"sector": "XLY",
+"industry": null
+},
+"B": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"BA": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"BABA": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"BAC": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"BAH": {
+"sector": "XLI",
+"industry": null
+},
+"BALL": {
+"sector": "XLY",
+"industry": null
+},
+"BAM": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"BAP": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"BAX": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"BBIO": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"BBWI": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"BBY": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"BCS": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"BDX": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"BE": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"BEN": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"BG": {
+"sector": "XLP",
+"industry": null
+},
+"BHP": {
+"sector": "XLB",
+"industry": "XME"
+},
+"BIDU": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"BIIB": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"BILL": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"BIP": {
+"sector": "XLU",
+"industry": null
+},
+"BJ": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"BKNG": {
+"sector": "XLY",
+"industry": null
+},
+"BKR": {
+"sector": "XLE",
+"industry": "OIH"
+},
+"BLK": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"BMRN": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"BMY": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"BN": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"BNS": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"BNTX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"BNY": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"BOX": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"BP": {
+"sector": "XLE",
+"industry": null
+},
+"BR": {
+"sector": "XLK",
+"industry": null
+},
+"BRKR": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"BRO": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"BROS": {
+"sector": "XLY",
+"industry": null
+},
+"BRX": {
+"sector": "XLRE",
+"industry": null
+},
+"BSP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"BSX": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"BTI": {
+"sector": "XLP",
+"industry": null
+},
+"BTSG": {
+"sector": "XLV",
+"industry": null
+},
+"BUD": {
+"sector": "XLP",
+"industry": null
+},
+"BURL": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"BWA": {
+"sector": "XLY",
+"industry": null
+},
+"BWXT": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"BX": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"C": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"CACI": {
+"sector": "XLK",
+"industry": null
+},
+"CAH": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"CAKE": {
+"sector": "XLY",
+"industry": null
+},
+"CARR": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"CASY": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"CAT": {
+"sector": "XLI",
+"industry": null
+},
+"CAVA": {
+"sector": "XLY",
+"industry": null
+},
+"CB": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"CBOE": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"CBRE": {
+"sector": "XLRE",
+"industry": null
+},
+"CBRS": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"CCEP": {
+"sector": "XLP",
+"industry": null
+},
+"CCI": {
+"sector": "XLRE",
+"industry": null
+},
+"CCJ": {
+"sector": "XLE",
+"industry": "URA"
+},
+"CCK": {
+"sector": "XLY",
+"industry": null
+},
+"CCL": {
+"sector": "XLY",
+"industry": null
+},
+"CDNA": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"CDNS": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CDW": {
+"sector": "XLK",
+"industry": null
+},
+"CEG": {
+"sector": "XLU",
+"industry": null
+},
+"CELH": {
+"sector": "XLP",
+"industry": null
+},
+"CF": {
+"sector": "XLB",
+"industry": null
+},
+"CFG": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"CG": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"CGNX": {
+"sector": "XLK",
+"industry": null
+},
+"CGON": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"CHD": {
+"sector": "XLP",
+"industry": null
+},
+"CHKP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CHRD": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"CHRW": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"CHTR": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"CHWY": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"CHYM": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CI": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"CIEN": {
+"sector": "XLK",
+"industry": null
+},
+"CINF": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"CL": {
+"sector": "XLP",
+"industry": null
+},
+"CLH": {
+"sector": "XLI",
+"industry": null
+},
+"CLS": {
+"sector": "XLK",
+"industry": null
+},
+"CLX": {
+"sector": "XLP",
+"industry": null
+},
+"CMCSA": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"CME": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"CMG": {
+"sector": "XLY",
+"industry": null
+},
+"CMI": {
+"sector": "XLI",
+"industry": null
+},
+"CMS": {
+"sector": "XLU",
+"industry": null
+},
+"CNC": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"CNI": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"CNM": {
+"sector": "XLI",
+"industry": null
+},
+"CNP": {
+"sector": "XLU",
+"industry": null
+},
+"CNQ": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"COF": {
+"sector": "XLF",
+"industry": null
+},
+"COGT": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"COHR": {
+"sector": "XLK",
+"industry": null
+},
+"COIN": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"COKE": {
+"sector": "XLP",
+"industry": null
+},
+"COO": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"COP": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"COR": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"COST": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"CP": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"CPAY": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CPB": {
+"sector": "XLP",
+"industry": null
+},
+"CPNG": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"CPRT": {
+"sector": "XLI",
+"industry": null
+},
+"CRBG": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"CRCL": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"CRDO": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"CRH": {
+"sector": "XLB",
+"industry": null
+},
+"CRL": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"CRM": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CROX": {
+"sector": "XLY",
+"industry": null
+},
+"CRS": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"CRWD": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CRWV": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CSCO": {
+"sector": "XLK",
+"industry": null
+},
+"CSGP": {
+"sector": "XLRE",
+"industry": null
+},
+"CSL": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"CSX": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"CTAS": {
+"sector": "XLI",
+"industry": null
+},
+"CTSH": {
+"sector": "XLK",
+"industry": null
+},
+"CVE": {
+"sector": "XLE",
+"industry": null
+},
+"CVLT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"CVNA": {
+"sector": "XLY",
+"industry": null
+},
+"CVS": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"CVX": {
+"sector": "XLE",
+"industry": null
+},
+"CW": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"CYTK": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"D": {
+"sector": "XLU",
+"industry": null
+},
+"DAL": {
+"sector": "XLI",
+"industry": "JETS"
+},
+"DAR": {
+"sector": "XLP",
+"industry": null
+},
+"DASH": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"DBX": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"DD": {
+"sector": "XLB",
+"industry": null
+},
+"DDOG": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"DE": {
+"sector": "XLI",
+"industry": null
+},
+"DECK": {
+"sector": "XLY",
+"industry": null
+},
+"DELL": {
+"sector": "XLK",
+"industry": null
+},
+"DG": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"DGX": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"DHI": {
+"sector": "XLY",
+"industry": "ITB"
+},
+"DHR": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"DINO": {
+"sector": "XLE",
+"industry": null
+},
+"DIS": {
+"sector": "XLC",
+"industry": null
+},
+"DKNG": {
+"sector": "XLY",
+"industry": null
+},
+"DKS": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"DLTR": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"DNTH": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"DOC": {
+"sector": "XLRE",
+"industry": null
+},
+"DOCN": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"DOCU": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"DOV": {
+"sector": "XLI",
+"industry": null
+},
+"DOW": {
+"sector": "XLB",
+"industry": null
+},
+"DPZ": {
+"sector": "XLY",
+"industry": null
+},
+"DRI": {
+"sector": "XLY",
+"industry": null
+},
+"DT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"DTE": {
+"sector": "XLU",
+"industry": null
+},
+"DTM": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"DUK": {
+"sector": "XLU",
+"industry": null
+},
+"DUOL": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"DVA": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"DVN": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"DXCM": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"DY": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"EAT": {
+"sector": "XLY",
+"industry": null
+},
+"EBAY": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"ECHO": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"ECL": {
+"sector": "XLB",
+"industry": null
+},
+"ED": {
+"sector": "XLU",
+"industry": null
+},
+"EFX": {
+"sector": "XLI",
+"industry": null
+},
+"EG": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"EGP": {
+"sector": "XLRE",
+"industry": null
+},
+"EHC": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"EIX": {
+"sector": "XLU",
+"industry": null
+},
+"EL": {
+"sector": "XLP",
+"industry": null
+},
+"ELAN": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"ELF": {
+"sector": "XLP",
+"industry": null
+},
+"ELS": {
+"sector": "XLRE",
+"industry": null
+},
+"ELV": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"EME": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"EMR": {
+"sector": "XLI",
+"industry": null
+},
+"ENB": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"ENPH": {
+"sector": "XLK",
+"industry": "TAN"
+},
+"ENTG": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"EOG": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"EPAM": {
+"sector": "XLK",
+"industry": null
+},
+"EPD": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"EQH": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"EQIX": {
+"sector": "XLRE",
+"industry": null
+},
+"EQNR": {
+"sector": "XLE",
+"industry": null
+},
+"EQT": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"ERAS": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ES": {
+"sector": "XLU",
+"industry": null
+},
+"ESI": {
+"sector": "XLB",
+"industry": null
+},
+"ESTC": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ET": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"ETN": {
+"sector": "XLI",
+"industry": null
+},
+"ETR": {
+"sector": "XLU",
+"industry": null
+},
+"ETSY": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"EVR": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"EVRG": {
+"sector": "XLU",
+"industry": null
+},
+"EW": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"EWBC": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"EXC": {
+"sector": "XLU",
+"industry": null
+},
+"EXE": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"EXEL": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"EXPD": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"EXPE": {
+"sector": "XLY",
+"industry": null
+},
+"EXR": {
+"sector": "XLRE",
+"industry": null
+},
+"FANG": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"FAST": {
+"sector": "XLI",
+"industry": null
+},
+"FBIN": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"FCNCA": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"FCX": {
+"sector": "XLB",
+"industry": "COPX"
+},
+"FDS": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"FDX": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"FDXF": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"FE": {
+"sector": "XLU",
+"industry": null
+},
+"FER": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"FERG": {
+"sector": "XLI",
+"industry": null
+},
+"FFIV": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"FHN": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"FICO": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"FIGR": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"FIS": {
+"sector": "XLK",
+"industry": null
+},
+"FISV": {
+"sector": null,
+"industry": null
+},
+"FITB": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"FIVE": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"FIX": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"FLEX": {
+"sector": "XLK",
+"industry": null
+},
+"FLS": {
+"sector": "XLI",
+"industry": null
+},
+"FLUT": {
+"sector": "XLY",
+"industry": null
+},
+"FN": {
+"sector": "XLK",
+"industry": null
+},
+"FND": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"FNF": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"FNV": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"FORM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"FOXA": {
+"sector": "XLC",
+"industry": null
+},
+"FPS": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"FRO": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"FROG": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"FRVO": {
+"sector": "XLU",
+"industry": null
+},
+"FSLR": {
+"sector": "XLK",
+"industry": "TAN"
+},
+"FTAI": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"FTI": {
+"sector": "XLE",
+"industry": "OIH"
+},
+"FTNT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"FTV": {
+"sector": "XLK",
+"industry": null
+},
+"FUTU": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"FWONK": {
+"sector": "XLC",
+"industry": null
+},
+"G": {
+"sector": "XLK",
+"industry": null
+},
+"GAP": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"GD": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"GDDY": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"GE": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"GEHC": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"GEN": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"GEV": {
+"sector": "XLI",
+"industry": null
+},
+"GFI": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"GFL": {
+"sector": "XLI",
+"industry": null
+},
+"GFS": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"GGG": {
+"sector": "XLI",
+"industry": null
+},
+"GH": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"GILD": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"GIS": {
+"sector": "XLP",
+"industry": null
+},
+"GKOS": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"GLPI": {
+"sector": "XLRE",
+"industry": null
+},
+"GLW": {
+"sector": "XLK",
+"industry": null
+},
+"GM": {
+"sector": "XLY",
+"industry": null
+},
+"GMAB": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"GME": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"GMED": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"GNRC": {
+"sector": "XLI",
+"industry": null
+},
+"GOOG": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"GOOGL": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"GPC": {
+"sector": "XLY",
+"industry": null
+},
+"GPN": {
+"sector": "XLI",
+"industry": null
+},
+"GRMN": {
+"sector": "XLK",
+"industry": null
+},
+"GS": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"GSK": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"GTLB": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"GTX": {
+"sector": "XLY",
+"industry": null
+},
+"GWRE": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"GWW": {
+"sector": "XLI",
+"industry": null
+},
+"H": {
+"sector": "XLY",
+"industry": null
+},
+"HAL": {
+"sector": "XLE",
+"industry": "OIH"
+},
+"HALO": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"HAS": {
+"sector": "XLY",
+"industry": null
+},
+"HCA": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"HD": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"HDB": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"HEI": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"HIG": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"HII": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"HLT": {
+"sector": "XLY",
+"industry": null
+},
+"HNGE": {
+"sector": "XLV",
+"industry": null
+},
+"HON": {
+"sector": "XLI",
+"industry": null
+},
+"HONA": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"HOOD": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"HPE": {
+"sector": "XLK",
+"industry": null
+},
+"HPQ": {
+"sector": "XLK",
+"industry": null
+},
+"HRB": {
+"sector": "XLY",
+"industry": null
+},
+"HRL": {
+"sector": "XLP",
+"industry": null
+},
+"HSBC": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"HSIC": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"HST": {
+"sector": "XLRE",
+"industry": null
+},
+"HSY": {
+"sector": "XLP",
+"industry": null
+},
+"HTHT": {
+"sector": "XLY",
+"industry": null
+},
+"HUBB": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"HUBS": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"HUM": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"HUT": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"HWM": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"HZN": {
+"sector": "XLU",
+"industry": null
+},
+"IBKR": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"IBM": {
+"sector": "XLK",
+"industry": null
+},
+"IBN": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"ICE": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"ICLR": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"IDXX": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"IEX": {
+"sector": "XLI",
+"industry": null
+},
+"IFF": {
+"sector": "XLB",
+"industry": null
+},
+"ILMN": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"INCY": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"INGM": {
+"sector": "XLK",
+"industry": null
+},
+"INSM": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"INTC": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"INTU": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"INVH": {
+"sector": "XLRE",
+"industry": null
+},
+"IONQ": {
+"sector": "XLK",
+"industry": null
+},
+"IONS": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"IOT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"IP": {
+"sector": "XLY",
+"industry": null
+},
+"IQV": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"IR": {
+"sector": "XLI",
+"industry": null
+},
+"IRM": {
+"sector": "XLRE",
+"industry": null
+},
+"ISRG": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"IT": {
+"sector": "XLK",
+"industry": null
+},
+"ITT": {
+"sector": "XLI",
+"industry": null
+},
+"ITW": {
+"sector": "XLI",
+"industry": null
+},
+"IVZ": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"J": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"JAN": {
+"sector": "XLRE",
+"industry": null
+},
+"JAZZ": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"JBHT": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"JBL": {
+"sector": "XLK",
+"industry": null
+},
+"JCI": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"JD": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"JHX": {
+"sector": "XLB",
+"industry": null
+},
+"JKHY": {
+"sector": "XLK",
+"industry": null
+},
+"JLL": {
+"sector": "XLRE",
+"industry": null
+},
+"JNJ": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"JPM": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"KDP": {
+"sector": "XLP",
+"industry": null
+},
+"KEY": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"KEYS": {
+"sector": "XLK",
+"industry": null
+},
+"KGC": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"KHC": {
+"sector": "XLP",
+"industry": null
+},
+"KIM": {
+"sector": "XLRE",
+"industry": null
+},
+"KKR": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"KLAC": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"KMB": {
+"sector": "XLP",
+"industry": null
+},
+"KMI": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"KMX": {
+"sector": "XLY",
+"industry": null
+},
+"KNTK": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"KNX": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"KO": {
+"sector": "XLP",
+"industry": null
+},
+"KOD": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"KR": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"KRMN": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"KSS": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"KTOS": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"KVYO": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"KYMR": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"L": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"LDOS": {
+"sector": "XLK",
+"industry": null
+},
+"LEN": {
+"sector": "XLY",
+"industry": "ITB"
+},
+"LFST": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"LH": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"LHX": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"LII": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"LIN": {
+"sector": "XLB",
+"industry": null
+},
+"LIND": {
+"sector": "XLY",
+"industry": null
+},
+"LITE": {
+"sector": "XLK",
+"industry": null
+},
+"LLY": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"LMT": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"LNG": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"LNT": {
+"sector": "XLU",
+"industry": null
+},
+"LOW": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"LPLA": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"LQDA": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"LRCX": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"LSCC": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"LTH": {
+"sector": "XLY",
+"industry": null
+},
+"LULU": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"LUV": {
+"sector": "XLI",
+"industry": "JETS"
+},
+"LVS": {
+"sector": "XLY",
+"industry": null
+},
+"LYB": {
+"sector": "XLB",
+"industry": null
+},
+"LYV": {
+"sector": "XLC",
+"industry": null
+},
+"M": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"MA": {
+"sector": "XLF",
+"industry": null
+},
+"MAA": {
+"sector": "XLRE",
+"industry": null
+},
+"MANH": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"MAR": {
+"sector": "XLY",
+"industry": null
+},
+"MAS": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"MBGL": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"MBX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"MCD": {
+"sector": "XLY",
+"industry": null
+},
+"MCHP": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"MCK": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"MCO": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"MDB": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"MDGL": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"MDLN": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"MDLZ": {
+"sector": "XLP",
+"industry": null
+},
+"MDT": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"MEDP": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"MELI": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"MET": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"META": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"METAM": {
+"sector": null,
+"industry": null
+},
+"MGM": {
+"sector": "XLY",
+"industry": null
+},
+"MGNI": {
+"sector": "XLC",
+"industry": null
+},
+"MHK": {
+"sector": "XLY",
+"industry": null
+},
+"MKC": {
+"sector": "XLP",
+"industry": null
+},
+"MKL": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"MKSI": {
+"sector": "XLK",
+"industry": null
+},
+"MLI": {
+"sector": "XLI",
+"industry": null
+},
+"MLM": {
+"sector": "XLB",
+"industry": null
+},
+"MMED": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"MMM": {
+"sector": "XLI",
+"industry": null
+},
+"MNST": {
+"sector": "XLP",
+"industry": null
+},
+"MO": {
+"sector": "XLP",
+"industry": null
+},
+"MOD": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"MOH": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"MOS": {
+"sector": "XLB",
+"industry": null
+},
+"MP": {
+"sector": "XLB",
+"industry": "XME"
+},
+"MPC": {
+"sector": "XLE",
+"industry": null
+},
+"MPLX": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"MPWR": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"MRK": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"MRNA": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"MRSH": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"MRVL": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"MS": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"MSCI": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"MSFT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"MSI": {
+"sector": "XLK",
+"industry": null
+},
+"MSM": {
+"sector": "XLI",
+"industry": null
+},
+"MSTR": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"MTB": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"MTCH": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"MTD": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"MTN": {
+"sector": "XLY",
+"industry": null
+},
+"MTSI": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"MTZ": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"MU": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"MUSA": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"MXL": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"NAVN": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"NBIS": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"NBIX": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"NCLH": {
+"sector": "XLY",
+"industry": null
+},
+"NDAQ": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"NDSN": {
+"sector": "XLI",
+"industry": null
+},
+"NEE": {
+"sector": "XLU",
+"industry": null
+},
+"NEM": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"NET": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"NI": {
+"sector": "XLU",
+"industry": null
+},
+"NKE": {
+"sector": "XLY",
+"industry": null
+},
+"NLY": {
+"sector": "XLRE",
+"industry": null
+},
+"NNN": {
+"sector": "XLRE",
+"industry": null
+},
+"NOC": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"NOW": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"NRG": {
+"sector": "XLU",
+"industry": null
+},
+"NSC": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"NTAP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"NTES": {
+"sector": "XLC",
+"industry": "ESPO"
+},
+"NTNX": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"NTR": {
+"sector": "XLB",
+"industry": null
+},
+"NTRA": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"NTSK": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"NUE": {
+"sector": "XLB",
+"industry": "XME"
+},
+"NVDA": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"NVO": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"NVR": {
+"sector": "XLY",
+"industry": "ITB"
+},
+"NVS": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"NVT": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"NXPI": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"NXT": {
+"sector": "XLK",
+"industry": "TAN"
+},
+"NYT": {
+"sector": "XLC",
+"industry": null
+},
+"O": {
+"sector": "XLRE",
+"industry": null
+},
+"OC": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"ODFL": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"OKE": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"OKLO": {
+"sector": "XLU",
+"industry": null
+},
+"OKTA": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"OLLI": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"OMC": {
+"sector": "XLC",
+"industry": null
+},
+"ON": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ONC": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ONON": {
+"sector": "XLY",
+"industry": null
+},
+"ONTO": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"ORA": {
+"sector": "XLU",
+"industry": null
+},
+"ORCL": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ORKA": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ORLY": {
+"sector": "XLY",
+"industry": null
+},
+"OSCR": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"OTIS": {
+"sector": "XLI",
+"industry": null
+},
+"OVV": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"OXY": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"P": {
+"sector": "XLK",
+"industry": null
+},
+"PAAS": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"PANW": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"PAYC": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"PAYX": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"PBF": {
+"sector": "XLE",
+"industry": null
+},
+"PBR": {
+"sector": "XLE",
+"industry": null
+},
+"PCAR": {
+"sector": "XLI",
+"industry": null
+},
+"PCOR": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"PCVX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"PDD": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"PEG": {
+"sector": "XLU",
+"industry": null
+},
+"PEP": {
+"sector": "XLP",
+"industry": null
+},
+"PFE": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"PFG": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"PFGC": {
+"sector": "XLP",
+"industry": null
+},
+"PG": {
+"sector": "XLP",
+"industry": null
+},
+"PGR": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"PH": {
+"sector": "XLI",
+"industry": null
+},
+"PHM": {
+"sector": "XLY",
+"industry": "ITB"
+},
+"PINS": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"PKG": {
+"sector": "XLY",
+"industry": null
+},
+"PLD": {
+"sector": "XLRE",
+"industry": null
+},
+"PLTR": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"PM": {
+"sector": "XLP",
+"industry": null
+},
+"PNC": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"PNFP": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"PNR": {
+"sector": "XLI",
+"industry": null
+},
+"PNW": {
+"sector": "XLU",
+"industry": null
+},
+"PODD": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"POOL": {
+"sector": "XLI",
+"industry": null
+},
+"POWL": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"PPG": {
+"sector": "XLB",
+"industry": null
+},
+"PPL": {
+"sector": "XLU",
+"industry": null
+},
+"PR": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"PRAX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"PRMB": {
+"sector": "XLP",
+"industry": null
+},
+"PRU": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"PSA": {
+"sector": "XLRE",
+"industry": null
+},
+"PSX": {
+"sector": "XLE",
+"industry": null
+},
+"PTGX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"PWR": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"PYPL": {
+"sector": "XLF",
+"industry": null
+},
+"Q": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"QCOM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"QLYS": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"QNT": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"QSR": {
+"sector": "XLY",
+"industry": null
+},
+"RACE": {
+"sector": "XLY",
+"industry": null
+},
+"RAL": {
+"sector": "XLK",
+"industry": null
+},
+"RBA": {
+"sector": "XLI",
+"industry": null
+},
+"RBLX": {
+"sector": "XLC",
+"industry": "ESPO"
+},
+"RBRK": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"RCL": {
+"sector": "XLY",
+"industry": null
+},
+"RDDT": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"REG": {
+"sector": "XLRE",
+"industry": null
+},
+"REGN": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"RELY": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"RF": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"RGA": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"RGEN": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"RGLD": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"RH": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"RIO": {
+"sector": "XLB",
+"industry": "XME"
+},
+"RIOT": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"RJF": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"RKLB": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"RKT": {
+"sector": "XLF",
+"industry": null
+},
+"RL": {
+"sector": "XLY",
+"industry": null
+},
+"RLAY": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"RMBS": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"RMD": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"RNR": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"ROIV": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"ROK": {
+"sector": "XLI",
+"industry": null
+},
+"ROL": {
+"sector": "XLY",
+"industry": null
+},
+"ROP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ROST": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"RPM": {
+"sector": "XLB",
+"industry": null
+},
+"RPRX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"RRC": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"RRX": {
+"sector": "XLI",
+"industry": null
+},
+"RS": {
+"sector": "XLB",
+"industry": "XME"
+},
+"RSG": {
+"sector": "XLI",
+"industry": null
+},
+"RTX": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"RVMD": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"RVTY": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"RXO": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"RY": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"RYTM": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"S": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"SAIA": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"SAIL": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"SANM": {
+"sector": "XLK",
+"industry": null
+},
+"SAP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"SARO": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"SBAC": {
+"sector": "XLRE",
+"industry": null
+},
+"SBUX": {
+"sector": "XLY",
+"industry": null
+},
+"SCCO": {
+"sector": "XLB",
+"industry": "COPX"
+},
+"SCHW": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"SCI": {
+"sector": "XLY",
+"industry": null
+},
+"SE": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"SEI": {
+"sector": "XLE",
+"industry": "OIH"
+},
+"SFM": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"SGI": {
+"sector": "XLY",
+"industry": null
+},
+"SHAZ": {
+"sector": "XLK",
+"industry": null
+},
+"SHEL": {
+"sector": "XLE",
+"industry": null
+},
+"SHOP": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"SHW": {
+"sector": "XLB",
+"industry": null
+},
+"SIG": {
+"sector": "XLY",
+"industry": null
+},
+"SIMO": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"SIRI": {
+"sector": "XLC",
+"industry": null
+},
+"SITM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"SJM": {
+"sector": "XLP",
+"industry": null
+},
+"SKHY": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"SLB": {
+"sector": "XLE",
+"industry": "OIH"
+},
+"SM": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"SMCI": {
+"sector": "XLK",
+"industry": null
+},
+"SMMT": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"SMTC": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"SN": {
+"sector": "XLY",
+"industry": null
+},
+"SNA": {
+"sector": "XLI",
+"industry": null
+},
+"SNDK": {
+"sector": "XLK",
+"industry": null
+},
+"SNOW": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"SNPS": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"SNX": {
+"sector": "XLK",
+"industry": null
+},
+"SNY": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"SO": {
+"sector": "XLU",
+"industry": null
+},
+"SOLS": {
+"sector": "XLB",
+"industry": null
+},
+"SONY": {
+"sector": "XLK",
+"industry": null
+},
+"SPCX": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"SPG": {
+"sector": "XLRE",
+"industry": null
+},
+"SPGI": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"SPHR": {
+"sector": "XLC",
+"industry": null
+},
+"SPOT": {
+"sector": "XLC",
+"industry": "FDN"
+},
+"SRE": {
+"sector": "XLU",
+"industry": null
+},
+"SSNC": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"STE": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"STLD": {
+"sector": "XLB",
+"industry": "XME"
+},
+"STM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"STRC": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"STRL": {
+"sector": "XLI",
+"industry": "PAVE"
+},
+"STT": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"STX": {
+"sector": "XLK",
+"industry": null
+},
+"STZ": {
+"sector": "XLP",
+"industry": null
+},
+"SU": {
+"sector": "XLE",
+"industry": null
+},
+"SUI": {
+"sector": "XLRE",
+"industry": null
+},
+"SUNB": {
+"sector": "XLI",
+"industry": null
+},
+"SW": {
+"sector": "XLY",
+"industry": null
+},
+"SWK": {
+"sector": "XLI",
+"industry": null
+},
+"SWKS": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"SYF": {
+"sector": "XLF",
+"industry": null
+},
+"SYK": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"SYM": {
+"sector": "XLI",
+"industry": null
+},
+"SYRE": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"SYY": {
+"sector": "XLP",
+"industry": null
+},
+"T": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"TAP": {
+"sector": "XLP",
+"industry": null
+},
+"TCOM": {
+"sector": "XLY",
+"industry": null
+},
+"TD": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"TDG": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"TDY": {
+"sector": "XLK",
+"industry": null
+},
+"TEAM": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"TECK": {
+"sector": "XLB",
+"industry": "COPX"
+},
+"TEL": {
+"sector": "XLK",
+"industry": null
+},
+"TEM": {
+"sector": "XLV",
+"industry": null
+},
+"TENB": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"TER": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"TEVA": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"TFC": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"TFX": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"TGT": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"TGTX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"THC": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"TIGO": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"TJX": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"TKO": {
+"sector": "XLC",
+"industry": null
+},
+"TKR": {
+"sector": "XLI",
+"industry": null
+},
+"TLN": {
+"sector": "XLU",
+"industry": null
+},
+"TMO": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"TMUS": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"TOL": {
+"sector": "XLY",
+"industry": "ITB"
+},
+"TOST": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"TPG": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"TPL": {
+"sector": "XLE",
+"industry": "XOP"
+},
+"TPR": {
+"sector": "XLY",
+"industry": null
+},
+"TRGP": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"TRI": {
+"sector": "XLI",
+"industry": null
+},
+"TRMB": {
+"sector": "XLK",
+"industry": null
+},
+"TROW": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"TRP": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"TRU": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"TRV": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"TSCO": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"TSEM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"TSLA": {
+"sector": "XLY",
+"industry": null
+},
+"TSM": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"TSN": {
+"sector": "XLP",
+"industry": null
+},
+"TT": {
+"sector": "XLI",
+"industry": "XHB"
+},
+"TTAN": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"TTD": {
+"sector": "XLC",
+"industry": null
+},
+"TTMI": {
+"sector": "XLK",
+"industry": null
+},
+"TTWO": {
+"sector": "XLC",
+"industry": "ESPO"
+},
+"TW": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"TWLO": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"TWST": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"TXG": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"TXN": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"TXRH": {
+"sector": "XLY",
+"industry": null
+},
+"TXT": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"TYL": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"U": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"UAL": {
+"sector": "XLI",
+"industry": "JETS"
+},
+"UBER": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"UDR": {
+"sector": "XLRE",
+"industry": null
+},
+"UHS": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"UL": {
+"sector": "XLP",
+"industry": null
+},
+"ULTA": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"UMBF": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"UNH": {
+"sector": "XLV",
+"industry": "IHF"
+},
+"UNM": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"UNP": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"UPS": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"URBN": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"URI": {
+"sector": "XLI",
+"industry": null
+},
+"USB": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"USFD": {
+"sector": "XLP",
+"industry": null
+},
+"UTHR": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"V": {
+"sector": "XLF",
+"industry": null
+},
+"VEEV": {
+"sector": "XLV",
+"industry": null
+},
+"VFC": {
+"sector": "XLY",
+"industry": null
+},
+"VIAV": {
+"sector": "XLK",
+"industry": null
+},
+"VICI": {
+"sector": "XLRE",
+"industry": null
+},
+"VICR": {
+"sector": "XLK",
+"industry": null
+},
+"VIK": {
+"sector": "XLY",
+"industry": null
+},
+"VKTX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"VLO": {
+"sector": "XLE",
+"industry": null
+},
+"VLTO": {
+"sector": "XLI",
+"industry": null
+},
+"VMC": {
+"sector": "XLB",
+"industry": null
+},
+"VMRK": {
+"sector": "XLRE",
+"industry": null
+},
+"VRSK": {
+"sector": "XLI",
+"industry": null
+},
+"VRSN": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"VRT": {
+"sector": "XLI",
+"industry": "GRID"
+},
+"VRTX": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"VSAT": {
+"sector": "XLK",
+"industry": null
+},
+"VST": {
+"sector": "XLU",
+"industry": null
+},
+"VSXY": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"VTR": {
+"sector": "XLRE",
+"industry": null
+},
+"VTRS": {
+"sector": "XLV",
+"industry": "XPH"
+},
+"VVV": {
+"sector": "XLY",
+"industry": null
+},
+"VXX": {
+"sector": null,
+"industry": null
+},
+"VYLR": {
+"sector": "XLF",
+"industry": null
+},
+"VZ": {
+"sector": "XLC",
+"industry": "IYZ"
+},
+"W": {
+"sector": "XLY",
+"industry": "FDN"
+},
+"WAB": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"WAT": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"WCC": {
+"sector": "XLI",
+"industry": null
+},
+"WCN": {
+"sector": "XLI",
+"industry": null
+},
+"WDAY": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"WDC": {
+"sector": "XLK",
+"industry": null
+},
+"WEC": {
+"sector": "XLU",
+"industry": null
+},
+"WELL": {
+"sector": "XLRE",
+"industry": null
+},
+"WFC": {
+"sector": "XLF",
+"industry": "KBE"
+},
+"WHR": {
+"sector": "XLY",
+"industry": null
+},
+"WING": {
+"sector": "XLY",
+"industry": null
+},
+"WM": {
+"sector": "XLI",
+"industry": null
+},
+"WMB": {
+"sector": "XLE",
+"industry": "AMLP"
+},
+"WMT": {
+"sector": "XLP",
+"industry": "XRT"
+},
+"WOLF": {
+"sector": "XLK",
+"industry": "SMH"
+},
+"WPC": {
+"sector": "XLRE",
+"industry": null
+},
+"WPM": {
+"sector": "XLB",
+"industry": "GDX"
+},
+"WRB": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"WSM": {
+"sector": "XLY",
+"industry": "XRT"
+},
+"WSO": {
+"sector": "XLI",
+"industry": null
+},
+"WST": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"WTRG": {
+"sector": "XLU",
+"industry": null
+},
+"WTW": {
+"sector": "XLF",
+"industry": "KIE"
+},
+"WWD": {
+"sector": "XLI",
+"industry": "ITA"
+},
+"WY": {
+"sector": "XLRE",
+"industry": null
+},
+"WYNN": {
+"sector": "XLY",
+"industry": null
+},
+"XEL": {
+"sector": "XLU",
+"industry": null
+},
+"XENE": {
+"sector": "XLV",
+"industry": "XBI"
+},
+"XOM": {
+"sector": "XLE",
+"industry": null
+},
+"XP": {
+"sector": "XLF",
+"industry": "IAI"
+},
+"XPO": {
+"sector": "XLI",
+"industry": "IYT"
+},
+"XYL": {
+"sector": "XLI",
+"industry": null
+},
+"XYZ": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"YOU": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"YUM": {
+"sector": "XLY",
+"industry": null
+},
+"YUMC": {
+"sector": "XLY",
+"industry": null
+},
+"ZBH": {
+"sector": "XLV",
+"industry": "IHI"
+},
+"ZBRA": {
+"sector": "XLK",
+"industry": null
+},
+"ZETA": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ZION": {
+"sector": "XLF",
+"industry": "KRE"
+},
+"ZM": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ZS": {
+"sector": "XLK",
+"industry": "IGV"
+},
+"ZTS": {
+"sector": "XLV",
+"industry": "XPH"
+}
+}
+}
