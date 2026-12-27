@@ -231,6 +231,7 @@ while dragging to turn off snapping.
 | **Chart** | Intraday and daily candles with extended hours, VWAP, EMAs, daily SMAs, prior-day and premarket levels |
 | **Rankings** | Ranked lists: RVOL leaders, gainers and losers (from the close or the open), 5-minute movers, premarket gainers, losers and volume, and a new high / low of day stream |
 | **News** | Market-wide news, or news for the linked symbol |
+| **GEX** | Dealer gamma exposure for the linked symbol: call wall, put wall, gamma flip, net GEX and the largest strikes, with a watchlist's positive and negative readings underneath. Needs Schwab as the data provider; option chains are requested only while the window is open |
 | **Stock Info** | Live per-symbol state plus fundamentals |
 | **Watchlist** | Editable symbol lists with live columns |
 | **Clock** | Eastern time, session phase, market regime, SPY and feed health |

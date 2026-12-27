@@ -237,6 +237,7 @@ exists. To be told by GitHub instead, use **Watch, then Custom, then Releases** 
 | `scanner/` | the engine: data providers, per-symbol state, indicators, setups, universe filters, API |
 | `scanner/trigger_catalog.py` | every trigger a custom setup can use |
 | `scanner/conditions.py` | the conditions setups and universe filters can check |
+| `scanner/gex.py` | gamma exposure levels from option chains, for the GEX window |
 | `scanner/data/` | market-data providers (`alpaca.py`, `schwab.py`) behind one interface |
 | `scanner/custom_setups_defaults.json` | sample setups, seeded on first run |
 | `scanner/setup_library.json` | the setup library (`scripts/install_setup_library.py`) |

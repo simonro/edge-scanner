@@ -332,3 +332,26 @@ def test_v2_watchlists_crud(client: TestClient):
 def test_v2_static_mount_without_build(client: TestClient):
     r = client.get("/v2/anything")
     assert r.status_code in (200, 503)   # 503 until dashboard-v2/dist exists; 200 once built
+
+
+def test_gex_routes(client):
+    """No GEX service (Alpaca, or --no-live): the window is told so instead of failing."""
+    assert client.get("/api/v2/gex?symbols=AAA").json() == {"available": False, "rows": {}}
+    one = client.get("/api/v2/gex/aaa").json()
+    assert one["symbol"] == "AAA" and one["available"] is False and one["strikes"] == []
+
+
+def test_gex_rows(tmp_path):
+    from scanner.gex import GexService
+    from scanner.api_v2 import register_v2_routes
+    from fastapi import FastAPI
+    state = AppState(scanner=FakeScanner(_states()), feed=None)  # type: ignore[arg-type]
+    state.gex = GexService(lambda sym, days: {}, lambda sym: 10.0)
+    app = FastAPI()
+    register_v2_routes(app, state, layouts_dir=tmp_path / "layouts", watchlists_path=tmp_path / "wl.json",
+                       fundamentals_path=tmp_path / "fund.json", universe_csv=tmp_path / "nope.csv",
+                       sector_csv=tmp_path / "nope2.csv")
+    got = TestClient(app).get("/api/v2/gex?symbols=aaa,ZZZZ").json()
+    assert got["available"] and got["rows"]["AAA"]["note"] == "loading"
+    assert got["rows"]["ZZZZ"]["note"] == "not scanned"
+    assert state.gex.next_symbol() == "AAA"            # only the loaded stock is requested

@@ -882,6 +882,35 @@ def register_v2_routes(app: FastAPI, app_state, **state_kw) -> V2State:
     async def v2_watchlist_delete(wl_id: str) -> JSONResponse:
         return JSONResponse({"ok": v2.watchlists.delete(wl_id)})
 
+    # ── GEX (scanner/gex.py) ─────────────────────────────────────────────────
+
+    @app.get("/api/v2/gex")
+    async def v2_gex_many(symbols: str = Query("")) -> JSONResponse:
+        """Levels for several symbols, without the per-strike bars."""
+        svc = getattr(app_state, "gex", None)
+        want = list(dict.fromkeys(s.strip().upper() for s in symbols.split(",") if s.strip()))[:200]
+        rows: dict[str, dict] = {}
+        if svc is not None:
+            # Only loaded stocks: a watchlist can hold names the scanner has no price for.
+            loaded = getattr(scanner, "_states", {}) or {}
+            svc.want_list([s for s in want if s in loaded])
+            rows = {s: svc.summary(s) for s in want}
+            for s, r in rows.items():
+                if s not in loaded and r["note"] == "loading":
+                    r["note"] = "not scanned"
+        return JSONResponse(clean({"available": bool(svc and svc.available), "rows": rows}))
+
+    @app.get("/api/v2/gex/{symbol}")
+    async def v2_gex_one(symbol: str) -> JSONResponse:
+        """Levels and net GEX by strike for the stock on screen."""
+        svc = getattr(app_state, "gex", None)
+        if svc is None or not svc.available:
+            return JSONResponse({"available": False, "symbol": symbol.upper(), "ok": False,
+                                 "note": "unavailable", "strikes": []})
+        sym = symbol.upper()
+        svc.want_view(sym)
+        return JSONResponse(clean({"available": True, **svc.detail(sym)}))
+
     return v2
 
 

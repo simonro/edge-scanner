@@ -582,6 +582,25 @@ class SchwabFeed(DataFeed):
                 log.warning("Schwab quotes batch failed: %s", exc)
         return result
 
+    def get_option_chain(self, symbol: str, days: int = 45) -> dict:
+        """Raw option chain JSON for the next `days` days (scanner/gex.py).
+
+        Schwab answers 502 "Body buffer overflow" when a chain is too large, so a
+        refused request is asked again with fewer days and strikes, not repeated.
+        """
+        today = datetime.now(_ET).date()
+        last = None
+        for span, strikes in ((days, 80), (min(days, 21), 60), (min(days, 8), 40)):
+            _LIMITER.acquire()
+            resp = self._client.option_chains(
+                symbol, contractType="ALL", strikeCount=strikes, includeUnderlyingQuote=True,
+                fromDate=today, toDate=date.fromordinal(today.toordinal() + span))
+            last = resp
+            if getattr(resp, "status_code", 200) < 500:
+                break
+        last.raise_for_status()
+        return last.json() or {}
+
     # ── Streaming ─────────────────────────────────────────────────────────────
 
     @staticmethod

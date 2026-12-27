@@ -55,7 +55,7 @@ export type SortDir = 'asc' | 'desc'
 export type LinkColor = 'none' | 'red' | 'green' | 'blue' | 'yellow' | 'purple'
 export const LINK_COLORS: Exclude<LinkColor, 'none'>[] = ['red', 'green', 'blue', 'yellow', 'purple']
 
-export type WindowType = 'scanner' | 'chart' | 'toplist' | 'news' | 'stockinfo' | 'watchlist' | 'clock' | 'setupcheck'
+export type WindowType = 'scanner' | 'chart' | 'toplist' | 'news' | 'stockinfo' | 'watchlist' | 'clock' | 'setupcheck' | 'gex'
 /** alert producers on the unified feed */
 export type FeedId = 'system' | 'custom'
 export type ToneName = 'ping' | 'chime' | 'buzz' | 'off'
@@ -157,9 +157,12 @@ export interface ClockConfig extends WindowBase { type: 'clock'; showSpy: boolea
 /** Setup check: every setup, what it did on one stock in the last few minutes, and why. */
 export interface SetupCheckConfig extends WindowBase { type: 'setupcheck'; symbol: string | null; minutes: number }
 
+/** Dealer gamma for one stock, with a watchlist's readings underneath. */
+export interface GexConfig extends WindowBase { type: 'gex'; symbol: string | null; watchlistId: string | null }
+
 export type WindowConfig =
   | ScannerConfig | ChartConfig | ToplistConfig | NewsConfig
-  | StockInfoConfig | WatchlistConfig | ClockConfig | SetupCheckConfig
+  | StockInfoConfig | WatchlistConfig | ClockConfig | SetupCheckConfig | GexConfig
 
 export interface Screen {
   id: string
@@ -394,3 +397,21 @@ export interface SetupCheckPayload {
   symbol: string; found: boolean; message?: string; price?: number | null; last_bar?: number | null
   minutes?: number; since?: number; generated?: number; recording?: boolean; setups: CheckRow[]
 }
+
+// ── GEX (/api/v2/gex) ────────────────────────────────────────────────────────
+export interface GexLevels {
+  ok: boolean
+  /** why there are no levels: "loading", "too few options", "not scanned", "unavailable" */
+  note: string
+  /** $ of stock dealers trade per 1% move; positive = they lean against it */
+  net: number | null
+  regime: 'pos' | 'neg' | null
+  flip: number | null; call_wall: number | null; put_wall: number | null
+  /** epoch seconds of the option chain */
+  as_of: number | null
+  /** whose options were used (QQQ for QQQM, SPY for VOO) */
+  source: string
+}
+export interface GexRow extends GexLevels { symbol: string; price: number | null }
+export interface GexDetail extends GexRow { available: boolean; strikes: { k: number; gex: number }[] }
+export interface GexManyPayload { available: boolean; rows: Record<string, GexRow> }
