@@ -14,6 +14,10 @@ everything already cached and takes minutes.
 REST only: it never opens a stream and never binds a port, so it is safe to run
 while a scanner is live. Same date ranges as run_live.py. Logs to
 data/schwab/refresh.log.
+
+It never opens a browser. When the weekly Schwab login is over, or has about an
+hour left, it stops with one message in the log: run scripts/schwab_auth.py,
+then start it again. What it already downloaded is kept.
 """
 from __future__ import annotations
 
@@ -34,6 +38,7 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(override=True)
 
 from scanner.data import make_feed        # noqa: E402
+from scanner.data.schwab import SchwabLoginNeeded, check_login  # noqa: E402
 from scanner.universe import load_universe  # noqa: E402
 
 
@@ -58,8 +63,18 @@ def main() -> int:
         (Path("data/universe_all.csv") if Path("data/universe_all.csv").exists() else Path("data/universe.csv"))
     symbols = load_universe(universe)
     log.info("refreshing Schwab cache for %d symbols from %s", len(symbols), universe)
-    feed = make_feed("schwab")
     end = date.today() if time.localtime().tm_hour >= 17 else date.today() - timedelta(days=1)
+    try:
+        return refresh(symbols, end, args, log)
+    except SchwabLoginNeeded as exc:
+        log.error("STOPPED: %s Then start this refresh again; what is already downloaded is kept.", exc)
+        return 1
+
+
+def refresh(symbols: list[str], end: date, args: argparse.Namespace, log: logging.Logger) -> int:
+    check_login()              # before the client exists: it would ask for a login itself
+    feed = make_feed("schwab")
+    feed.stop_without_login = True
     t0 = time.time()
 
     def tick(done: int, total: int, label: str) -> None:
