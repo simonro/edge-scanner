@@ -126,6 +126,52 @@ def refresh_token_age_days(db: Path = _TOKENS_DB) -> float | None:
         return None
 
 
+class SchwabLoginNeeded(RuntimeError):
+    """The weekly Schwab login has ended or is about to: only a person can renew it."""
+
+
+# schwabdev starts a new browser login on EVERY request once the login has less
+# than 60.5 minutes left. Stop just before that (schwab_auth.py asks for the new
+# login from the same point on).
+_LOGIN_MIN_LEFT = 61
+
+
+def check_login() -> None:
+    """Raise SchwabLoginNeeded when the shared login is over or in its last hour.
+    An unknown age passes: SchwabFeed itself refuses to start without a token."""
+    age = refresh_token_age_days()
+    if age is None:
+        return
+    left = (_REFRESH_TOKEN_DAYS - age) * 24 * 60
+    if left < _LOGIN_MIN_LEFT:
+        state = "has expired" if left <= 0 else f"ends in {left:.0f} min"
+        raise SchwabLoginNeeded(f"Schwab login {state}. Run: python scripts/schwab_auth.py")
+
+
+_login_told = 0.0
+
+
+def _no_browser_login(_url: str) -> None:
+    """schwabdev asks for a login here, up to twice a second. A feed never opens a
+    browser or waits at a prompt; it says so once every 10 minutes."""
+    global _login_told
+    now = time.monotonic()
+    if not _login_told or now - _login_told > 600:
+        _login_told = now
+        log.error("Schwab login must be renewed. Run: python scripts/schwab_auth.py")
+    return None
+
+
+def _load_cached(symbol: str, cache_dir: Path) -> pd.DataFrame | None:
+    """The cached frame, or None when the file cannot be read (a crash in the
+    middle of a write leaves one like that): it is then downloaded again."""
+    try:
+        return parquet.load(symbol, cache_dir)
+    except Exception as exc:
+        log.warning("Damaged cache file for %s in %s, downloading it again: %s", symbol, cache_dir, exc)
+        return None
+
+
 def _covers(df: pd.DataFrame, start: date, slack_days: int = 6) -> bool:
     """True when a cached frame reaches back to `start` (allowing for weekends
     and holidays at the front of the range)."""
@@ -309,19 +355,19 @@ class SchwabFeed(DataFeed):
         self._ended_daily = _AskedEnd(self._cache_dir)
         self._ended_intraday = _AskedEnd(self._intraday_cache_dir)
         self._in_batch = False
+        # The nightly refresh sets this: history downloads then stop with
+        # SchwabLoginNeeded when the login runs out, instead of failing one by one.
+        self.stop_without_login = False
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._intraday_cache_dir.mkdir(parents=True, exist_ok=True)
 
         if client is not None:
             self._client = client            # injected (tests)
         else:
+            # In the login's last hour schwabdev no longer renews the 30-minute
+            # access token either, so a start then would fail on every request.
+            check_login()
             age = refresh_token_age_days()
-            if age is not None and age >= _REFRESH_TOKEN_DAYS:
-                # schwabdev would otherwise stop at a console prompt waiting
-                # for a browser login, which hangs an unattended start.
-                raise RuntimeError(
-                    f"Schwab login expired ({age:.0f} days since the last login; Schwab allows "
-                    f"{_REFRESH_TOKEN_DAYS}). Run: python scripts/schwab_auth.py")
             if age is not None and age >= _REFRESH_TOKEN_DAYS - 1:
                 log.warning("Schwab login expires within a day; run scripts/schwab_auth.py soon")
             import schwabdev
@@ -336,7 +382,12 @@ class SchwabFeed(DataFeed):
                 app_key=key,
                 app_secret=secret,
                 callback_url=os.environ.get("SCHWAB_CALLBACK_URL", "https://127.0.0.1"),
+                call_on_auth=_no_browser_login,
+                open_browser_for_auth=False,
             )
+            tokens = getattr(self._client, "tokens", None)
+            if tokens is not None and not getattr(tokens, "access_token", None):
+                raise SchwabLoginNeeded("No usable Schwab login. Run: python scripts/schwab_auth.py")
         self._stream = None
         self._stop_evt = threading.Event()
         self.streamed_symbols: list[str] = []      # live 1-min bars (Schwab caps these)
@@ -378,6 +429,8 @@ class SchwabFeed(DataFeed):
                 "volume": "sum", "vwap": "mean", "trade_count": "sum",
             }).dropna(subset=["open"])
 
+        if self.stop_without_login:
+            check_login()
         ptype, ftype, freq = _FREQ[timeframe]
         # period is deliberately omitted: Schwab rejects it alongside
         # startDate/endDate, which is how this feed always queries.
@@ -421,8 +474,10 @@ class SchwabFeed(DataFeed):
         if p.exists():
             # Files written before normalize_daily_index are fixed on read, not
             # rewritten: a rewrite moves the mtime that _fresh relies on.
-            cached = normalize_daily_index(parquet.load(symbol, self._cache_dir))
-            if (_fresh(p, cached, end, self._ended_daily.end(symbol))
+            cached = _load_cached(symbol, self._cache_dir)
+            if cached is not None:
+                cached = normalize_daily_index(cached)
+            if (cached is not None and _fresh(p, cached, end, self._ended_daily.end(symbol))
                     and (_covers(cached, start) or self._asked_daily.covers(symbol, start))):
                 return cached
         df = self._price_history(symbol, "Day", start, end)
@@ -444,8 +499,8 @@ class SchwabFeed(DataFeed):
             return self._price_history(symbol, timeframe, start, end)
         p = self._intraday_cache_dir / f"{symbol}.parquet"
         if p.exists():
-            cached = parquet.load(symbol, self._intraday_cache_dir)
-            if (_fresh(p, cached, end, self._ended_intraday.end(symbol))
+            cached = _load_cached(symbol, self._intraday_cache_dir)
+            if (cached is not None and _fresh(p, cached, end, self._ended_intraday.end(symbol))
                     and (_covers(cached, start) or self._asked_intraday.covers(symbol, start))):
                 return cached
         df = self._price_history(symbol, timeframe, start, end)
@@ -504,6 +559,7 @@ class SchwabFeed(DataFeed):
         skipped so one bad symbol never stops a warmup."""
         out: dict[str, pd.DataFrame] = {}
         done = 0
+        no_login: SchwabLoginNeeded | None = None
         self._in_batch = True             # one write of the request record, at the end
         with ThreadPoolExecutor(max_workers=_MAX_WORKERS) as pool:
             futs = {pool.submit(fetch, s): s for s in symbols}
@@ -513,6 +569,11 @@ class SchwabFeed(DataFeed):
                     df = fut.result()
                     if df is not None and not df.empty:
                         out[sym] = df
+                except SchwabLoginNeeded as exc:
+                    no_login = exc
+                    for f in futs:
+                        f.cancel()
+                    break
                 except Exception as exc:
                     log.warning("Schwab history failed for %s: %s", sym, exc)
                 done += 1
@@ -523,6 +584,8 @@ class SchwabFeed(DataFeed):
         self._asked_intraday.save()
         self._ended_daily.save()
         self._ended_intraday.save()
+        if no_login is not None:
+            raise no_login                # what was downloaded so far is saved
         return out
 
     def get_historical_daily_multi(self, symbols: list[str], start: date, end: date,

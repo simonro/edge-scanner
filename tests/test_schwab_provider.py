@@ -395,3 +395,123 @@ def test_daily_bars_from_different_fetches_align_on_every_date(tmp_path):
 
     state = SymbolState.from_history("AAPL", aapl, spy, sector_daily=xlk)
     assert state.prior_close == pytest.approx(aapl["close"].iloc[-1])   # 2026-10-16, not 10-15
+
+
+# ── The login ends while something is running ─────────────────────────────────
+
+def _login_left(monkeypatch, minutes):
+    monkeypatch.setattr(sw, "refresh_token_age_days", lambda: 7 - minutes / 1440)
+
+
+def test_client_never_opens_a_browser(tmp_path, monkeypatch):
+    import types, sys
+    seen = {}
+    monkeypatch.setitem(sys.modules, "schwabdev", types.SimpleNamespace(Client=lambda **kw: seen.update(kw)))
+    _login_left(monkeypatch, 300)
+    monkeypatch.setenv("SCHWAB_APP_KEY", "k")
+    monkeypatch.setenv("SCHWAB_APP_SECRET", "s")
+    SchwabFeed(cache_dir=tmp_path / "d", intraday_cache_dir=tmp_path / "m")
+    assert seen["open_browser_for_auth"] is False
+    assert seen["call_on_auth"]("https://login") is None
+
+
+def test_schwabdev_itself_does_not_open_a_browser(tmp_path, monkeypatch):
+    """The real library, with a login in its last hour (the 2026-12-28 tab storm)."""
+    schwabdev = pytest.importorskip("schwabdev")
+    import builtins, webbrowser
+    from schwabdev.tokens import Tokens
+    opened = []
+    monkeypatch.setattr(webbrowser, "open", lambda *a, **k: opened.append(a))
+    monkeypatch.setattr(builtins, "input", lambda *a: opened.append(a) or "")
+    db = tmp_path / "t.db"
+    now = datetime.now(timezone.utc)
+    with sqlite3.connect(db) as con:
+        con.execute("create table schwabdev (access_token_issued TEXT, refresh_token_issued TEXT, access_token TEXT, "
+                    "refresh_token TEXT, id_token TEXT, expires_in INTEGER, token_type TEXT, scope TEXT)")
+        con.execute("insert into schwabdev values (?,?,'a','r','i',1800,'Bearer','api')",
+                    (now.isoformat(), (now - timedelta(days=7) + timedelta(minutes=30)).isoformat()))
+    kw = dict(app_key="k" * 32, app_secret="s" * 16, callback_url="https://127.0.0.1", tokens_db=str(db))
+    c = schwabdev.Client(call_on_auth=sw._no_browser_login, open_browser_for_auth=False, **kw)
+    for _ in range(5):
+        c.update_tokens()
+    assert opened == []
+    Tokens(**kw)                                    # the old way did
+    assert opened
+
+
+@pytest.mark.parametrize("left,token,refused", [(30, "a", True), (None, None, True), (300, "a", False)])
+def test_a_feed_does_not_start_without_a_usable_login(tmp_path, monkeypatch, left, token, refused):
+    """Last hour, or no saved login at all: one clear message, not a 401 per symbol."""
+    import types, sys
+    client = types.SimpleNamespace(tokens=types.SimpleNamespace(access_token=token))
+    monkeypatch.setitem(sys.modules, "schwabdev", types.SimpleNamespace(Client=lambda **kw: client))
+    monkeypatch.setattr(sw, "refresh_token_age_days", lambda: None if left is None else 7 - left / 1440)
+    monkeypatch.setenv("SCHWAB_APP_KEY", "k")
+    monkeypatch.setenv("SCHWAB_APP_SECRET", "s")
+    start = lambda: SchwabFeed(cache_dir=tmp_path / "d", intraday_cache_dir=tmp_path / "m")
+    if refused:
+        with pytest.raises(sw.SchwabLoginNeeded, match="schwab_auth.py"):
+            start()
+    else:
+        assert start()._client is client
+
+
+def test_login_notice_is_not_repeated_on_every_request(monkeypatch, caplog):
+    monkeypatch.setattr(sw, "_login_told", 0.0)
+    for _ in range(50):
+        sw._no_browser_login("https://login")
+    assert len([r for r in caplog.records if "must be renewed" in r.message]) == 1
+
+
+def test_check_login(monkeypatch):
+    _login_left(monkeypatch, 65)
+    sw.check_login()
+    monkeypatch.setattr(sw, "refresh_token_age_days", lambda: None)
+    sw.check_login()
+    _login_left(monkeypatch, 60)
+    with pytest.raises(sw.SchwabLoginNeeded, match="ends in 60 min.*schwab_auth.py"):
+        sw.check_login()
+    _login_left(monkeypatch, -5)
+    with pytest.raises(sw.SchwabLoginNeeded, match="has expired"):
+        sw.check_login()
+
+
+def test_refresh_stops_when_the_login_runs_out_and_keeps_what_it_has(tmp_path, monkeypatch):
+    c = _Client()
+    monkeypatch.setattr(sw, "_MAX_WORKERS", 1)
+    monkeypatch.setattr(sw, "refresh_token_age_days", lambda: 7 - (600 if len(c.calls) < 3 else 30) / 1440)
+    f = _feed(tmp_path, c)
+    f.stop_without_login = True
+    with pytest.raises(sw.SchwabLoginNeeded):
+        f.get_historical_daily_multi([f"S{i}" for i in range(200)], date(2026, 1, 5), date(2026, 1, 20))
+    assert c.calls == ["S0", "S1", "S2"]
+    assert len(list((tmp_path / "d").glob("*.parquet"))) == 3
+
+
+def test_a_live_scanner_is_not_stopped_by_the_last_hour(tmp_path, monkeypatch):
+    _login_left(monkeypatch, 30)
+    assert len(_feed(tmp_path, _Client()).get_historical_daily("AAA", date(2026, 1, 5), date(2026, 1, 20))) == 10
+
+
+def test_refresh_job_ends_with_one_message_and_no_client(monkeypatch, caplog, tmp_path):
+    import scripts.refresh_schwab_cache as job
+    _login_left(monkeypatch, 30)
+    monkeypatch.chdir(tmp_path)                     # its log goes here
+    monkeypatch.setattr(job.logging, "basicConfig", lambda **k: None)
+    monkeypatch.setattr(job.sys, "argv", ["x"])
+    monkeypatch.setattr(job, "load_universe", lambda path: ["AAA"])
+    monkeypatch.setattr(job, "make_feed", lambda name: pytest.fail("must not build a client"))
+    assert job.main() == 1
+    assert len([r for r in caplog.records if "STOPPED" in r.message]) == 1
+
+
+@pytest.mark.parametrize("sub,call", [
+    ("d", lambda f: f.get_historical_daily("AAA", date(2026, 1, 5), date(2026, 1, 20))),
+    ("m", lambda f: f.get_historical_bars("AAA", "5Min", date(2026, 1, 5), date(2026, 1, 20)))])
+def test_a_damaged_cache_file_is_downloaded_again(tmp_path, sub, call):
+    (tmp_path / sub).mkdir()
+    (tmp_path / sub / "AAA.parquet").write_bytes(b"\x00" * 500)
+    c = _Client()
+    assert len(call(_feed(tmp_path, c))) == 10
+    assert c.calls == ["AAA"]
+    assert pd.read_parquet(tmp_path / sub / "AAA.parquet").shape[0] == 10

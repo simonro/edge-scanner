@@ -141,8 +141,9 @@ It is an independent project, not affiliated with Charles Schwab.
    the browser shows a page that fails to load. That is expected: paste the whole address from the
    address bar back into the terminal. Schwabdev saves the tokens under `~/.schwabdev/`, outside
    this folder, so they are never at risk of being committed.
-4. **Schwab expires the login every 7 days.** Run `schwab_auth.py` again weekly, or the scanner
-   stops at startup with a message telling you to.
+4. **Schwab expires the login every 7 days.** Run `schwab_auth.py` again weekly. The scanner
+   never opens that login by itself: without a login, or with about an hour left, it stops at startup
+   (and the after-close cache refresh stops) with a message telling you to run it.
 
 Schwab allows one symbol per history request, so the first start takes longer than on Alpaca.
 Its cache is separate (`data/schwab/`), so switching back and forth never mixes the two. To see how
