@@ -353,6 +353,21 @@ def register_v2_routes(app: FastAPI, app_state, **state_kw) -> V2State:
         except Exception:
             return None
 
+    from scanner.gex import GexCache, SYMBOL
+    gex_cache = GexCache()
+
+    # A JSON POST keeps another website from triggering metered broker reads.
+    @app.post("/api/v2/gex/{symbol}")
+    async def v2_gex(symbol: str) -> JSONResponse:
+        symbol = symbol.upper()
+        if not SYMBOL.fullmatch(symbol):
+            return JSONResponse({"error": "Enter a stock or ETF symbol."}, status_code=400)
+        fetch = getattr(app_state.feed, "get_gex_chain", None)
+        if not callable(fetch) or getattr(app_state, "replay", None):
+            return JSONResponse({"symbol": symbol, "available": False,
+                                 "reason": "GEX requires the live Schwab feed."})
+        return JSONResponse(await asyncio.to_thread(gex_cache.get, symbol, fetch))
+
     @app.get("/api/v2/version")
     async def v2_version() -> JSONResponse:
         """This scanner's version and, once the startup check has answered, the

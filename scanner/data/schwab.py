@@ -41,7 +41,7 @@ import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 from zoneinfo import ZoneInfo
@@ -598,6 +598,16 @@ class SchwabFeed(DataFeed):
                                   start: date, end: date, workers: int = 0,
                                   progress=None) -> dict[str, pd.DataFrame]:
         return self._multi(lambda s: self.get_historical_bars(s, timeframe, start, end), symbols, progress)
+
+    def get_gex_chain(self, symbol: str) -> dict:
+        """Bounded option chain through this feed's existing client and limiter."""
+        today = datetime.now(ZoneInfo("America/New_York")).date()
+        resp = self._request(lambda: self._client.option_chains(
+            symbol=symbol, contractType="ALL", strikeCount=80,
+            strategy="SINGLE", includeUnderlyingQuote=True,
+            fromDate=today, toDate=today + timedelta(days=30),
+        ))
+        return resp.json()
 
     def get_session_quotes(self, symbols: list[str]) -> dict[str, dict]:
         """The session so far, from quotes: open, high, low, last and total volume.

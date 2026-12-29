@@ -55,7 +55,7 @@ export type SortDir = 'asc' | 'desc'
 export type LinkColor = 'none' | 'red' | 'green' | 'blue' | 'yellow' | 'purple'
 export const LINK_COLORS: Exclude<LinkColor, 'none'>[] = ['red', 'green', 'blue', 'yellow', 'purple']
 
-export type WindowType = 'scanner' | 'chart' | 'toplist' | 'news' | 'stockinfo' | 'watchlist' | 'clock' | 'setupcheck'
+export type WindowType = 'scanner' | 'chart' | 'toplist' | 'news' | 'stockinfo' | 'watchlist' | 'clock' | 'setupcheck' | 'gex'
 /** alert producers on the unified feed */
 export type FeedId = 'system' | 'custom'
 export type ToneName = 'ping' | 'chime' | 'buzz' | 'off'
@@ -151,6 +151,21 @@ export interface NewsConfig extends WindowBase {
   thumbnails: boolean
 }
 
+export interface GexConfig extends WindowBase { type: 'gex'; symbol: string | null; mode: 'walls' | 'heatmap'; range?: number; autoRange?: boolean }
+export interface GexSides { call: number; put: number }
+export interface GexVolumeCell { call: number | null; put: number | null; arrows: ("up" | "down")[] }
+export interface GexRow extends GexSides {
+  strike: number; net: number; call_oi: number; put_oi: number; iv_pct: number | null
+  by_expiry: Record<string, number>; volume_by_expiry: Record<string, GexVolumeCell>; oi_by_expiry: Record<string, GexSides>; sides_by_expiry: Record<string, GexSides>
+}
+export interface GexData {
+  symbol: string; available: boolean; reason?: string; captured_at?: string
+  spot?: number; rows?: GexRow[]; call_wall?: number | null; put_wall?: number | null
+  king_node?: number | null; net?: number; flip?: number | null; crossings?: number[]
+  flip_status?: string; contracts?: number; excluded?: number; model_missing?: number
+  rate_pct?: number | null; yield_pct?: number | null; assumed_cutoffs?: number
+  expiries?: string[]; scope?: string
+}
 export interface StockInfoConfig extends WindowBase { type: 'stockinfo'; symbol: string | null }
 export interface WatchlistConfig extends WindowBase { type: 'watchlist'; watchlistId: string | null; columns: string[]; colWidths?: Record<string, number> }
 export interface ClockConfig extends WindowBase { type: 'clock'; showSpy: boolean }
@@ -159,7 +174,7 @@ export interface SetupCheckConfig extends WindowBase { type: 'setupcheck'; symbo
 
 export type WindowConfig =
   | ScannerConfig | ChartConfig | ToplistConfig | NewsConfig
-  | StockInfoConfig | WatchlistConfig | ClockConfig | SetupCheckConfig
+  | StockInfoConfig | WatchlistConfig | ClockConfig | SetupCheckConfig | GexConfig
 
 export interface Screen {
   id: string

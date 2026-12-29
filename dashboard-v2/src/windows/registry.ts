@@ -5,6 +5,7 @@ import { ChartWindow, ChartSettings } from './chart/ChartWindow'
 import { ToplistWindow, ToplistSettings } from './toplist/ToplistWindow'
 import { TOPLIST_LABEL } from './defaults'
 import { NewsWindow, NewsSettings } from './news/NewsWindow'
+import { GexWindow } from './gex/GexWindow'
 import { StockInfoWindow } from './stockinfo/StockInfoWindow'
 import { WatchlistWindow, WatchlistSettings } from './watchlist/WatchlistWindow'
 import { ClockWindow, ClockSettings } from './clock/ClockWindow'
@@ -47,6 +48,7 @@ export const WINDOW_REGISTRY: Record<WindowType, WindowDef> = {
     settings: NewsSettings as unknown as WindowDef['settings'],
     subtitle: (w, linked) => ((w as { mode: string }).mode === 'market' ? { text: 'market' } : symSub(w, linked)),
   },
+  gex: { component: GexWindow as unknown as WindowDef['component'], subtitle: symSub },
   stockinfo: {
     component: StockInfoWindow as unknown as WindowDef['component'],
     subtitle: symSub,

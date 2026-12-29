@@ -1,5 +1,5 @@
 import type {
-  Bar, CheckResult, ClockInfo, CustomSetup, SetupsPayload, EventsPayload, Fundamentals, NewsPayload, PremarketPayload, Screen,
+  Bar, CheckResult, GexData, ClockInfo, CustomSetup, SetupsPayload, EventsPayload, Fundamentals, NewsPayload, PremarketPayload, Screen,
   SettingsPayload, SettingsStats, SnapshotPayload, StockInfo, ToplistPayload, UniverseMetaPayload, Watchlist,
   MembersResult, ProfilesPayload, UniverseProfile, ToplistsPayload, SetupCheckPayload,
 } from '../types'
@@ -39,6 +39,7 @@ export const api = {
   regime: () => json<{ regime: string }>('/api/regime'),
   // /api/v2
   capabilities: () => json<Record<string, boolean>>('/api/v2/capabilities'),
+  gex: (symbol: string) => post<GexData>(`/api/v2/gex/${encodeURIComponent(symbol)}`, {}),
   clock: () => json<ClockInfo>('/api/v2/clock'),
   version: () => json<{ current: string; latest: string | null; available: boolean; url: string; title: string; checked: boolean }>('/api/v2/version'),
   toplist: (name: string, limit: number) => json<ToplistPayload>(`/api/v2/toplists/${name}?limit=${limit}`),

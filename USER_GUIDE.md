@@ -233,6 +233,7 @@ while dragging to turn off snapping.
 | **Rankings** | Ranked lists: RVOL leaders, gainers and losers (from the close or the open), 5-minute movers, premarket gainers, losers and volume, and a new high / low of day stream |
 | **News** | Market-wide news, or news for the linked symbol |
 | **Stock Info** | Live per-symbol state plus fundamentals |
+| **GEX** | Schwab options-chain map: gamma walls, net exposure, modeled flip and expiry heatmap |
 | **Watchlist** | Editable symbol lists with live columns |
 | **Clock** | Eastern time, session phase, market regime, SPY and feed health |
 | **Setup check** | For one symbol, what every setup did over the last few minutes and which condition passed or failed. Use it to answer "why did (or didn't) this alert fire?" |
@@ -240,7 +241,40 @@ while dragging to turn off snapping.
 ### Linking windows
 
 Give windows the same link color and they follow each other: click a symbol in a Scanner, Rankings or
-Watchlist window and every window of that color (chart, news, stock info, setup check) switches to it.
+Watchlist window and every window of that color (chart, news, stock info, GEX, setup check) switches to it.
+
+### GEX (Schwab)
+
+Add a GEX window from **Add Window**. Enter an optionable stock or ETF, or link it to the Scanner by color.
+**Walls** draws negative put and positive call exposure on either side of zero, shaded by expiry, with
+spot and the modeled gamma flip overlaid. **Heatmap** shows net open interest by strike and expiry,
+colored by call/put dominance and total OI intensity, with OTM distance, OI-weighted IV and net GEX.
+The gold call histogram extends left and the violet put histogram extends right from a shared zero, using one comparable dollar scale for all visible rows.
+Per-expiry net OI cells also show volume arrows: one triangle toward the side with strictly more than twice
+the other's reported contract volume (including confirmed zero volume on the opposing side), and a
+second if combined volume exceeds 50% of reported OI and the two volumes differ. Both flags can fire
+independently; incomplete volume data suppresses the arrows. These are relative contract activity,
+not a measure of trade initiation or directional positioning.
+C and P mark the largest call and put gamma exposure; the crown marks the largest absolute net
+exposure. A range slider and Auto choose visible strikes without requesting another chain.
+
+The widget uses the Scanner’s already connected Schwab client and existing request limiter. The chain
+is limited to 80 strikes and the next 30 calendar days, as returned by Schwab. It does not subscribe to
+any new stream, fetch options for the universe, create a second login, write history, or submit orders.
+While its dashboard is visible, a window checks for a new snapshot periodically. A shared cache limits
+new chain acquisitions to one per symbol per minute, one in flight, and at least five seconds between new
+symbol requests. It displays capture time, not a promise that every option quote is current. Open interest
+is the latest reported value, not live dealer flow. Nonstandard contracts, unverified delayed chains,
+and invalid inputs are excluded; partial maps are labeled. Alpaca and replay show unavailable.
+
+Exposure uses Schwab gamma × open interest × multiplier × spot² × 0.01, with calls positive and puts
+negative. This is a positioning assumption, not observed dealer holdings. The modeled gamma flip
+reprices the returned contracts using Black-Scholes-Merton while holding IV, OI and time fixed, testing
+401 hypothetical prices within ±10% of spot. The nearest sign-changing zero is shown; no crossing
+and unavailable are distinct. Missing rate and yield default to zero and are marked as assumed.
+Later expiries without usable cutoff times approximate 4pm ET; same-day contracts without verified
+cutoffs or incomplete IV/terms withhold the flip rather than guessing. See [Edge GEX Lab](https://github.com/simonro/Edge-GEX-Lab)
+for the inspiration for this methodology. The map is not a trading signal.
 
 ### Screens
 

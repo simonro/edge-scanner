@@ -332,3 +332,45 @@ def test_v2_watchlists_crud(client: TestClient):
 def test_v2_static_mount_without_build(client: TestClient):
     r = client.get("/v2/anything")
     assert r.status_code in (200, 503)   # 503 until dashboard-v2/dist exists; 200 once built
+
+
+def test_gex_route_uses_existing_feed_and_layouts(tmp_path):
+    from tests.test_gex import chain
+    from fastapi import FastAPI
+    from scanner.api_v2 import register_v2_routes
+    class FakeGexFeed:
+        hits = []
+        def get_gex_chain(self, symbol):
+            self.hits.append(symbol)
+            return chain()
+    feed = FakeGexFeed()
+    state = AppState(scanner=FakeScanner(_states()), feed=feed)
+    app = FastAPI()
+    register_v2_routes(app, state, layouts_dir=tmp_path / "layouts",
+                       watchlists_path=tmp_path / "wl.json", fundamentals_path=tmp_path / "fund.json",
+                       universe_csv=tmp_path / "nope.csv", sector_csv=tmp_path / "nope2.csv")
+    c = TestClient(app)
+    for _ in range(2):
+        data = c.post("/api/v2/gex/xyz", json={}).json()
+        assert data["available"] and data["symbol"] == "XYZ"
+    assert feed.hits == ["XYZ"]
+    assert c.post("/api/v2/gex/%24SPX", json={}).status_code == 400
+    state.replay = {"date": "2026-11-01"}
+    assert not c.post("/api/v2/gex/XYZ", json={}).json()["available"]
+    assert feed.hits == ["XYZ"]
+
+
+def test_gex_route_other_provider(client):
+    result = client.post("/api/v2/gex/XYZ", json={}).json()
+    assert not result["available"]
+    assert "Schwab" in result["reason"]
+
+def test_gex_metered_request_rejects_foreign_origin_and_simple_post():
+    class FakeGexFeed:
+        def get_gex_chain(self, symbol):
+            raise AssertionError("foreign page must not reach provider")
+    state = AppState(scanner=FakeScanner(_states()), feed=FakeGexFeed())
+    c = TestClient(create_app(state), base_url="http://localhost")
+    assert c.post("/api/v2/gex/XYZ", json={}, headers={"origin": "https://evil.example"}).status_code == 403
+    assert c.post("/api/v2/gex/XYZ").status_code == 415
+    assert c.get("/api/v2/gex/XYZ").status_code == 405
