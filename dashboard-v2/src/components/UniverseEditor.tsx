@@ -144,12 +144,22 @@ export function ConditionList({ conditions, kind, onChange, addLabel }: {
     return out
   }, [profiles.catalog, kind])
 
-  const has = (id: string, option: string) =>
-    conditions.some(c => c.id === id && (c.option || '') === (option || ''))
+  // Operators this condition does not use yet. A >= row and a <= row are a range,
+  // so the same condition can be added once per operator.
+  const freeOps = (def: ConditionDef, option: string) =>
+    def.ops.filter(op => !conditions.some(c => c.id === def.id && c.op === op && (c.option || '') === (option || '')))
+
+  // A second row starts as the other end of the range, not as a duplicate.
+  const nextOp = (def: ConditionDef) => {
+    const free = freeOps(def, def.default_option)
+    if (!free.length || free.includes(def.default_op)) return def.default_op
+    const otherEnd = def.default_op.startsWith('g') ? ['lte', 'lt'] : ['gte', 'gt']
+    return otherEnd.find(op => free.includes(op)) ?? free[0]
+  }
 
   const add = (def: ConditionDef) => {
     onChange([...conditions, {
-      id: def.id, op: def.default_op, value: def.default_value,
+      id: def.id, op: nextOp(def), value: def.default_value,
       option: def.default_option,
       params: Object.fromEntries(def.params.map(p => [p.key, p.default])),
     }])
@@ -171,7 +181,7 @@ export function ConditionList({ conditions, kind, onChange, addLabel }: {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                 {defs.map(d => (
                   <button key={d.id} className="btn ghost" title={d.desc}
-                    disabled={!d.options.length && has(d.id, '')}
+                    disabled={!d.options.length && (d.unit === 'bool' ? freeOps(d, '').length < d.ops.length : !freeOps(d, '').length)}
                     onClick={() => add(d)}>
                     {d.name}
                   </button>

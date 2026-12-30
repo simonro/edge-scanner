@@ -60,6 +60,14 @@ def test_normalize_rejects_the_same_condition_twice():
             {"id": "price", "value": 5}, {"id": "price", "value": 10}]})
 
 
+def test_a_range_from_two_operators_is_allowed():
+    """price >= 2 and price <= 30 is one range, not a duplicate."""
+    p = normalize_profile({"id": "p", "conditions": [
+        {"id": "price", "op": "gte", "value": 2},
+        {"id": "price", "op": "lte", "value": 30}]})
+    assert [(c["op"], c["value"]) for c in p["conditions"]] == [("gte", 2.0), ("lte", 30.0)]
+
+
 def test_a_dynamic_condition_is_rejected_from_a_profile():
     """A universe answers what KIND of stock this is, and every answer is fixed
     for the session. Anything that changes bar to bar is a setup parameter."""
@@ -175,6 +183,15 @@ def test_members_resolve_from_the_conditions(engine):
               "BBB": _state(symbol="BBB", prior_close=5.0, _last_close=5.0)}
     engine.resolve_members(states)
     assert engine.members("liq") == frozenset({"AAA"})
+
+
+def test_both_ends_of_a_range_apply(engine):
+    engine.store.save({"id": "rng", "conditions": [
+        {"id": "price", "op": "gte", "value": 2}, {"id": "price", "op": "lte", "value": 30}]})
+    engine.reload()
+    engine.resolve_members({s: _state(symbol=s, prior_close=p, _last_close=p)
+                            for s, p in (("LOW", 1.0), ("IN", 15.0), ("HIGH", 50.0))})
+    assert engine.members("rng") == frozenset({"IN"})
 
 
 def test_a_profile_with_no_conditions_has_no_member_set(engine):
