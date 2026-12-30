@@ -118,7 +118,7 @@ def normalize_profile(raw: dict, *, existing_id: Optional[str] = None,
         name = name[:80]
 
     conds: list[dict] = []
-    seen: set[tuple[str, str]] = set()
+    seen: set[tuple[str, str, str]] = set()
     for c in (raw.get("conditions") or []):
         nc = normalize_condition(c)             # raises ConditionError
         d = CATALOG.get(nc["id"])
@@ -128,11 +128,13 @@ def normalize_profile(raw: dict, *, existing_id: Optional[str] = None,
             # holding no universe at all, and cost the member-set optimisation
             # that only static conditions can use.
             raise ProfileError(f"{d.name} is a {_OTHER_HALF[kind]}.")
-        key = (nc["id"], nc.get("option", ""))
+        # The operator is part of the key, as in custom_setups: a >= row and a <= row
+        # of one condition make a range (price 2 to 30), which is not a duplicate.
+        key = (nc["id"], nc.get("option", ""), nc["op"])
         if key in seen:
             raise ProfileError(
-                f"{nc['id']} appears twice with the same option; conditions are ANDed, "
-                "so use one row with the tighter value")
+                f"{nc['id']} appears twice with the same option and operator; conditions "
+                "are ANDed, so use one row with the tighter value")
         seen.add(key)
         conds.append(nc)
     if len(conds) > 20:
