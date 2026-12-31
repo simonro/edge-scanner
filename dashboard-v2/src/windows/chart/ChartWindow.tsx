@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  createChart, ColorType, CrosshairMode, LineStyle,
-  type IChartApi, type ISeriesApi, type IPriceLine, type SeriesMarker, type UTCTimestamp,
+  createChart, createSeriesMarkers, CandlestickSeries, HistogramSeries, LineSeries, ColorType, CrosshairMode, LineStyle,
+  type IChartApi, type ISeriesApi, type ISeriesMarkersPluginApi, type IPriceLine, type SeriesMarker, type Time, type UTCTimestamp,
 } from 'lightweight-charts'
 import type { Bar, ChartConfig, ChartOverlays, ChartTimeframe } from '../../types'
 import { api } from '../../lib/api'
@@ -60,6 +60,7 @@ type Line = ISeriesApi<'Line'>
 interface Refs {
   chart: IChartApi
   candles: ISeriesApi<'Candlestick'>
+  markers: ISeriesMarkersPluginApi<Time>
   volume: ISeriesApi<'Histogram'>
   lines: Partial<Record<'vwap' | 'ema9' | 'ema21' | 'sma50' | 'sma100' | 'sma200', Line>>
   priceLines: IPriceLine[]
@@ -119,13 +120,15 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
       rightPriceScale: { borderColor: pal.border, scaleMargins: { top: 0.06, bottom: 0.22 } },
       timeScale: { borderColor: pal.border, timeVisible: true, secondsVisible: false, rightOffset: 3 },
       handleScroll: true, handleScale: true,
+      // v5 lifts the hovered series by default, which draws candles over VWAP and the averages.
+      hoveredSeriesOnTop: false,
     })
-    const candles = chart.addCandlestickSeries({
+    const candles = chart.addSeries(CandlestickSeries, {
       upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down,
     })
-    const volume = chart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false })
+    const volume = chart.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false })
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
-    refs.current = { chart, candles, volume, lines: {}, priceLines: [] }
+    refs.current = { chart, candles, markers: createSeriesMarkers(candles), volume, lines: {}, priceLines: [] }
 
     const ro = new ResizeObserver(entries => {
       const r = entries[0]?.contentRect
@@ -166,7 +169,7 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     const line = (key: keyof Refs['lines'], color: string, width: 1 | 2 = 1, style = LineStyle.Solid, title = ''): Line => {
       let s = r.lines[key]
       if (!s) {
-        s = r.chart.addLineSeries({
+        s = r.chart.addSeries(LineSeries, {
           color, lineWidth: width, lineStyle: style, title,
           lastValueVisible: !!title, priceLineVisible: false, crosshairMarkerVisible: false,
         })
@@ -209,7 +212,7 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
     }
     // The alert selected in a linked Scanner window: an arrow on the bar that
     // contains it (the 1-minute alert bar, or the 5m / daily bar holding it).
-    const markers: SeriesMarker<UTCTimestamp>[] = []
+    const markers: SeriesMarker<Time>[] = []
     if (selAlert && visibleBars.length) {
       const at = toSecET(selAlert.timestamp)
       let bar: number | null = null
@@ -223,7 +226,7 @@ export function ChartWindow({ win }: { win: ChartConfig }) {
         markers.push({ time: bar as UTCTimestamp, position: long ? 'belowBar' : 'aboveBar', shape: long ? 'arrowUp' : short ? 'arrowDown' : 'circle', color: pal.accent, text: name })
       }
     }
-    r.candles.setMarkers(markers)
+    r.markers.setMarkers(markers)
 
     // Fit only when a fresh data set arrives (new symbol/timeframe, or the first
     // bars after an empty state). Refreshes and overlay toggles must keep the

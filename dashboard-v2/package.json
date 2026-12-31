@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.31",
-    "lightweight-charts": "^4.2.3",
+    "lightweight-charts": "^5.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.1.0"

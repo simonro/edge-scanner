@@ -3,7 +3,7 @@ This project is licensed under the MIT License (see LICENSE).
 It includes or depends on third-party software with its own licenses:
 
 TradingView Lightweight Charts (dashboard-v2, via npm "lightweight-charts")
-  Copyright (c) 2024 TradingView, Inc.
+  Copyright (c) 2026 TradingView, Inc.
   Licensed under the Apache License, Version 2.0.
   https://github.com/tradingview/lightweight-charts
   The charts are rendered with TradingView Lightweight Charts(TM). The library's
