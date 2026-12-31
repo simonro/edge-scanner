@@ -28,34 +28,11 @@ export function etMinutes(t: string): number {
   return g.hour * 60 + g.minute
 }
 
-/** 13:00 ET close: July 3, the day after Thanksgiving, December 24 (weekdays).
- *  Same rule as scanner/session_calendar.py; full holidays have no bars at all. */
-function closeMinutes(g: Record<string, number>): number {
-  const dow = new Date(Date.UTC(g.year, g.month - 1, g.day)).getUTCDay()
-  const early = (g.month === 7 && g.day === 3 && dow >= 1 && dow <= 4)
-    || (g.month === 11 && g.day >= 23 && g.day <= 29 && dow === 5)
-    || (g.month === 12 && g.day === 24 && dow >= 1 && dow <= 4)
-  return early ? 780 : 960
+/** Before 09:30 or at/after 16:00 ET. */
+export function isExtended(t: string): boolean {
+  const m = etMinutes(t)
+  return m < 570 || m >= 960
 }
-
-/** 09:30 ET, in seconds of the day. */
-export const OPEN_SEC = 34_200
-
-/** That day's close (16:00, or 13:00 on a half day), as a chart time (see toSecET). */
-export function closeSec(sec: number): number {
-  const d = new Date(sec * 1000)
-  return sec - (sec % 86_400) + closeMinutes({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }) * 60
-}
-
-/** The part of the day outside regular hours a chart time (see toSecET) is in: before
- *  09:30 or at/after that day's close. Null during regular hours. */
-export function offHours(sec: number): 'pre' | 'post' | null {
-  if (sec % 86_400 < OPEN_SEC) return 'pre'
-  return sec >= closeSec(sec) ? 'post' : null
-}
-
-/** Before 09:30 or at/after that day's close, ET. */
-export const isExtended = (t: string): boolean => offHours(toSecET(t)) !== null
 
 /** Premarket window: 04:00 <= t < 09:30 ET. */
 export function isPremarket(t: string): boolean {

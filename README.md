@@ -39,8 +39,8 @@ no login because nothing is exposed to the network. Requests must also be addres
 by name, and settings can only be changed from a page this machine served, so a web page you visit
 cannot reach the scanner through your browser.
 
-- **Stays on your machine:** your API keys in `.env`, the setups, universe filters, watchlists,
-  screens and chart drawings you make, the bar caches, and the alert archives. All of it under `data/`, which is
+- **Stays on your machine:** your API keys in `.env`, the setups, universe filters, watchlists and
+  screens you build, the bar caches, and the alert archives. All of it under `data/`, which is
   gitignored.
 - **Goes out, to your own accounts:** market data requests to Alpaca or Charles Schwab, signed with
   your keys. They see the symbols you scan, as any market-data client would.
@@ -64,9 +64,6 @@ cannot reach the scanner through your browser.
   more, deciding which stocks a setup may alert on.
 - **Dashboard windows.** Alert tables, charts, rankings (gainers, losers, most active, pre-market
   lists, new highs and lows), news, stock info, watchlists, Setup Check and a market clock.
-- **110 indicators and more than 80 drawing tools on every chart.** Pick what you want from the chart's
-  Indicators menu; each pick gets its own on/off button. Drawings are saved per symbol and show on
-  every chart of that symbol.
 - **One data connection.** Everything runs in one process on one market-data websocket: Alpaca by
   default, or Charles Schwab, which is free with a brokerage account. Providers sit behind one
   `DataFeed` interface, so anything that can stream 1-minute bars and answer for history can be
@@ -92,11 +89,6 @@ rankings drive their own chart.
 daily chart, news and stock info all follow it.
 
 ![The Pre-Market screen showing three pre-market ranking tables on the left, with a chart, a daily chart, news and stock info following the selected symbol](docs/screenshot-pre-market.png)
-
-**Charts**: indicators and drawing tools on any chart. The wheel next to an indicator opens its
-settings, and with EXT on the pre-market and after hours are shaded.
-
-![Three charts: a 5-minute chart with the drawing bar, a Fibonacci retracement, a trend line, an anchored VWAP, and RSI and MACD below; a 1-hour chart with Supertrend; and a daily chart with the Indicators menu open](docs/screenshot-charts.png)
 
 **Config**: every setup in one list, with how it fires, when it may fire, and the universe filter it
 runs on. Alerts, parameters, a plain-English summary and a per-stock check are the other tabs.

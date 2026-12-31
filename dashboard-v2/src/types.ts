@@ -45,11 +45,7 @@ export interface Alert {
   modified?: boolean
 }
 
-export interface Bar {
-  t: string; o: number; h: number; l: number; c: number; v: number
-  /** the 09:00 bar of an hourly chart on the clock: its half hours, before and after the open */
-  parts?: Bar[]
-}
+export interface Bar { t: string; o: number; h: number; l: number; c: number; v: number }
 
 export type ConnectionStatus = 'connected' | 'reconnecting' | 'disconnected' | 'off'
 export type SortDir = 'asc' | 'desc'
@@ -110,33 +106,12 @@ export interface ChartOverlays {
   vwap: boolean; ema9: boolean; ema21: boolean; volume: boolean
   sma50: boolean; sma100: boolean; sma200: boolean; pdHL: boolean; pmHL: boolean
 }
-/** One indicator picked for a chart. It has a button in the chart's toolbar that turns
- *  `on` on and off. `id` is a built-in one ("preset:ema9") or a study of the pack
- *  (windows/chart/studies/vendor/catalog.json). */
-export interface ChartStudy {
-  uid: string
-  id: string
-  on: boolean
-  /** only what differs from the study's own defaults */
-  inputs?: Record<string, unknown>
-  /** line colors by plot id */
-  colors?: Record<string, string>
-  /** height of the study's own pane; the price pane is 3 */
-  h?: number
-}
-/** What a chart remembers. */
-export interface ChartOptions {
-  timeframe: ChartTimeframe
-  extended: boolean
-  /** the indicators of charts saved before `studies` existed (see chartStudies) */
-  overlays: ChartOverlays
-  studies?: ChartStudy[]
-  drawBar?: boolean
-  magnet?: boolean
-}
-export interface ChartConfig extends WindowBase, ChartOptions {
+export interface ChartConfig extends WindowBase {
   type: 'chart'
   symbol: string | null
+  timeframe: ChartTimeframe
+  extended: boolean
+  overlays: ChartOverlays
 }
 
 export type ToplistName =
@@ -197,7 +172,6 @@ export interface Screen {
   locked: boolean
   /** Indicators applied when adding charts to this screen. */
   chartOverlays?: ChartOverlays
-  chartStudies?: ChartStudy[]
   layout: GridItem[]
   windows: Record<string, WindowConfig>
 }
