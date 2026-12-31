@@ -36,6 +36,7 @@ _RTH_OPEN = 9 * 60 + 30
 _RTH_CLOSE = 16 * 60
 _PRE_OPEN = 4 * 60
 _M1_RING = 800            # 04:00-16:00 is 720 one-minute bars
+_CANDLE_RING_15 = 256     # 15-min needs 200 RTH closes for SMA(200) plus the prior one
 _CANDLE_RING = 128        # completed candles kept per timeframe. Deepest read is a
                           # lookback of 50 (+1), and the largest intraday EMA is
                           # period 21, which converges in ~84 candles. 128 covers
@@ -147,6 +148,7 @@ LEVELS: tuple[OptionDef, ...] = (
     OptionDef("sma50_d", "SMA(50) daily"),
     OptionDef("sma100_d", "SMA(100) daily"),
     OptionDef("sma200_d", "SMA(200) daily"),
+    OptionDef("sma200_15", "SMA(200) 15 min"),
     OptionDef("pm_high", "Premarket high"),
     OptionDef("pm_low", "Premarket low"),
     OptionDef("prior_high", "Prior day high"),
@@ -481,7 +483,8 @@ class SymbolSeries:
     def __init__(self, symbol: str) -> None:
         self.symbol = symbol
         self.m1: deque[dict] = deque(maxlen=_M1_RING)
-        self.candles: dict[int, deque[dict]] = {tf: deque(maxlen=_CANDLE_RING) for tf in TIMEFRAMES}
+        self.candles: dict[int, deque[dict]] = {
+            tf: deque(maxlen=_CANDLE_RING_15 if tf == 15 else _CANDLE_RING) for tf in TIMEFRAMES}
         self.partial: dict[int, Optional[dict]] = {tf: None for tf in TIMEFRAMES}
         self.completed: dict[int, bool] = {tf: False for tf in TIMEFRAMES}   # a candle completed on this bar
         self.emas: dict[tuple[int, int], _Ema] = {}
@@ -747,6 +750,20 @@ class Fire:
     note: str = ""
 
 
+def sma200_15_series(s, n: int = 200) -> list[float]:
+    """Rolling SMA(n) of RTH-only completed 15-min closes, one value per
+    candle once n closes exist (same basis as the chart's default RTH view)."""
+    closes = [c["close"] for c in s.candles[15] if 570 <= c.get("et_min", -1) < 960]
+    if len(closes) < n:
+        return []
+    out, run = [], sum(closes[:n])
+    out.append(run / n)
+    for i in range(n, len(closes)):
+        run += closes[i] - closes[i - n]
+        out.append(run / n)
+    return out
+
+
 def level_value(s, st, key: str) -> Optional[float]:
     """One of LEVELS as a price.
 
@@ -777,6 +794,9 @@ def level_value(s, st, key: str) -> Optional[float]:
         return _f(getattr(st, "sma_200", None))
     if s is None:
         return None
+    if key == "sma200_15":
+        v = sma200_15_series(s)
+        return v[-1] if v else None
     if key in ("ema9_d", "ema21_d", "ema50_d"):
         return s.daily.get(key)
     if key.startswith("ema"):
@@ -1355,7 +1375,14 @@ def _candle_cross(c: EvalCtx, opt: str, tf: int, up: bool) -> Optional[Fire]:
     prev, cur = cs
     if prev["key"][0] != cur["key"][0]:
         return None
-    if opt == "vwap":
+    if opt == "sma200_15":
+        if tf != 15 or not (570 <= cur.get("et_min", -1) < 960 and 570 <= prev.get("et_min", -1) < 960):
+            return None
+        v = sma200_15_series(c.series)
+        if len(v) < 2:
+            return None
+        lp, lc = v[-2], v[-1]
+    elif opt == "vwap":
         lp, lc = prev.get("vwap"), cur.get("vwap")
         if lp is None or lc is None:
             return None
