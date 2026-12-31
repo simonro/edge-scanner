@@ -262,6 +262,18 @@ export interface PremarketPayload {
 export interface HodLodEvent { seq: number; type: 'HOD' | 'LOD'; symbol: string; price: number; ts: string }
 export interface EventsPayload { seq: number; events: HodLodEvent[] }
 
+/** /api/v2/tally: running 5-minute HOD/LOD alert counts for the top-bar tape. net = (HOD-LOD)/(HOD+LOD)*100. */
+export interface TallyCounts { hod: number; lod: number; net: number | null }
+export interface TallyPayload {
+  date: string; as_of: string
+  /** pre = before 09:35 (tape hidden), live = 09:35-16:00, closed = after the bell (final values) */
+  phase: 'pre' | 'live' | 'closed'
+  day: TallyCounts          // everything since 09:30 ET
+  window_min: number        // length of the rolling window, minutes (30)
+  window: TallyCounts       // true rolling window ending now
+  series: { t: string; net: number | null; hod: number; lod: number }[]   // rolling-window net every 5 min
+}
+
 export interface SnapshotRow {
   price: number | null; prior_close: number | null; chg_pct: number | null; rth_chg_pct: number | null
   rvol: number | null; vwap: number | null; dist_vwap_pct: number | null

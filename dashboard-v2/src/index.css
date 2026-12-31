@@ -158,6 +158,33 @@ a { color: inherit; }
   column-gap: 8px;
 }
 @media (max-width: 1400px) { .brand-name { display: none; } }
+/* HOD/LOD tape: two thin rows in the top bar (within --head-h, so no extra height). */
+.tape { display: flex; flex-direction: column; justify-content: center; gap: 1px; line-height: 12px; font-size: 10.5px; padding: 0 2px; white-space: nowrap; }
+.tape.final { opacity: .6; }
+.tape-row { display: flex; align-items: center; gap: 5px; height: 13px; }
+.tape-lbl { width: 22px; color: var(--text-faint); font-size: 9.5px; letter-spacing: .06em; }
+.tape-n { min-width: 42px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.tape-n span { font-size: 8px; margin-right: 2px; }
+.tape .up-text { color: var(--up-text); }
+.tape .down-text { color: var(--down-text); }
+.tape-bar { position: relative; width: 40px; height: 5px; border-radius: 3px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--border); flex: none; }
+.tape-bar::after { content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1px; background: var(--text-faint); opacity: .6; }
+.tape-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--text-faint); }
+.tape-row.up .tape-bar i { background: var(--up); }
+.tape-row.down .tape-bar i { background: var(--down); }
+.tape-net { min-width: 26px; text-align: right; color: var(--text-dim); }
+.tape-row.up .tape-net { color: var(--up-text); }
+.tape-row.down .tape-net { color: var(--down-text); }
+.tape-spark { flex: none; }
+.tape-spark .zero { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 2; }
+.tape-spark polyline { stroke: var(--text-faint); }
+.tape-spark.up polyline { stroke: var(--up); }
+.tape-spark.down polyline { stroke: var(--down); }
+.tape-arrow { width: 10px; font-size: 11px; }
+/* the sparkline only where the bar has room; the numbers, bar and arrow always show */
+@media (max-width: 1499px) { .tape-spark { display: none; } }
+.tape-arrow.up { color: var(--up-text); }
+.tape-arrow.down { color: var(--down-text); }
 .data-chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 20px;
   border: 1px solid var(--border); background: var(--panel-2); font-size: 10.5px; white-space: nowrap; }
 .data-chip b { font-weight: 600; color: var(--text-dim); }

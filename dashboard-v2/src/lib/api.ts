@@ -1,5 +1,5 @@
 import type {
-  Bar, CheckResult, ClockInfo, CustomSetup, SetupsPayload, EventsPayload, Fundamentals, NewsPayload, PremarketPayload, Screen,
+  Bar, CheckResult, ClockInfo, CustomSetup, SetupsPayload, EventsPayload, TallyPayload, Fundamentals, NewsPayload, PremarketPayload, Screen,
   SettingsPayload, SettingsStats, SnapshotPayload, StockInfo, ToplistPayload, UniverseMetaPayload, Watchlist,
   MembersResult, ProfilesPayload, UniverseProfile, ToplistsPayload, SetupCheckPayload,
 } from '../types'
@@ -43,6 +43,7 @@ export const api = {
   version: () => json<{ current: string; latest: string | null; available: boolean; url: string; title: string; checked: boolean }>('/api/v2/version'),
   toplist: (name: string, limit: number) => json<ToplistPayload>(`/api/v2/toplists/${name}?limit=${limit}`),
   events: (since: number, limit = 200) => json<EventsPayload>(`/api/v2/events?since=${since}&limit=${limit}`),
+  tally: () => json<TallyPayload>('/api/v2/tally'),
   snapshot: (symbols: string[]) =>
     json<SnapshotPayload>(`/api/v2/snapshot?symbols=${encodeURIComponent(symbols.join(','))}`),
   state: (symbol: string) => json<StockInfo>(`/api/v2/state/${encodeURIComponent(symbol)}`),
