@@ -615,6 +615,34 @@ class CustomEvaluator:
                                          spy_rth_chg_pct=spy_rth_chg_pct, regime=regime))
         return out
 
+    def rearm_pivot(self, alert: dict) -> bool:
+        """A pivot break was rejected by the setup's gates: give the day's shot back.
+
+        The trigger consumes its once-per-day fire and clears its latch the moment
+        price breaks the pivot high, before any gate is consulted. Without this a
+        break that happens while a gate is failing (say price still under the daily
+        EMA) burns the pivot for the day even if the gate passes a bar later.
+        Restores the latch and the once-flag and clears the setup's repeat timer,
+        so the next bar that is still above the pivot high is judged again. A
+        trade back under the pivot low still voids it, and the 15:30 cutoff still
+        applies.
+        """
+        sym = alert.get("symbol")
+        series = self._series.get(sym)
+        if series is None:
+            return False
+        info = series.mem.pop("pv_last_fire", None)
+        if not info:
+            return False
+        series.mem.pop(info["fkey"], None)
+        series.mem[info["hk"]] = info["hi"]
+        series.mem[info["lk"]] = info["lo"]
+        sid = alert.get("setup")
+        self._last_fire.pop((sid, sym), None)
+        for k in [k for k in self._last_trig if k[0] == sid and k[1] == sym]:
+            self._last_trig.pop(k, None)
+        return True
+
     def prime(self, states: dict, *, spy_mom_15m: Optional[float] = None,
               now_et: Optional[pd.Timestamp] = None) -> int:
         """Set every trigger's latches from where each symbol is now, firing nothing.

@@ -499,6 +499,9 @@ class LiveScanner:
                                                            session=session, spy_rth_chg_pct=spy_chg,
                                                            regime=self._regime):
                     if not self._passes_profile(alert, state, bar, session, pcache, "custom"):
+                        if "pivot_30m" in str(alert.get("entry_trigger", "")):
+                            # The setup's filters said no: give the once-a-day break back.
+                            self._custom_evaluator.rearm_pivot(alert)
                         continue
                     if self._record_push(self._custom_sink.push(alert), alert, "custom", alert["setup"]):
                         log.info("CS ALERT  %-6s  %-5s  %-18s  %s  price=%.2f",
