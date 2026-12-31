@@ -100,14 +100,17 @@ export interface ChartPalette {
   bg: string; text: string; grid: string; border: string
   up: string; down: string; upSoft: string; downSoft: string; accent: string; dim: string
   vwap: string; ema9: string; ema21: string; sma50: string; sma100: string; sma200: string; pd: string; pm: string
+  /** behind premarket and after-hours bars */
+  pre: string; post: string
 }
 export function readChartPalette(): ChartPalette {
   const v = (name: string) => resolveColor(`var(${name})`)
   return {
     bg: v('--panel'), text: v('--text-dim'), grid: v('--border-soft'), border: v('--border'),
-    up: v('--up'), down: v('--down'), upSoft: v('--up-soft'), downSoft: v('--down-soft'),
+    up: v('--up'), down: v('--down'), upSoft: v('--vol-up'), downSoft: v('--vol-down'),
     accent: v('--accent'), dim: v('--text-faint'),
     vwap: v('--ind-vwap'), ema9: v('--ind-ema9'), ema21: v('--ind-ema21'),
     sma50: v('--ind-sma50'), sma100: v('--ind-sma100'), sma200: v('--ind-sma200'), pd: v('--ind-pd'), pm: v('--ind-pm'),
+    pre: v('--shade-pre'), post: v('--shade-post'),
   }
 }

@@ -19,6 +19,8 @@ interface Props {
   /** bounding rect of the button that opened it, in viewport coordinates */
   anchor: DOMRect | null
   onClose(): void
+  /** the faint word beside the title */
+  note?: string
   children: ReactNode
 }
 
@@ -32,7 +34,7 @@ function place(x: number, y: number) {
   }
 }
 
-export function SettingsPopup({ title, anchor, onClose, children }: Props) {
+export function SettingsPopup({ title, anchor, onClose, note = 'settings', children }: Props) {
   const [pos, setPos] = useState(() =>
     place(anchor ? anchor.right - WIDTH : (window.innerWidth - WIDTH) / 2, anchor ? anchor.bottom + 6 : 80))
   const drag = useRef<{ dx: number; dy: number } | null>(null)
@@ -66,12 +68,12 @@ export function SettingsPopup({ title, anchor, onClose, children }: Props) {
   }
 
   return createPortal(
-    <div ref={ref} className="wsp wf-nodrag" role="dialog" aria-label={`${title} settings`}
+    <div ref={ref} className="wsp wf-nodrag" role="dialog" aria-label={`${title} ${note}`.trim()}
       style={{ left: pos.x, top: pos.y, width: WIDTH, maxHeight: pos.maxHeight }}>
       <div className="wsp-head" title="Drag to move"
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
         <span className="wsp-title">{title}</span>
-        <span className="faint" style={{ fontSize: 10.5 }}>settings</span>
+        <span className="faint" style={{ fontSize: 10.5 }}>{note}</span>
         <span className="flex-spacer" />
         <button className="wf-ctl" title="Close (Esc)" onClick={onClose}>✕</button>
       </div>

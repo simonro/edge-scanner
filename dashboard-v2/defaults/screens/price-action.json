@@ -120,15 +120,15 @@
       "timeframe": "5m",
       "extended": false,
       "overlays": {
-        "vwap": true,
-        "ema9": true,
-        "ema21": true,
-        "volume": true,
+        "vwap": false,
+        "ema9": false,
+        "ema21": false,
+        "volume": false,
         "sma50": false,
         "sma100": false,
         "sma200": false,
-        "pdHL": true,
-        "pmHL": true
+        "pdHL": false,
+        "pmHL": false
       }
     },
     "cd": {
@@ -148,10 +148,10 @@
         "vwap": false,
         "ema9": false,
         "ema21": false,
-        "volume": true,
-        "sma50": true,
+        "volume": false,
+        "sma50": false,
         "sma100": false,
-        "sma200": true,
+        "sma200": false,
         "pdHL": false,
         "pmHL": false
       }
@@ -198,15 +198,15 @@
       "timeframe": "1m",
       "extended": false,
       "overlays": {
-        "vwap": true,
-        "ema9": true,
-        "ema21": true,
-        "volume": true,
+        "vwap": false,
+        "ema9": false,
+        "ema21": false,
+        "volume": false,
         "sma50": false,
         "sma100": false,
         "sma200": false,
-        "pdHL": true,
-        "pmHL": true
+        "pdHL": false,
+        "pmHL": false
       }
     },
     "news1": {
