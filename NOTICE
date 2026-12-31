@@ -9,6 +9,27 @@ TradingView Lightweight Charts (dashboard-v2, via npm "lightweight-charts")
   The charts are rendered with TradingView Lightweight Charts(TM). The library's
   attribution logo is left enabled, as its license notice requires.
 
+Lightweight Charts Indicators (dashboard-v2/src/windows/chart/studies/vendor)
+  Copyright (c) 2025 Odyssée
+  Licensed under the MIT License; the text is in that folder's LICENSE file.
+  https://github.com/deepentropy/lightweight-charts-indicators
+  The standard studies of the chart's Indicators menu, their helpers and the
+  renderer, copied by dashboard-v2/scripts/vendor-studies.mjs. The community
+  scripts of that package are not included.
+  Three of them (zigzag.js, auto-fib-retracement.js, auto-pitchfork.js) say that
+  their zigzag follows the ZigZag library, which is under the Mozilla Public
+  License 2.0: https://mozilla.org/MPL/2.0/
+
+Lightweight Charts Drawing and OakScriptJS (dashboard-v2, via npm
+"lightweight-charts-drawing" and "oakscriptjs")
+  Copyright (c) 2026 deepentropy, and (c) 2025-2026 Odyssée
+  Licensed under the MIT License.
+  https://github.com/deepentropy/lightweight-charts-drawing
+  https://github.com/deepentropy/oakscriptjs
+  The chart's drawing tools, and the functions the studies are written with.
+  OakScriptJS holds the zigzag itself (src/lib/zigzag), which says it is based on
+  the ZigZag library named above.
+
 Schwabdev (scanner/data/schwab.py, via pip "schwabdev")
   Copyright (c) Tyler Bowers.
   Licensed under the MIT License.

@@ -34,7 +34,7 @@ Edge Scanner works with potentially sensitive information including:
 
 - Market-data API credentials for Alpaca and Charles Schwab, read from your local `.env`
 - A Schwab login token stored by the schwabdev library in your home folder
-- The setups, universe filters and screens you build, saved under `data/`
+- The setups, universe filters, screens and chart drawings you make, saved under `data/`
 - Alert archives, which show what you were watching and when
 
 Reports involving exposure of this information, unauthorized access, credential handling, unexpected network communication, or unsafe file handling are particularly important.

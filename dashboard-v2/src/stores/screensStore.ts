@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ChartConfig, ChartOverlays, GridItem, Screen, WindowConfig, WindowType } from '../types'
+import type { ChartConfig, ChartStudy, GridItem, Screen, WindowConfig, WindowType } from '../types'
 import { api } from '../lib/api'
 import { id as newId } from '../lib/ids'
 import { WINDOW_SIZES, migrateScannerWindow, windowDefaults } from '../windows/defaults'
@@ -44,7 +44,8 @@ interface ScreensState {
   duplicateScreen(id: string, name?: string): string
   deleteScreen(id: string): void
   setLocked(locked: boolean): void
-  saveChartDefaults(overlays: ChartOverlays): void
+  /** The indicators a new chart on the active screen starts with. */
+  saveChartDefaults(studies: ChartStudy[]): void
   addWindow(type: WindowType, partial?: Partial<WindowConfig>): string
   removeWindow(id: string): void
   updateWindow(id: string, patch: Record<string, unknown>): void
@@ -270,6 +271,7 @@ export const useScreens = create<ScreensState>()((set, get) => {
       s.layout = src.layout.map(l => ({ ...l, i: map.get(l.i)! }))
       s.locked = src.locked
       if (src.chartOverlays) s.chartOverlays = { ...src.chartOverlays }
+      if (src.chartStudies) s.chartStudies = src.chartStudies
       set(st => ({ screens: { ...st.screens, [s.id]: s }, order: [...st.order, s.id] }))
       get().setActive(s.id)
       schedulePersist(get, set, s.id)
@@ -293,7 +295,7 @@ export const useScreens = create<ScreensState>()((set, get) => {
 
     setLocked(locked) { mutateActive(s => ({ ...s, locked })) },
 
-    saveChartDefaults(overlays) { mutateActive(s => ({ ...s, chartOverlays: overlays })) },
+    saveChartDefaults(studies) { mutateActive(s => ({ ...s, chartStudies: studies })) },
 
     addWindow(type, partial = {}) {
       const wid = newId('w')
@@ -315,9 +317,10 @@ export const useScreens = create<ScreensState>()((set, get) => {
           minW: size.minW / W, minH: size.minH / H, ...(size.maxH ? { maxH: size.maxH / H } : {}),
         }
         const defaults = windowDefaults(type, wid)
-        // The screen's saved indicators go over the built-in set, so one added after the save keeps its default.
-        const overlays = type === 'chart' && s.chartOverlays ? { overlays: { ...(defaults as ChartConfig).overlays, ...s.chartOverlays } } : {}
-        const cfg = { ...defaults, ...overlays, ...partial, id: wid, type } as WindowConfig
+        // The indicators saved for this screen; chartOverlays are the ones saved before the Indicators menu.
+        const saved: Partial<ChartConfig> = type !== 'chart' ? {} : s.chartStudies ? { studies: s.chartStudies }
+          : s.chartOverlays ? { overlays: { ...(defaults as ChartConfig).overlays, ...s.chartOverlays } } : {}
+        const cfg = { ...defaults, ...saved, ...partial, id: wid, type } as WindowConfig
         return { ...s, layout: [...s.layout, item], windows: { ...s.windows, [wid]: cfg } }
       })
       return wid

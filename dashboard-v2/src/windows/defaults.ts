@@ -65,6 +65,9 @@ const base = (id: string, type: WindowType) => ({
   id, type, link: 'none' as const, muted: false, sound: { tone: 'off' as const, tts: false },
 })
 
+/** A new chart shows candles only: what goes on it is picked in its Indicators menu. */
+const CHART_OVERLAYS = { vwap: false, ema9: false, ema21: false, volume: false, sma50: false, sma100: false, sma200: false, pdHL: false, pmHL: false }
+
 export function windowDefaults(type: WindowType, id: string): WindowConfig {
   switch (type) {
     case 'scanner':
@@ -73,7 +76,7 @@ export function windowDefaults(type: WindowType, id: string): WindowConfig {
         minScore: 0, symbolFilter: '', columns: SCANNER_DEFAULT_COLUMNS, rowTint: true, maxRows: 500 }
     case 'chart':
       return { ...base(id, 'chart'), type: 'chart', symbol: null, timeframe: '5m', extended: false,
-        overlays: { vwap: true, ema9: true, ema21: true, volume: true, sma50: false, sma100: false, sma200: false, pdHL: true, pmHL: true } }
+        overlays: CHART_OVERLAYS }
     case 'toplist':
       return { ...base(id, 'toplist'), type: 'toplist', list: 'rvol', limit: 25, heat: true }
     case 'news':

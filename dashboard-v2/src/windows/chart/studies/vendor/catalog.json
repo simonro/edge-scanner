@@ -1,0 +1,1753 @@
+[
+ {
+  "id": "accumulation-distribution",
+  "name": "Accumulation/distribution",
+  "short": "Accum/dist",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#999915",
+  "params": [],
+  "about": "Keeps a running total of each bar's money flow volume: the close's position within the high-low range, scaled from -1 to +1, multiplied by volume. Bars with no range add zero. A rising Accumulation/Distribution line means closes are mostly near the highs on volume; a falling one means closes near the lows. It has no inputs."
+ },
+ {
+  "id": "adr-bars",
+  "name": "Advance-decline ratio (bars)",
+  "short": "ADR (bars)",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "about": "Counts up bars (close at or above open) and down bars over the last length bars, then divides up by down; if there are no down bars it shows the up count. Values above the Equality Line (level 1) mean more up bars than down bars, below 1 the reverse. length defaults to 9."
+ },
+ {
+  "id": "alma",
+  "name": "Arnaud Legoux moving average",
+  "short": "ALMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "lengthInput",
+    "def": 9
+   },
+   {
+    "id": "sigmaInput",
+    "def": 6
+   }
+  ],
+  "line": "plot0",
+  "about": "Plots a Gaussian-weighted moving average of the close over Length bars (default 9) on the price pane. Offset (default 0.85) sets where the weighting peaks in the window, and Sigma (default 6) sets how narrow that weighting is. The ALMA line tracks price with less lag than an equal-weight average."
+ },
+ {
+  "id": "aroon",
+  "name": "Aroon",
+  "short": "Aroon",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#FB8C00",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Measures how many bars ago the highest high and the lowest low occurred within the lookback, scaled to 0-100. Aroon Up near 100 means a recent high; Aroon Down near 100 means a recent low. Values near 0 mean the extreme is old. Input: length (14)."
+ },
+ {
+  "id": "aroon-oscillator",
+  "name": "Aroon oscillator",
+  "short": "Aroon osc",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#4CAF50",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Aroon Up minus Aroon Down over Length bars (default 14), based on how recently the highest high and lowest low occurred. It ranges from -100 to 100 in its own pane. Green above or at zero and red below show which extreme is more recent; dashed levels sit at 0, 90 and -90."
+ },
+ {
+  "id": "auto-fib-extension",
+  "name": "Auto fib extension",
+  "short": "Auto fib extension",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "depth",
+    "def": 10
+   }
+  ],
+  "about": "Finds swing pivots using Depth (default 10), then takes the latest A-B-C swing whose B-C retracement is 0.236 to 1 of A-B. It projects horizontal extension levels from C by ratios of the A-B move, with labels showing ratio and price. Reverse flips the direction; Show Prices and Show Levels (both on) control label content."
+ },
+ {
+  "id": "auto-fib-retracement",
+  "name": "Auto fib retracement",
+  "short": "Auto fib retracement",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "thresholdMultiplier",
+    "def": 3
+   },
+   {
+    "id": "depth",
+    "def": 10
+   }
+  ],
+  "about": "Builds a zigzag from pivots, with a swing threshold based on ATR scaled by Deviation (default 3) and pivot size set by Depth (default 10). Fibonacci retracement levels are drawn across the latest leg, with labels showing ratio and price and fills between levels. Reverse swaps the leg's start and end; Show Prices and Show Levels are on."
+ },
+ {
+  "id": "auto-key-levels",
+  "name": "Auto key levels",
+  "short": "Auto key levels",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "pivotLength",
+    "def": 20
+   },
+   {
+    "id": "maxLevels",
+    "def": 6
+   }
+  ],
+  "about": "Finds confirmed pivot highs and lows, where a bar's high or low is beyond that of the Pivot Length bars on each side, and keeps the most recent ones. Each is drawn as a dashed horizontal line extending right with its price: red for highs (resistance) and green for lows (support). Pivot Length defaults to 20 and Max Levels to 6."
+ },
+ {
+  "id": "auto-pitchfork",
+  "name": "Auto pitchfork",
+  "short": "Auto pitchfork",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "depth",
+    "def": 10
+   }
+  ],
+  "about": "Draws a pitchfork from the last three confirmed zigzag pivots, with pivot size set by Depth (default 10). The median line runs through the middle of the last two pivots; parallel lines at chosen levels (0.5 and 1 on by default) mark channel edges, filled between. Type picks Original, Schiff, Modified Schiff or Inside; default Original."
+ },
+ {
+  "id": "auto-trend-detector",
+  "name": "Auto trend detector",
+  "short": "ATD",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "pivotLength",
+    "def": 10
+   }
+  ],
+  "about": "Detects confirmed pivot highs and lows, a bar being a pivot when it is beyond the Pivot Length bars on each side. It draws a red line through the last two pivot highs and a green line through the last two pivot lows, both extended right, with triangles marking the pivots. Pivot Length defaults to 10."
+ },
+ {
+  "id": "adr",
+  "name": "Average daily range",
+  "short": "ADR",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "lengthInput",
+    "def": 14
+   }
+  ],
+  "about": "Averages each bar's high-minus-low range with a simple average over Length bars (default 14) and shows it as ADR in its own pane. A higher line means bars have recently been wider; a lower line means tighter ranges. It carries no direction."
+ },
+ {
+  "id": "adx",
+  "name": "Average directional index",
+  "short": "ADX",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#F23645",
+  "params": [
+   {
+    "id": "adxSmoothing",
+    "def": 14
+   },
+   {
+    "id": "diLength",
+    "def": 14
+   }
+  ],
+  "about": "Measures trend strength regardless of direction, from the gap between the positive and negative directional indicators relative to their sum, smoothed into ADX in its own pane. Higher values mean a stronger trend, lower values a weaker one. Inputs are DI Length 14 for the directional indicators and ADX Smoothing 14."
+ },
+ {
+  "id": "atr",
+  "name": "Average true range",
+  "short": "ATR",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#B71C1C",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Computes each bar's true range, which includes gaps from the prior close, and smooths it into ATR in its own pane. Higher values mean larger typical bar movement, lower values mean quieter trading; it does not show direction. Length defaults to 14 and Smoothing to RMA, with SMA, EMA and WMA as alternatives."
+ },
+ {
+  "id": "awesome-oscillator",
+  "name": "Awesome oscillator",
+  "short": "AO",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#009688",
+  "params": [],
+  "about": "Subtracts a 34-bar simple average of the bar midpoint (high plus low, halved) from a 5-bar one, drawn as columns around zero. Columns are green when the value rose from the prior bar and red when it fell or was unchanged. Alerts fire when the bar-to-bar change turns positive (AO color changed to green) or negative (AO color changed to red). It has no inputs."
+ },
+ {
+  "id": "bop",
+  "name": "Balance of power",
+  "short": "Balance of power",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#FF0000",
+  "params": [],
+  "about": "Calculates, for every bar, the close minus the open divided by the high minus the low, and plots it as BOP in its own pane. Positive values mean the bar closed above its open, negative values below it, and readings near 1 or -1 mean the body fills most of the bar's range. It has no inputs."
+ },
+ {
+  "id": "bbtrend",
+  "name": "BBTrend",
+  "short": "BBTrend",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#089981",
+  "params": [
+   {
+    "id": "shortLength",
+    "def": 20
+   },
+   {
+    "id": "longLength",
+    "def": 50
+   },
+   {
+    "id": "stdDev",
+    "def": 2
+   }
+  ],
+  "about": "Compares short and long Bollinger Bands on close: the gap between the lower bands minus the gap between the upper bands, divided by the short middle band, times 100. BBTrend columns above the Zero Line are green, below are red, with stronger shades when the value is moving away from zero. Inputs are Short BB Length (20), Long BB Length (50) and StdDev (2)."
+ },
+ {
+  "id": "bb",
+  "name": "Bollinger Bands",
+  "short": "BB",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   },
+   {
+    "id": "mult",
+    "def": 2
+   }
+  ],
+  "about": "Draws a moving average of the Source as the Basis, with Upper and Lower bands set StdDev times the rolling standard deviation of the source above and below it. Wider bands mean larger price dispersion; price near a band is far from the Basis in deviation terms. Defaults: Length 20, Basis MA Type SMA, StdDev 2."
+ },
+ {
+  "id": "bb-percent-b",
+  "name": "Bollinger Bands %b",
+  "short": "BB %b",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   },
+   {
+    "id": "mult",
+    "def": 2
+   }
+  ],
+  "about": "Shows where the source sits between the lower and upper Bollinger bands: 0 at the lower band, 1 at the upper band, 0.5 at the middle average. Readings above 1 mean price is above the upper band, below 0 means below the lower band. Inputs: Length (20), Source (close) and StdDev (2) for band distance."
+ },
+ {
+  "id": "bb-bandwidth",
+  "name": "Bollinger BandWidth",
+  "short": "BBW",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   },
+   {
+    "id": "mult",
+    "def": 2
+   }
+  ],
+  "about": "Measures the distance between the upper and lower Bollinger bands as a percentage of the middle average. Low readings mean narrow bands, high readings mean wide bands. Two extra lines mark the highest and lowest bandwidth over a lookback. Inputs: Length (20), Source (close), StdDev (2), Highest Expansion Length (125), Lowest Contraction Length (125)."
+ },
+ {
+  "id": "bull-bear-power",
+  "name": "Bull bear power",
+  "short": "BBP",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#089981",
+  "params": [
+   {
+    "id": "length",
+    "def": 13
+   }
+  ],
+  "about": "Takes an exponential average of the close, then sums how far the high and the low sit from it (high plus low minus twice the average). BBPower columns are green at or above the Zero Line and red below it. Length sets the average period and defaults to 13."
+ },
+ {
+  "id": "chaikin-mf",
+  "name": "Chaikin money flow",
+  "short": "CMF",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#43A047",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   }
+  ],
+  "about": "Weights each bar's volume by where the close sits within the high-low range, then divides the sum of that over the window by the sum of volume. CMF above the zero line means closes tended toward the highs, below means toward the lows. Input: length (20)."
+ },
+ {
+  "id": "chaikin-osc",
+  "name": "Chaikin oscillator",
+  "short": "Chaikin osc",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#EC407A",
+  "params": [
+   {
+    "id": "fast",
+    "def": 3
+   },
+   {
+    "id": "slow",
+    "def": 10
+   }
+  ],
+  "about": "Builds a running total of close-location-weighted volume (accumulation/distribution), then subtracts a slow exponential average of it from a fast one. Above the Zero level, recent money flow is stronger than its longer trend; below, weaker. Inputs: Fast Length (3) and Slow Length (10)."
+ },
+ {
+  "id": "chande-kroll-stop",
+  "name": "Chande Kroll stop",
+  "short": "Chande Kroll stop",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "atrLength",
+    "def": 10
+   },
+   {
+    "id": "atrCoeff",
+    "def": 1
+   },
+   {
+    "id": "stopLength",
+    "def": 9
+   }
+  ],
+  "about": "Takes the highest high and lowest low over the ATR length, offsets them by the ATR times a coefficient, then takes the extreme of those offsets over a further window. Stop Long is the lowest of the raised lows; Stop Short is the highest of the lowered highs, both drawn on the price chart. Inputs: ATR Length (p) 10, ATR Coefficient (x) 1, Stop Length (q) 9."
+ },
+ {
+  "id": "chande-mo",
+  "name": "Chande momentum oscillator",
+  "short": "ChandeMO",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "about": "Over the last window of bars, adds up the price rises and the price falls, then scales their difference by their total to a range of -100 to +100. Chande MO is above the Zero Line when rises dominate and below when falls do; it reads 0 if there was no movement. Inputs are length (9) and Source (close)."
+ },
+ {
+  "id": "chandelier",
+  "name": "Chandelier exit",
+  "short": "Chandelier",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 22
+   },
+   {
+    "id": "atrLength",
+    "def": 22
+   },
+   {
+    "id": "atrMult",
+    "def": 3
+   }
+  ],
+  "about": "Trails exit levels from price extremes by a multiple of ATR. Long exit is the highest high over Length minus ATR times ATR multiplier; Short exit is the lowest low over Length plus the same amount. Defaults are Length 22, ATR length 22 and ATR multiplier 3."
+ },
+ {
+  "id": "chop-zone",
+  "name": "Chop zone",
+  "short": "Chop zone",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#26C6DA",
+  "params": [],
+  "about": "Measures the slope of a 34-period EMA of the close, scaled by the 30-bar high-low range, and turns it into an angle. Chop Zone draws a constant-height column per bar, coloured by that angle: turquoise and greens for rising slopes, yellow for flat, oranges to dark red for falling ones. It has no inputs."
+ },
+ {
+  "id": "choppiness",
+  "name": "Choppiness index",
+  "short": "CHOP",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Compares the sum of one-bar true ranges over the last length bars with the highest high minus lowest low of that window, on a log scale from 0 to 100. High readings mean price is moving sideways; low readings mean it is moving in a trend. Levels sit at 61.8, 50 and 38.2. Inputs: length (14) and Offset (0), which shifts the line in bars."
+ },
+ {
+  "id": "cci",
+  "name": "Commodity channel index",
+  "short": "CCI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   }
+  ],
+  "about": "Measures how far Source (default hlc3) sits from its average over length bars (default 20), divided by 0.015 times the mean deviation, and plots it as CCI. Dashed levels mark 100 and -100 with a middle line at 0. Type (default SMA) adds CCI-based MA over Length 14, or optional Bollinger Bands using BB StdDev (default 2)."
+ },
+ {
+  "id": "connors-rsi",
+  "name": "Connors RSI",
+  "short": "CRSI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "lenrsi",
+    "def": 3
+   },
+   {
+    "id": "lenupdown",
+    "def": 2
+   },
+   {
+    "id": "lenroc",
+    "def": 100
+   }
+  ],
+  "about": "Averages three parts: a short RSI of the close, an RSI of the count of consecutive up or down closes, and the percent rank of the one-bar rate of change over a long window. The result runs 0 to 100 in CRSI, with lines at 70, 50 and 30 for high, middle and low readings. Inputs are RSI Length 3, UpDown Length 2 and ROC Length 100."
+ },
+ {
+  "id": "coppock-curve",
+  "name": "Coppock curve",
+  "short": "Coppock curve",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "wmaLength",
+    "def": 10
+   },
+   {
+    "id": "longRocLength",
+    "def": 14
+   },
+   {
+    "id": "shortRocLength",
+    "def": 11
+   }
+  ],
+  "about": "Adds a long and a short rate of change of the close, then smooths the sum with a weighted moving average. Readings above or below zero and the direction of the curve show momentum shifting. Inputs: WMA Length (10), Long RoC Length (14), Short RoC Length (11)."
+ },
+ {
+  "id": "dpo",
+  "name": "Detrended price oscillator",
+  "short": "DPO",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#43A047",
+  "params": [
+   {
+    "id": "length",
+    "def": 21
+   }
+  ],
+  "about": "Subtracts from the current close a simple moving average of the close taken from about half its length plus one bars earlier, which removes the trend and leaves cycles around the DPO Zero Line. Values above zero mean price is above that shifted average. Inputs are Length (21) and Centered (false), which shifts the line back to the left when turned on."
+ },
+ {
+  "id": "dmi",
+  "name": "Directional movement index",
+  "short": "DMI",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#F50057",
+  "params": [
+   {
+    "id": "adxSmoothing",
+    "def": 14
+   },
+   {
+    "id": "diLength",
+    "def": 14
+   }
+  ],
+  "about": "Measures directional movement against smoothed true range to give +DI for upward pressure and -DI for downward pressure, plus ADX, a smoothed measure of how far the two apart, showing trend strength. Higher ADX means a stronger trend; +DI above -DI favours upward movement. Inputs: ADX Smoothing (14) and DI Length (14)."
+ },
+ {
+  "id": "donchian",
+  "name": "Donchian channels",
+  "short": "DC",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#FF6D00",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   }
+  ],
+  "about": "Tracks the highest high (Upper) and lowest low (Lower) over the last length bars, with Basis as the midpoint of the two. Price near Upper or Lower shows it is at the edge of its recent range, and the shaded area between them is the channel. Defaults are length 20 and Offset 0, which shifts the lines in time."
+ },
+ {
+  "id": "dema",
+  "name": "Double exponential moving average",
+  "short": "DEMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#43A047",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "line": "plot0",
+  "about": "Applies an exponential average to Source twice and plots twice the first minus the second, which cuts the lag of a single exponential average. The DEMA line sits on the price pane and turns faster than a plain average of the same length. Inputs are length (default 9) and Source (default close)."
+ },
+ {
+  "id": "eom",
+  "name": "Ease of movement",
+  "short": "EOM",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#43A047",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   },
+   {
+    "id": "divisor",
+    "def": 10000
+   }
+  ],
+  "about": "Multiplies the change in the bar midpoint by the bar's high-low range divided by volume (scaled by Divisor), then averages it with a simple moving average. Positive EOM means price rises with little volume resistance, negative means it falls easily; the line is read around zero. Inputs: length (14) and Divisor (10000)."
+ },
+ {
+  "id": "elder-force",
+  "name": "Elder's force index",
+  "short": "EFI",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#F44336",
+  "params": [
+   {
+    "id": "length",
+    "def": 13
+   }
+  ],
+  "about": "Multiplies each bar's close-to-close change by its volume, then smooths it with an exponential average. Elder Force Index above the Zero level means volume-weighted buying pressure has been dominating, and below it selling pressure. length sets the smoothing period and defaults to 13."
+ },
+ {
+  "id": "envelope",
+  "name": "Envelope",
+  "short": "Env",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#FF6D00",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   },
+   {
+    "id": "percent",
+    "def": 10
+   }
+  ],
+  "about": "Draws a moving average of the source with an upper and lower line set a fixed percentage above and below it, with the area between them shaded. Price relative to Upper and Lower shows how far it has moved from the average. Inputs: Length (20), Percent (10), Source (close), Exponential (false, so a simple average)."
+ },
+ {
+  "id": "ema",
+  "name": "Exponential moving average",
+  "short": "EMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "line": "plot0",
+  "about": "Plots an exponential moving average of Source over Length bars (default 9) on the price pane, weighting recent bars more heavily. Type (default None) can add EMA-based MA, an average of the line over Length 14; the SMA + Bollinger Bands option also draws an Upper Bollinger Band and Lower Bollinger Band at BB StdDev (default 2)."
+ },
+ {
+  "id": "fisher-transform",
+  "name": "Fisher transform",
+  "short": "Fisher",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "about": "Places the midpoint of each bar within its recent high-low range, smooths it, and applies a Fisher transform to stretch turning points. Trigger is the Fisher value from one bar earlier, so crossings of the two lines show turns. Horizontal levels sit at 1.5, 0.75, 0, -0.75 and -1.5. Input: Length (9)."
+ },
+ {
+  "id": "hist-volatility",
+  "name": "Historical volatility",
+  "short": "HV",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Takes the standard deviation of the log change in close over the last length bars and annualizes it using 365 periods a year, scaled by 100. Bars longer than daily are treated as weekly, which changes the scaling. A higher HV means larger recent price swings. length defaults to 10."
+ },
+ {
+  "id": "hma",
+  "name": "Hull moving average",
+  "short": "HMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#00897B",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "line": "plot0",
+  "about": "Computes a Hull moving average: a weighted average of twice the half-length weighted average minus the full-length weighted average, smoothed over roughly the square root of the length. It gives a single line on the price pane that follows price with less lag; a turn in its direction shows a change in short-term slope. Inputs are Length (9) and Source (close)."
+ },
+ {
+  "id": "ichimoku",
+  "name": "Ichimoku cloud",
+  "short": "Ichimoku",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "conversionPeriods",
+    "def": 9
+   },
+   {
+    "id": "basePeriods",
+    "def": 26
+   },
+   {
+    "id": "laggingSpan2Periods",
+    "def": 52
+   }
+  ],
+  "about": "Plots midpoints of the highest high and lowest low over three windows: Conversion Line (9 bars) and Base Line (26 bars), plus Leading Span B (52 bars). Leading Span A is the average of the first two. Both spans are drawn ahead by Lagging Span minus 1 bars, and the Lagging Span is the close shifted back. The cloud is green when Leading Span A is above Leading Span B, red otherwise."
+ },
+ {
+  "id": "kama",
+  "name": "Kaufman's adaptive moving average",
+  "short": "KAMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "erLength",
+    "def": 10
+   },
+   {
+    "id": "fastLength",
+    "def": 2
+   },
+   {
+    "id": "slowLength",
+    "def": 30
+   }
+  ],
+  "line": "plot0",
+  "about": "An exponential moving average whose smoothing speed adapts to an efficiency ratio: net change over ER length bars divided by the sum of absolute bar-to-bar changes. In steady trends it reacts faster, in choppy moves it slows toward the Slow length. Defaults: Source close, ER length 10, Fast length 2, Slow length 30."
+ },
+ {
+  "id": "keltner",
+  "name": "Keltner channels",
+  "short": "KC",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   },
+   {
+    "id": "mult",
+    "def": 2
+   }
+  ],
+  "about": "Draws a channel around a moving average of the source: Basis, with Upper and Lower lines set a Multiplier (2) times a range measure above and below it. The Basis is exponential over length (20) by default, and the range is the average true range over ATR Length (10) by default. Price near or beyond the outer lines shows how far it has stretched relative to recent volatility."
+ },
+ {
+  "id": "klinger",
+  "name": "Klinger oscillator",
+  "short": "Klinger oscillator",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [],
+  "about": "Signs each bar's volume positive if the typical price did not fall from the prior bar, negative otherwise, then subtracts a 55-bar exponential average of it from a 34-bar one. Signal is a 13-bar exponential average of the Klinger Oscillator; crossings show shifts in volume flow. It has no inputs."
+ },
+ {
+  "id": "kst",
+  "name": "Know sure thing",
+  "short": "KST",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#009688",
+  "params": [
+   {
+    "id": "roclen1",
+    "def": 10
+   },
+   {
+    "id": "roclen2",
+    "def": 15
+   },
+   {
+    "id": "roclen3",
+    "def": 20
+   }
+  ],
+  "about": "Sums four rate-of-change series, each smoothed by a simple average, weighted 1, 2, 3 and 4. The Signal line is a simple average of KST; crossings between them and the Zero level show momentum shifts. ROC Length #1-#4 default 10, 15, 20, 30; SMA Length #1-#4 default 10, 10, 10, 15; Signal Line Length 9."
+ },
+ {
+  "id": "lsma",
+  "name": "Least squares moving average",
+  "short": "LSMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#FF6D00",
+  "params": [
+   {
+    "id": "length",
+    "def": 25
+   }
+  ],
+  "line": "plot0",
+  "about": "Fits a straight regression line through the last Length (25) values of the Source (close) and plots the line's value at the latest bar, moved back by Offset (0). It acts as a moving average that follows the fitted trend, so it reacts to slope more than a simple average does. A price crossing the LSMA line marks price moving to the other side of that fitted trend."
+ },
+ {
+  "id": "linreg-channel",
+  "name": "Linear regression channel",
+  "short": "Lin reg channel",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "length",
+    "def": 100
+   },
+   {
+    "id": "upperMult",
+    "def": 2
+   },
+   {
+    "id": "lowerMult",
+    "def": 2
+   }
+  ],
+  "about": "Fits a least-squares line to the Source over the last Length bars (default 100) and draws it with an upper and lower line at Upper Deviation and Lower Deviation standard deviations (both 2). The two zones are filled in different colours, and Show Pearson's R labels how closely price follows the line. It is redrawn on each new bar."
+ },
+ {
+  "id": "mass-index",
+  "name": "Mass index",
+  "short": "Mass index",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#E91E63",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Takes the high-low range, smooths it with a 9-bar exponential average and again with a second 9-bar one, then sums the ratio of the first to the second over length (10) bars. The Mass Index line in its own pane rises when ranges widen and falls when they narrow. It gives no value until a full window of ratios exists."
+ },
+ {
+  "id": "mc-ginley-dynamic",
+  "name": "McGinley dynamic",
+  "short": "McGinley dynamic",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "line": "plot0",
+  "about": "Draws an adaptive moving average that starts from an exponential average of the close, then each bar moves toward price by a step that depends on length (14) and on the price-to-line ratio raised to the fourth power. The line speeds up or slows down as price moves away from or close to it. Price above or below the McGinley Dynamic line shows which side of it price trades."
+ },
+ {
+  "id": "median",
+  "name": "Median",
+  "short": "Median",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#F23645",
+  "params": [
+   {
+    "id": "length",
+    "def": 3
+   },
+   {
+    "id": "atrLength",
+    "def": 14
+   },
+   {
+    "id": "atrMult",
+    "def": 2
+   }
+  ],
+  "about": "Takes the middle value of the source over the last Median Length bars, then draws Upper Band and Lower Band at that median plus and minus ATR Multiplier times the ATR. Median EMA smooths the median, and the area between the two is green when the median is above it, fuchsia otherwise. Defaults: Median Source hl2, Median Length 3, ATR Length 14, ATR Multiplier 2."
+ },
+ {
+  "id": "momentum",
+  "name": "Momentum",
+  "short": "Mom",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Computes the difference between the Source (close) and its value Length (10) bars earlier. The Mom line in its own pane is above zero when price is higher than that many bars ago and below zero when lower; larger distances from zero mean a bigger change over the window."
+ },
+ {
+  "id": "mfi",
+  "name": "Money flow index",
+  "short": "MFI",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#7E57C2",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Computes a volume-weighted momentum oscillator from typical price (high, low, close average): money flow on up bars is compared with money flow on down bars over Length bars and scaled from 0 to 100. MF above Overbought (level 80) or below Oversold (level 20) marks stretched readings, and Middle Band (level 50) is the midpoint. Length defaults to 14."
+ },
+ {
+  "id": "macd",
+  "name": "Moving average convergence divergence",
+  "short": "MACD",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "fastLength",
+    "def": 12
+   },
+   {
+    "id": "slowLength",
+    "def": 26
+   },
+   {
+    "id": "signalLength",
+    "def": 9
+   }
+  ],
+  "about": "Subtracts a slow moving average from a fast one to form MACD, smooths it into the Signal line, and plots their difference as the Histogram. The Histogram is teal above zero and red below, bright when it rises versus the prior bar and pale when it does not. Defaults: Fast length 12, Slow length 26, Signal length 9."
+ },
+ {
+  "id": "ma-cross",
+  "name": "Moving average crossover",
+  "short": "Moving average crossover",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#FF6D00",
+  "params": [
+   {
+    "id": "shortLength",
+    "def": 9
+   },
+   {
+    "id": "longLength",
+    "def": 21
+   }
+  ],
+  "about": "Draws a short and a long simple moving average of the close on the price pane. A Cross marker is placed on the Short MA value at each bar where the short average moves from at or below to above the long one, or from at or above to below it. Inputs are Short MA Length (9) and Long MA Length (21)."
+ },
+ {
+  "id": "ma-ribbon",
+  "name": "Moving average ribbon",
+  "short": "MA ribbon",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#F6C309",
+  "params": [
+   {
+    "id": "ma1Length",
+    "def": 20
+   },
+   {
+    "id": "ma2Length",
+    "def": 50
+   },
+   {
+    "id": "ma3Length",
+    "def": 100
+   }
+  ],
+  "about": "Draws up to four moving averages of a chosen source on the price chart, each with its own type (SMA, EMA, SMMA (RMA), WMA or VWMA) and length. Reading them side by side shows how fast and slow averages sit relative to price and to each other. Defaults are SMA of close at lengths 20, 50, 100 and 200, with MA #1 to MA #4 switchable."
+ },
+ {
+  "id": "multi-time-period-charts",
+  "name": "Multi-time period charts",
+  "short": "MTPC",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [],
+  "about": "Draws higher-timeframe bars as boxes over the chart, built from chart bars, with the current period growing on the last bar. Up periods (close at or above open) and down periods use different colours. Calculation sets the range: High/Low Range by default, Open/Close Range, OHLC or True Range. Auto-timeframe is on by default; otherwise Timeframe applies (1M)."
+ },
+ {
+  "id": "nvi",
+  "name": "Negative volume index",
+  "short": "NVI",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "signalLength",
+    "def": 255
+   }
+  ],
+  "about": "A cumulative index starting at 1000 that changes only on bars where volume falls from the prior bar, by that bar's percentage close change. Volume-rising bars leave it unchanged. NVI-based EMA smooths it, with EMA length defaulting to 255."
+ },
+ {
+  "id": "obv",
+  "name": "On-balance volume",
+  "short": "OBV",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [],
+  "about": "Builds a running total that adds volume on bars where the close rose and subtracts it where the close fell, plotted as OnBalanceVolume in its own pane. Type (None) can add a smoothing average of it, shown as OBV-based MA, over Length (14); the SMA + Bollinger Bands option adds Upper Bollinger Band and Lower Bollinger Band at BB StdDev (2) deviations."
+ },
+ {
+  "id": "parabolic-sar",
+  "name": "Parabolic SAR",
+  "short": "SAR",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "start",
+    "def": 0.02
+   },
+   {
+    "id": "increment",
+    "def": 0.02
+   },
+   {
+    "id": "maximum",
+    "def": 0.2
+   }
+  ],
+  "line": "plot0",
+  "about": "Trails price with a stop-and-reverse point drawn as crosses on the price pane. It sits below price in an uptrend and above it in a downtrend, moving toward the extreme price by an acceleration factor that grows as new extremes are made. When price crosses it, the trend flips and the factor resets. Inputs: start 0.02, increment 0.02, Max value 0.2."
+ },
+ {
+  "id": "volume-osc",
+  "name": "Percentage volume oscillator",
+  "short": "PVO",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "shortLength",
+    "def": 12
+   },
+   {
+    "id": "longLength",
+    "def": 26
+   },
+   {
+    "id": "signalLength",
+    "def": 9
+   }
+  ],
+  "about": "Takes a fast and a slow average of volume and expresses their difference as a percentage of the slow one (PVO). Signal line averages PVO, and Histogram is PVO minus it, drawn as columns that are teal above zero and red below, brighter when rising. Defaults: Fast length 12, Slow length 26, Signal length 9."
+ },
+ {
+  "id": "pivot-points-high-low",
+  "name": "Pivot points high low",
+  "short": "Pivots HL",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "leftLenH",
+    "def": 10
+   },
+   {
+    "id": "rightLenH",
+    "def": 10
+   },
+   {
+    "id": "leftLenL",
+    "def": 10
+   }
+  ],
+  "about": "Finds pivot highs and pivot lows: a bar whose high (or low) is the extreme of the bars on its left and right. It prints a label with the price above each pivot high and below each pivot low, and a pivot appears only after the right-side bars have closed. Pivot High and Pivot Low each take a left and right bar count, 10 and 10 by default."
+ },
+ {
+  "id": "pivot-points-standard",
+  "name": "Pivot points standard",
+  "short": "Pivots",
+  "category": "Channels & Bands",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [],
+  "about": "Draws horizontal support and resistance levels for each higher-timeframe period, computed from the previous period's high, low and close (and open for some types). Lines start at the period's first bar and are labelled P, R and S levels with optional prices. Main inputs: Type (Traditional), Pivots Timeframe (Auto), Number of Pivots Back (15) and Use Daily-based Values (on)."
+ },
+ {
+  "id": "pvi",
+  "name": "Positive volume index",
+  "short": "PVI",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "signalLength",
+    "def": 255
+   }
+  ],
+  "about": "A cumulative index starting at 1000 that changes only on bars where volume rises from the prior bar, by that bar's percentage close change. Volume-falling bars leave it unchanged. PVI-based EMA smooths it, with EMA length defaulting to 255."
+ },
+ {
+  "id": "pmo",
+  "name": "Price momentum oscillator",
+  "short": "PMO",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length1",
+    "def": 35
+   },
+   {
+    "id": "length2",
+    "def": 20
+   },
+   {
+    "id": "signalLength",
+    "def": 10
+   }
+  ],
+  "about": "Computes a twice-smoothed one-bar percentage rate of change of the source, scaled by 10, and a Signal line that is an exponential average of it. PMO is read against the Zero level and against Signal, which it can cross. Inputs: Source (close), Length 1 (35), Length 2 (20) and Signal length (10)."
+ },
+ {
+  "id": "price-oscillator",
+  "name": "Price oscillator",
+  "short": "PPO",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "shortLength",
+    "def": 12
+   },
+   {
+    "id": "longLength",
+    "def": 26
+   },
+   {
+    "id": "signalLength",
+    "def": 9
+   }
+  ],
+  "about": "Computes the gap between a fast and a slow moving average as a percentage of the slow one (PPO), with a signal line averaging it and a histogram of PPO minus Signal line. The histogram is teal above zero and red below, brighter when it rises. Inputs: Fast length (12), Slow length (26), Signal length (9), Source (close)."
+ },
+ {
+  "id": "pvt",
+  "name": "Price-volume trend",
+  "short": "PVT",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [],
+  "about": "Builds a running total in which each bar adds the percentage change of the close from the prior close, multiplied by that bar's volume. PVT rises when up-moves come with volume and falls on down-moves, so its direction shows whether volume is backing price changes. It has no inputs, and the first bar is empty."
+ },
+ {
+  "id": "rci",
+  "name": "Rank correlation index",
+  "short": "RCI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Computes a Spearman rank correlation between price and time over RCI Length bars (default 10), scaled from -100 to 100, with a smoothing line of RCI. Readings near 80 or -80 mark strong rising or falling consistency, and 0 is the middle. Source defaults to close; Type defaults to SMA with Length 14, and BB StdDev 2 applies only to SMA + Bollinger Bands."
+ },
+ {
+  "id": "roc",
+  "name": "Rate of change",
+  "short": "ROC",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "about": "Computes the percentage change of the Source over the last length bars, plotted in its own pane as ROC around a flat Zero Line. Readings above zero mean price is higher than length bars ago, and below zero mean it is lower. Defaults are length 9 and Source close."
+ },
+ {
+  "id": "rci-ribbon",
+  "name": "RCI ribbon",
+  "short": "RCI ribbon",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "shortLength",
+    "def": 10
+   },
+   {
+    "id": "middleLength",
+    "def": 30
+   },
+   {
+    "id": "longLength",
+    "def": 50
+   }
+  ],
+  "about": "Computes a rank correlation of the source against time over three window lengths, scaled from -100 to 100, and draws three lines. Values near the top or bottom mean prices have been rising or falling consistently across the window. Dashed levels sit at 0, 80 and -80. Inputs: Source (close), Short RCI Length 10, Middle RCI Length 30, Long RCI Length 50."
+ },
+ {
+  "id": "rsi",
+  "name": "Relative strength index",
+  "short": "RSI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#7E57C2",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Computes RSI of the Source over RSI Length (14) and plots it against levels at 30, 50 and 70, with a smoothing average of the RSI (Type SMA, Length 14) and optional Bollinger bands. With Calculate Divergence on, labels mark regular bullish or bearish divergences between RSI pivots and price pivots."
+ },
+ {
+  "id": "rvi",
+  "name": "Relative vigor index",
+  "short": "RVGI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#008000",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Compares the close-to-open move with the high-to-low range: both are smoothed with a short weighted average (weights 1, 2, 2, 1) and summed over Length bars, then divided to give RVGI. Signal is a weighted smoothing of RVGI, so crossings of the two lines show shifts in momentum. Length defaults to 10; Offset defaults to 0 and shifts the plots in bars."
+ },
+ {
+  "id": "rvol",
+  "name": "Relative volatility index",
+  "short": "Rel volatility idx",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#7E57C2",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Takes the standard deviation of the close over length (default 10), splits it into up-bar and down-bar parts, smooths each with a 14-period EMA, and plots up share of the total times 100 as RVI. Levels sit at 80, 50 and 20; RVI-based MA smooths it (Type SMA, Length 14). Offset (default 0) shifts the lines in bars."
+ },
+ {
+  "id": "relative-volume-at-time",
+  "name": "Relative volume at time",
+  "short": "Rel vol",
+  "category": "Volume",
+  "overlay": false,
+  "color": "#4CAF50",
+  "params": [
+   {
+    "id": "length",
+    "def": 10
+   }
+  ],
+  "about": "Compares volume accumulated so far in the current anchor period with the average of the past periods at the same time offset. Columns show the ratio, with a dashed line at 1 and green columns above 1, red otherwise. Inputs: Anchor Timeframe (1D), Length (10 periods), Calculation Mode (Cumulative or Regular), and Adjust Unconfirmed (on) to extrapolate the last bar."
+ },
+ {
+  "id": "rsi-divergence-indicator",
+  "name": "RSI divergence indicator",
+  "short": "RSI divergence",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "len",
+    "def": 14
+   }
+  ],
+  "about": "Plots RSI and compares its pivot lows and highs with price pivots to flag Regular Bullish, Hidden Bullish, Regular Bearish and Hidden Bearish divergences, with labels on the pivot. Levels sit at Oversold 30, Middle Line 50 and Overbought 70. Inputs: RSI Period (14), Pivot Lookback Right and Left (5 each), Max of Lookback Range (60), Min of Lookback Range (5)."
+ },
+ {
+  "id": "sma",
+  "name": "Simple moving average",
+  "short": "SMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "len",
+    "def": 9
+   }
+  ],
+  "line": "plot0",
+  "about": "Plots the simple average of Source over Length bars (default 9) as MA on the price pane. Type (default None) can add a second average of that line, SMA-based MA, over Length 14; choosing SMA + Bollinger Bands also draws an Upper Bollinger Band and Lower Bollinger Band at BB StdDev (default 2) deviations."
+ },
+ {
+  "id": "smi-ergodic",
+  "name": "SMI ergodic indicator",
+  "short": "SMII",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "longLength",
+    "def": 20
+   },
+   {
+    "id": "shortLength",
+    "def": 5
+   },
+   {
+    "id": "signalLength",
+    "def": 5
+   }
+  ],
+  "about": "Takes the bar-to-bar close change and its absolute value, smooths each twice with EMAs (Long Length, then Short Length), and divides the first by the second to get SMI, a ratio between -1 and 1. Signal is an EMA of SMI, and crossings between the lines or of zero show momentum shifts. Defaults: Long Length 20, Short Length 5, Signal Line Length 5."
+ },
+ {
+  "id": "smi-ergodic-osc",
+  "name": "SMI ergodic oscillator",
+  "short": "SMIO",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#FF5252",
+  "params": [
+   {
+    "id": "longLength",
+    "def": 20
+   },
+   {
+    "id": "shortLength",
+    "def": 5
+   },
+   {
+    "id": "signalLength",
+    "def": 5
+   }
+  ],
+  "about": "Plots SMI Ergodic Oscillator as a histogram of the SMI minus its signal line, where SMI is the double-smoothed close change divided by the double-smoothed absolute change. Bars above zero mean SMI is over its signal, below zero under it. Defaults: Long Length 20, Short Length 5, Signal Line Length 5."
+ },
+ {
+  "id": "smma",
+  "name": "Smoothed moving average",
+  "short": "Smoothed MA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#673AB7",
+  "params": [
+   {
+    "id": "length",
+    "def": 7
+   }
+  ],
+  "line": "plot0",
+  "about": "Computes Wilder-style smoothing of the chosen source: each value is the previous value times Length minus one, plus the new source value, all divided by Length. SMMA is drawn on the price chart as a slow-reacting trend line. Defaults are Length 7 and Source close."
+ },
+ {
+  "id": "stdev",
+  "name": "Standard Deviation",
+  "short": "StDev",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   }
+  ],
+  "about": "Computes the standard deviation of the close over a rolling window and plots it as StDev in its own pane. A higher value means closes have been spread more widely around their recent average, a lower value means tighter prices. The length input sets the window, default 20."
+ },
+ {
+  "id": "stoch",
+  "name": "Stochastic",
+  "short": "Stoch",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "periodK",
+    "def": 14
+   },
+   {
+    "id": "smoothK",
+    "def": 1
+   },
+   {
+    "id": "periodD",
+    "def": 3
+   }
+  ],
+  "about": "Locates the close within the high-low range of the last %K Length bars on a 0-100 scale, smooths it with a simple average for %K, then averages %K again for %D. High readings near the Upper Band (80) and low ones near the Lower Band (20) show where the close sits in the range; Middle Band is 50. Defaults: %K Length 14, %K Smoothing 1, %D Smoothing 3."
+ },
+ {
+  "id": "smi",
+  "name": "Stochastic momentum index",
+  "short": "Stoch MI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "lengthK",
+    "def": 10
+   },
+   {
+    "id": "lengthD",
+    "def": 3
+   },
+   {
+    "id": "lengthEMA",
+    "def": 3
+   }
+  ],
+  "about": "Measures where the close sits relative to the midpoint of the highest-high/lowest-low range over %K Length bars (default 10). Both the offset and the range are smoothed twice with an EMA of %D Length (3), then scaled to about -100 to 100. SMI-based EMA smooths SMI with EMA Length (3). Dashed levels sit at 40 and -40, with 0 as the middle line."
+ },
+ {
+  "id": "stoch-rsi",
+  "name": "Stochastic RSI",
+  "short": "Stoch RSI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "smoothK",
+    "def": 3
+   },
+   {
+    "id": "smoothD",
+    "def": 3
+   },
+   {
+    "id": "lengthRSI",
+    "def": 14
+   }
+  ],
+  "about": "Computes RSI of the source, then applies the stochastic formula to it, placing the RSI within its range over the lookback window. K is a moving average of that value and D is a moving average of K. Levels at 80, 50 and 20 mark the bands; K crossing D is the usual reading. Inputs: K 3, D 3, RSI Length 14, Stochastic Length 14, RSI Source close."
+ },
+ {
+  "id": "supertrend",
+  "name": "Supertrend",
+  "short": "Supertrend",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#089981",
+  "params": [
+   {
+    "id": "atrPeriod",
+    "def": 10
+   },
+   {
+    "id": "factor",
+    "def": 3
+   }
+  ],
+  "about": "Builds a trailing line from the Average True Range, set Factor times the ATR away from price, that flips side when price crosses it. Up Trend (green) shows while the direction is up and Down Trend (red) while it is down, each shaded toward the candle body middle. Defaults: ATR Length 10, Factor 3."
+ },
+ {
+  "id": "twap",
+  "name": "Time-weighted average price",
+  "short": "TWAP",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#dd7a28",
+  "params": [],
+  "line": "plot0",
+  "about": "Plots the running average of the chosen Source over the current anchor period, restarting at the start of each new period. The TWAP line therefore shows the equal-weighted average price so far in that period. Anchor Period defaults to 1D, Source to ohlc4, and Offset (default 0) shifts the line by bars."
+ },
+ {
+  "id": "trend-strength",
+  "name": "Trend strength index",
+  "short": "TSI",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#7E57C2",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Computes the Pearson correlation between closing prices and bar index over a rolling window, giving a value from -1 to 1. Above 0 suggests prices are rising across the window, below 0 falling; values near 1 or -1 mean a very straight trend. Dashed levels sit at 0, 1 and -1. Length is 14 by default."
+ },
+ {
+  "id": "tema",
+  "name": "Triple exponential moving average",
+  "short": "TEMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "line": "plot0",
+  "about": "Combines three chained exponential averages of the close as 3 times the first, minus 3 times the second, plus the third, which trims the lag of a plain exponential average. TEMA is drawn on the price pane and follows price more closely than a single average. The length input defaults to 9."
+ },
+ {
+  "id": "trix",
+  "name": "TRIX",
+  "short": "TRIX",
+  "category": "Momentum",
+  "overlay": false,
+  "color": "#F44336",
+  "params": [
+   {
+    "id": "length",
+    "def": 18
+   }
+  ],
+  "about": "Takes the natural log of close, smooths it with three successive exponential averages, then takes the one-bar change times 10000. TRIX above the Zero level means the triple-smoothed trend is rising; below, falling. Input: length (18)."
+ },
+ {
+  "id": "tsi",
+  "name": "True strength index",
+  "short": "TSI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "longLength",
+    "def": 25
+   },
+   {
+    "id": "shortLength",
+    "def": 13
+   },
+   {
+    "id": "signalLength",
+    "def": 13
+   }
+  ],
+  "about": "Smooths the bar-to-bar close change and its absolute value with two exponential averages each, then scales their ratio to 100 times. True Strength Index swings around the Zero level, positive when smoothed changes are mostly up. Signal is a moving average of it. Defaults: Long Length 25, Short Length 13, Signal Length 13."
+ },
+ {
+  "id": "ulcer-index",
+  "name": "Ulcer index",
+  "short": "Ulcer index",
+  "category": "Volatility",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Measures downside risk as the square root of the average squared percentage drop of the Source (default close) from its highest value in the last Length bars (default 14). Higher readings mean deeper or longer drawdowns; zero means no drop from the high. A dashed Zero level is drawn."
+ },
+ {
+  "id": "ultimate-osc",
+  "name": "Ultimate oscillator",
+  "short": "UO",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#F44336",
+  "params": [
+   {
+    "id": "length1",
+    "def": 7
+   },
+   {
+    "id": "length2",
+    "def": 14
+   },
+   {
+    "id": "length3",
+    "def": 28
+   }
+  ],
+  "about": "Computes buying pressure (close minus the lower of low and previous close) divided by true range, summed over three windows, then blends the three ratios with weights 4, 2 and 1 and scales to 0-100. The single Oscillator line shows where closes sit within the range: higher means closes nearer the top. Windows are set by Fast Length (7), Middle Length (14) and Slow Length (28)."
+ },
+ {
+  "id": "volatility-stop",
+  "name": "Volatility stop",
+  "short": "VStop",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#009688",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   },
+   {
+    "id": "factor",
+    "def": 2
+   }
+  ],
+  "line": "plot0",
+  "about": "A trailing stop based on average true range scaled by a factor, plotted on the price pane as crosses. It trails below price in an uptrend (teal) and above it in a downtrend (red), and flips side when the source crosses the stop. Main inputs are Length (20), Source (close) and Multiplier (2)."
+ },
+ {
+  "id": "vwap",
+  "name": "Volume-weighted average price",
+  "short": "VWAP",
+  "category": "Volume",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [],
+  "about": "Volume-weighted average price of the Source (default hlc3), restarting each Anchor Period (default Session), with optional bands at multiples of the standard deviation or of 1% of VWAP, chosen by Bands Calculation Mode. Only Bands Multiplier #1 (1) is shown by default; #2 (2) and #3 (3) are off."
+ },
+ {
+  "id": "vwma",
+  "name": "Volume-weighted moving average",
+  "short": "VWMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 20
+   }
+  ],
+  "line": "plot0",
+  "about": "Averages the Source over the last Length bars, weighting each bar by its volume so heavy-volume bars pull the line more. VWMA is drawn on the price pane; Offset shifts the line along the time axis. Defaults are Length 20, Source close and Offset 0."
+ },
+ {
+  "id": "vortex",
+  "name": "Vortex indicator",
+  "short": "VI",
+  "category": "Trend",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Sums two vortex movements over the window, current high versus previous low and current low versus previous high, and divides each by the summed true range. VI + above VI - points to upward pressure, the reverse to downward, and crossings between them mark shifts. Length is 14 by default."
+ },
+ {
+  "id": "wma",
+  "name": "Weighted moving average",
+  "short": "WMA",
+  "category": "Moving Averages",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "length",
+    "def": 9
+   }
+  ],
+  "line": "plot0",
+  "about": "Averages the Source over the last Length bars with linearly rising weights, so the newest bar counts most. WMA is drawn on the price pane and reacts faster than an equal-weight average of the same length. Defaults are Length 9, Source close and Offset 0, which shifts the line along the time axis."
+ },
+ {
+  "id": "williams-alligator",
+  "name": "Williams alligator",
+  "short": "Alligator",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "jawLength",
+    "def": 13
+   },
+   {
+    "id": "teethLength",
+    "def": 8
+   },
+   {
+    "id": "lipsLength",
+    "def": 5
+   }
+  ],
+  "about": "Draws three smoothed moving averages of the bar midpoint (high plus low over two) on the price chart, each shifted forward by its own offset. Jaw is the slowest, then Teeth, then Lips; their spacing and order show how tightly or loosely price is moving. Defaults: lengths 13, 8, 5 and offsets 8, 5, 3."
+ },
+ {
+  "id": "williams-fractals",
+  "name": "Williams fractal",
+  "short": "Fractal",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "n",
+    "def": 2
+   }
+  ],
+  "about": "Finds local turning points: a bar whose high is above the highs of Periods bars on each side gets an upward triangle above it, and a bar whose low is below the lows of Periods bars on each side gets a downward triangle below it. A fractal is confirmed only Periods bars later, and the left side tolerates up to four equal values. Periods defaults to 2."
+ },
+ {
+  "id": "williams-r",
+  "name": "Williams percent range",
+  "short": "Williams %R",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#7E57C2",
+  "params": [
+   {
+    "id": "length",
+    "def": 14
+   }
+  ],
+  "about": "Places the source within the highest high to lowest low range of the window, scaled from -100 to 0. Near 0 means it sits close to the window high, near -100 close to the low. Levels at -20, -50 and -80 are drawn as upper, middle and lower marks. Inputs: Length 14, Source close."
+ },
+ {
+  "id": "woodies-cci",
+  "name": "Woodies CCI",
+  "short": "Woodies CCI",
+  "category": "Oscillators",
+  "overlay": false,
+  "color": "#2962FF",
+  "params": [
+   {
+    "id": "turboLength",
+    "def": 6
+   },
+   {
+    "id": "cciLength",
+    "def": 14
+   }
+  ],
+  "about": "Two commodity channel index lines of the close: CCI Turbo with a short window and CCI 14 with a longer one, plus a histogram of CCI 14. The histogram is teal when the last five CCI 14 values are all above zero, red when all are below, otherwise it follows the sign of the current value. Inputs: CCI Turbo Length (6) and CCI 14 Length (14); lines at 0, 100 and -100."
+ },
+ {
+  "id": "zigzag",
+  "name": "Zigzag",
+  "short": "Zigzag",
+  "category": "Trend",
+  "overlay": true,
+  "color": "#2962ff",
+  "params": [
+   {
+    "id": "deviation",
+    "def": 5
+   },
+   {
+    "id": "depth",
+    "def": 10
+   }
+  ],
+  "about": "Connects alternating swing highs and lows into a line, adding a swing only when price reverses by at least the set percentage. Labels show each reversal's price, its change from the prior pivot, and cumulative volume; green labels mark highs, red lows. Inputs: Price deviation for reversals (%) (5), Pivot legs (10), Extend to last bar (on)."
+ }
+]

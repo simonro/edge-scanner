@@ -23,6 +23,7 @@ from fastapi import Request as _Request
 
 from scanner import local_guard
 from scanner.feed_hub import FeedHub, Subscription
+from scanner.session_calendar import RTH_OPEN_MIN, rth_close_min
 
 if TYPE_CHECKING:
     from scanner.data.alpaca import AlpacaFeed
@@ -226,13 +227,16 @@ def create_app(app_state: AppState) -> FastAPI:
     # ── REST: bars proxy ──────────────────────────────────────────────────────
 
     @app.get("/api/bars/{symbol}/{timeframe}")
-    async def get_bars(symbol: str, timeframe: str) -> JSONResponse:
+    async def get_bars(symbol: str, timeframe: str, align: str = "") -> JSONResponse:
         """Proxy Alpaca bars with a 60-second memory cache.
 
         timeframe: "5min" (today's intraday) or "1day" (historical daily)
+        align: "session" counts the hours of "1hour" from the 09:30 open. Without it they
+        are the clock's, and the 09:00 bar carries its two halves as "parts".
         """
         symbol = symbol.upper()
-        cache_key = (symbol, timeframe)
+        from_open = timeframe == "1hour" and align == "session"
+        cache_key = (symbol, "1hour from the open" if from_open else timeframe)
         now = time.monotonic()
 
         cached = app_state._bar_cache.get(cache_key)
@@ -243,9 +247,10 @@ def create_app(app_state: AppState) -> FastAPI:
             from datetime import date, timedelta
             # Intraday frames carry several days so a 200-period SMA exists on the
             # chart's own bars (1min: ~3 sessions, 5min: ~7, 15min: ~17).
-            # (feed timeframe, calendar days of history)
+            # (feed timeframe, calendar days of history). Hours are built here, from half
+            # hours: the open is in the middle of one.
             _RANGE_TF = {"1min": ("1Min", 5), "5min": ("5Min", 10), "15min": ("15Min", 25),
-                         "30min": ("30Min", 45), "1hour": ("1Hour", 90), "4hour": ("4Hour", 200)}
+                         "30min": ("30Min", 45), "1hour": ("30Min", 90), "4hour": ("4Hour", 200)}
             if timeframe in _RANGE_TF:
                 _tf, _days = _RANGE_TF[timeframe]
                 end   = date.today()
@@ -268,8 +273,15 @@ def create_app(app_state: AppState) -> FastAPI:
             else:
                 return JSONResponse({"error": f"unknown timeframe: {timeframe}"}, status_code=400)
 
-            bars = _df_to_bars(df)
-            app_state._bar_cache[cache_key] = (now, bars)
+            if timeframe == "1hour":
+                bars = _df_to_bars(_hours_from_open(df)) if from_open else _clock_hours(df)
+            else:
+                bars = _df_to_bars(df)
+            cache = app_state._bar_cache
+            if len(cache) >= 200:                  # drop what has expired, so it cannot grow all day
+                for k in [k for k, v in list(cache.items()) if now - v[0] >= _BAR_CACHE_TTL]:
+                    cache.pop(k, None)
+            cache[cache_key] = (now, bars)
             return JSONResponse({"bars": bars})
 
         except Exception as exc:
@@ -420,6 +432,39 @@ def _sanitize(obj: object) -> object:
     if isinstance(obj, list):
         return [_sanitize(v) for v in obj]
     return obj
+
+
+_OHLCV = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
+
+
+def _clock_hours(half: pd.DataFrame) -> list[dict]:
+    """Hourly bars on the clock from 30-minute ones, as _df_to_bars lists them.
+
+    The 09:00 bar is half premarket and half regular hours. It carries the half hours it
+    is made of as "parts", so that VWAP and the premarket high and low can tell them apart.
+    """
+    if half is None or half.empty:
+        return []
+    parts: dict[str, list[dict]] = {}
+    for b in _df_to_bars(half[half.index.tz_convert("America/New_York").hour == RTH_OPEN_MIN // 60]):
+        parts.setdefault(b["t"][:13], []).append(b)          # "2026-12-30T09"
+    bars = _df_to_bars(half.groupby(half.index.floor("h")).agg(_OHLCV))
+    return [{**b, "parts": parts[b["t"][:13]]} if b["t"][:13] in parts else b for b in bars]
+
+
+def _hours_from_open(half: pd.DataFrame) -> pd.DataFrame:
+    """Hourly bars from 30-minute ones, with regular hours counted from 09:30.
+
+    On the clock the 09:00 bar is half premarket, so a chart without extended hours
+    leaves it out, and the first half hour of trading with it. Premarket and after
+    hours stay on the clock: their 09:00 bar ends at the open.
+    """
+    if half is None or half.empty:
+        return half
+    et = half.index.tz_convert("America/New_York")
+    into = [(m - RTH_OPEN_MIN if RTH_OPEN_MIN <= m < rth_close_min(d) else m) % 60
+            for d, m in zip(et.date, et.hour * 60 + et.minute)]
+    return half.groupby(half.index - pd.to_timedelta(into, unit="min")).agg(_OHLCV)
 
 
 def _df_to_bars(df: pd.DataFrame) -> list[dict]:

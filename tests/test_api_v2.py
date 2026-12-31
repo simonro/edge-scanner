@@ -66,7 +66,7 @@ def client(tmp_path: Path):
     from fastapi import FastAPI
     from scanner.api_v2 import mount_v2_static, register_v2_routes
     app = FastAPI()
-    register_v2_routes(app, app_state, layouts_dir=tmp_path / "layouts", watchlists_path=tmp_path / "wl.json",
+    register_v2_routes(app, app_state, layouts_dir=tmp_path / "layouts", drawings_dir=tmp_path / "drawings", watchlists_path=tmp_path / "wl.json",
                        fundamentals_path=tmp_path / "fund.json", news_client=fake_news,
                        universe_csv=tmp_path / "nope.csv", sector_csv=tmp_path / "nope2.csv")
     mount_v2_static(app)
@@ -319,6 +319,70 @@ def test_v2_layouts_crud_and_validation(client: TestClient):
     assert client.put("/api/v2/layouts/s1", json={**screen, "version": 2}).status_code == 400
     assert client.delete("/api/v2/layouts/s1").json()["ok"] is True
     assert client.get("/api/v2/layouts").json()["screens"] == []
+
+
+def _line(did: str, price: float = 10.0) -> dict:
+    return {"id": did, "kind": "horizontal-line", "points": [{"time": 1, "price": price}], "style": {"color": "#fff"}}
+
+
+def test_v2_drawings_are_changes_per_symbol(client: TestClient):
+    url = "/api/v2/drawings/nvda"
+    assert client.get(url).json() == {"drawings": []}
+    assert client.post(url, json={"upsert": [_line("a"), _line("b")]}).json()["drawings"] == [_line("a"), _line("b")]
+    # A second tab that never saw "b" changes "a": "b" stays, and the order too.
+    assert client.post(url, json={"upsert": [_line("a", 12.0)]}).json()["drawings"] == [_line("a", 12.0), _line("b")]
+    assert client.get("/api/v2/drawings/NVDA").json()["drawings"] == [_line("a", 12.0), _line("b")]
+    assert client.get("/api/v2/drawings/AMD").json() == {"drawings": []}
+    assert client.post(url, json={"remove": ["a", "never-there"]}).json()["drawings"] == [_line("b")]
+
+
+def test_v2_drawings_refuse_bad_input_and_write_nothing(client: TestClient, tmp_path: Path):
+    url = "/api/v2/drawings/AMD"
+    for bad in ({"upsert": [_line("ok"), {"id": "x"}]}, {"upsert": [{**_line("x"), "id": "../x"}]}, {"upsert": {}}, {"remove": "a"},
+                {"upsert": [{**_line("x"), "text": "y" * 200_001}]}, {"upsert": [_line(f"d{i}") for i in range(501)]}):
+        assert client.post(url, json=bad).status_code == 400, bad
+    for sym in ("..", "A%5CB", "A:B", "%20", "X" * 17):
+        assert client.post(f"/api/v2/drawings/{sym}", json={"upsert": [_line("x")]}).status_code in (400, 404, 405), sym
+    assert not (tmp_path / "drawings").exists()
+
+
+def test_drawing_store_files(tmp_path: Path):
+    from scanner.json_store import DrawingStore
+    st = DrawingStore(tmp_path / "d")
+    st.apply("con", [_line("a")], [])                                  # CON is a reserved file name on Windows
+    assert st.load("CON") == [_line("a")] and st.load("BRK.B") == []
+    st.apply("CON", [], ["a"])
+    assert list((tmp_path / "d").iterdir()) == []                      # nothing left once the last one is deleted
+    (tmp_path / "d" / "_AMD.json").write_text("{broken", encoding="utf-8")
+    assert st.apply("AMD", [_line("n")], []) == [_line("n")]
+    assert (tmp_path / "d" / "_AMD.damaged").read_text(encoding="utf-8") == "{broken"
+
+
+def test_drawing_store_indexes_and_numbers_json_cannot_hold(tmp_path: Path):
+    from scanner.json_store import DrawingStore
+    st = DrawingStore(tmp_path / "d")
+    for sym in ("$SPX", "^VIX"):
+        assert st.apply(sym, [_line("a")], []) == [_line("a")] == st.load(sym)
+    for sym in ("$", "$$SPX", "/ES", "..", "$../x"):
+        with pytest.raises(ValueError):
+            st.apply(sym, [_line("a")], [])
+    with pytest.raises(ValueError):                                    # NaN in the file would break every later answer
+        st.apply("AMD", [_line("a", float("nan"))], [])
+    assert st.load("AMD") == []
+
+
+def test_drawing_store_locked_file_is_an_error_not_an_empty_list(tmp_path: Path, monkeypatch):
+    from scanner.json_store import DrawingStore
+    st = DrawingStore(tmp_path / "d")
+    st.apply("AMD", [_line("a")], [])
+
+    def locked(self, *a, **k):
+        raise PermissionError("in use")
+    with monkeypatch.context() as m:
+        m.setattr(Path, "read_text", locked)
+        with pytest.raises(OSError):
+            st.apply("AMD", [_line("b")], [])
+    assert st.load("AMD") == [_line("a")]
 
 
 def test_v2_watchlists_crud(client: TestClient):
