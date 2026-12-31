@@ -34,6 +34,7 @@ from typing import Any, Optional
 
 from scanner.alert_sink import AlertSink
 from scanner.alert_store import AlertStore
+from scanner.hodlod_tally import HodLodTally
 
 log = logging.getLogger(__name__)
 
@@ -218,6 +219,14 @@ class FeedHub:
         self.published = 0
         self.dropped_clients = 0           # disconnected for being too slow
         self._closing: set = set()         # close handshakes in flight (kept referenced)
+        # Display-only HOD/LOD tally for the dashboard tape; seeded from today's archive
+        # so a mid-day restart keeps the count. Failure here must never stop the feed.
+        self.tally = HodLodTally()
+        try:
+            from datetime import date as _date
+            self.tally.seed_from_file(Path(store_dir) / f"{_date.today().isoformat()}.jsonl")
+        except Exception as exc:
+            log.warning("feed: HOD/LOD tally seed failed: %s", exc)
         if load_persisted:
             for a in self.store.load_recent():
                 self.recent.append(a)
@@ -236,6 +245,7 @@ class FeedHub:
             a["seq"] = self.published          # monotonic per process; clients dedupe on it
             self.recent.append(a)
         self.store.save(a)
+        self.tally.add(a)
         self._queue.put(a)
         return a
 

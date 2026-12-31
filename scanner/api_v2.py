@@ -420,6 +420,20 @@ def register_v2_routes(app: FastAPI, app_state, **state_kw) -> V2State:
             "data": data_status(app_state),
         }))
 
+    @app.get("/api/v2/tally")
+    async def v2_tally() -> JSONResponse:
+        """Running HOD/LOD alert tally (scanner/hodlod_tally.py): the day since 09:30 ET
+        and a rolling 30 minutes, plus the rolling-window net every 5 minutes for the
+        sparkline. Counts the 5-minute breakout setups (cs_5min_hod / cs_lod_lows). Display only. Follows the replay cursor like /api/v2/clock."""
+        now = datetime.now(_ET)
+        rp = getattr(app_state, "replay", None)
+        if isinstance(rp, dict) and rp.get("cursor") is not None:
+            try:
+                now = pd.Timestamp(rp.get("cursor")).tz_convert(_ET).to_pydatetime()
+            except Exception:
+                pass
+        return JSONResponse(clean(app_state.hub.tally.snapshot(now)))
+
     @app.get("/api/v2/toplists")
     async def v2_toplists() -> JSONResponse:
         """Every list with its universe filter and default row count.

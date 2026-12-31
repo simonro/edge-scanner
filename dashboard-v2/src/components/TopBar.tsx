@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useScreens, SCREEN_TEMPLATES, type ScreenTemplate } from '../stores/screensStore'
 import { useSettings } from '../stores/settingsStore'
 import { useFeeds, visibleSources, SOURCE_LABEL, SOURCE_SHORT } from '../stores/feedsStore'
 import { useCapabilities } from '../stores/capabilitiesStore'
-import type { ClockInfo, WindowType } from '../types'
+import type { ClockInfo, TallyCounts, TallyPayload, WindowType } from '../types'
 import { STYLES, THEMES } from '../lib/theme'
 import { nowET } from '../lib/time'
 import { audioReady, unlockAudio, playTone } from '../lib/audio'
@@ -26,6 +26,68 @@ function FeedDots() {
       {visibleSources(hasSystem).map(f => (
         <span key={f} className="faint mono" style={{ fontSize: 10.5 }} title={`${SOURCE_LABEL[f]}: ${counts[f]} today`}>{SOURCE_SHORT[f]} {counts[f]}</span>
       ))}
+    </div>
+  )
+}
+
+/** 5-minute HOD vs LOD alert balance, two thin rows: the day since 09:30 and a true
+ *  rolling 30 minutes (5MIN HOD vs 5MIN LOD setups). net = (HOD-LOD)/(HOD+LOD)*100, so +100 is all highs, -100 all lows.
+ *  Appears at 09:35, stays live to the bell, then holds the final values dimmed.
+ *  Counts come from the scanner (/api/v2/tally), not the browser's alert list,
+ *  which is capped and would undercount a busy day. Display only. */
+const tone = (net: number | null) => net == null ? '' : net >= 20 ? 'up' : net <= -20 ? 'down' : ''
+const fmtN = (n: number) => n >= 10000 ? `${(n / 1000).toFixed(1)}k` : n.toLocaleString()
+const fmtNet = (net: number | null) => net == null ? '–' : `${net > 0 ? '+' : net < 0 ? '−' : ''}${Math.abs(Math.round(net))}`
+
+function TapeRow({ label, c, title, extra }: { label: string; c: TallyCounts; title: string; extra?: ReactNode }) {
+  const net = c.net
+  const w = net == null ? 0 : Math.min(100, Math.abs(net)) / 2          // half-track = 50%
+  return (
+    <div className={`tape-row ${tone(net)}`} title={title}>
+      <span className="tape-lbl">{label}</span>
+      <span className="tape-n"><span className="up-text">▲</span>{fmtN(c.hod)}</span>
+      <span className="tape-n"><span className="down-text">▼</span>{fmtN(c.lod)}</span>
+      <span className="tape-bar">
+        {net != null && <i style={net >= 0 ? { left: '50%', width: `${w}%` } : { left: `${50 - w}%`, width: `${w}%` }} />}
+      </span>
+      <b className="tape-net mono">{fmtNet(net)}</b>
+      {extra}
+    </div>
+  )
+}
+
+function TapeSpark({ series, cls }: { series: TallyPayload['series']; cls: string }) {
+  const pts = series.filter(p => p.net != null)
+  if (pts.length < 2) return <span className="tape-spark" />
+  const W = 54, H = 14
+  const x = (i: number) => (i / (series.length - 1)) * W
+  const y = (n: number) => H / 2 - (n / 100) * (H / 2 - 1)
+  const d = series.map((p, i) => p.net == null ? null : `${x(i).toFixed(1)},${y(p.net).toFixed(1)}`).filter(Boolean).join(' ')
+  return (
+    <svg className={`tape-spark ${cls}`} width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <line x1="0" y1={H / 2} x2={W} y2={H / 2} className="zero" />
+      <polyline points={d} fill="none" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function HodLodTape() {
+  const { data } = usePoll(api.tally, 5000)
+  if (!data || data.phase === 'pre' || !data.window) return null      // !data.window: older scanner build still running
+  const s = data.series
+  // Is the window getting better or worse? Compare now with ~15 minutes ago.
+  const now = s.length ? s[s.length - 1].net : null
+  const ago = s.length > 3 ? s[s.length - 4].net : null
+  const dn = now != null && ago != null ? now - ago : 0
+  const arrow = Math.abs(dn) < 10 ? '' : dn > 0 ? '↗' : '↘'
+  const closed = data.phase === 'closed'
+  return (
+    <div className={`tape${closed ? ' final' : ''}`}>
+      <TapeRow label="DAY" c={data.day}
+        title={`5MIN HOD vs 5MIN LOD alerts since 09:30 ET${closed ? ' (final)' : ''}. Net = (HOD-LOD)/(HOD+LOD): +100 all highs, -100 all lows.`} />
+      <TapeRow label={`${data.window_min}m`} c={data.window}
+        title={`Rolling last ${data.window_min} minutes of 5MIN HOD vs 5MIN LOD alerts${closed ? ' (to the close)' : ''}, updated continuously. The line is the rolling-window net every 5 minutes since the open; the arrow shows the change over the last 15 minutes.`}
+        extra={<><TapeSpark series={s} cls={tone(data.window.net)} /><span className={`tape-arrow ${dn > 0 ? 'up' : 'down'}`}>{arrow}</span></>} />
     </div>
   )
 }
@@ -253,6 +315,7 @@ export function TopBar() {
         </span>
       )}
       <span className="flex-spacer" />
+      <HodLodTape />
       <FeedDots />
       <DataChip info={clockInfo} />
       <UpdateBadge />
