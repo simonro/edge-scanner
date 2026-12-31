@@ -211,6 +211,19 @@ def _build_catalog() -> list[TriggerDef]:
                    "Price breaks under the latest swing low the chart formed (lowest low of the last N completed candles).",
                    "short", _ALL_TF, params=(ParamDef("lookback", "Swing lookback", 5, 2, 50, 1, "candles"),),
                    default_options=("5",)))
+    add(TriggerDef("pivot_30m", "30-min pivot (lower lows -> reclaim)", "Highs & lows",
+                   "The bar-based 30-min pivot: N candles whose LOWS stair-step strictly down "
+                   "(the flush, color-agnostic); the lowest candle is the pivot, and the trigger "
+                   "fires long when price takes out that pivot candle's HIGH. Voids if price trades "
+                   "below the pivot low first; a lower stair-step moves the pivot down.",
+                   "long", _tf_options(5, 15, 30, 60),
+                   params=(ParamDef("lls", "Lower-low candles", 3, 2, 10, 1, "candles",
+                                    "How many candles must stair-step to lower lows to form the "
+                                    "flush (3 = two down-steps). The lowest one is the pivot."),
+                           ParamDef("min_flush_pct", "Min flush depth", 1.0, 0, 20, 0.1, "%",
+                                    "Highest high of the flush candles down to the pivot low, as "
+                                    "% of price. Filters drift that is not a real pullback.")),
+                   default_options=("30",)))
     add(TriggerDef("near_last_high", "Near last high", "Highs & lows",
                    "Price is within one 20-candle ATR of the latest swing high without having broken it. Fires once per approach.",
                    "long", _ALL_TF, params=(ParamDef("lookback", "Swing lookback", 5, 2, 50, 1, "candles"),),
@@ -1032,6 +1045,76 @@ def _t_brh(c: EvalCtx, opt: str, p: dict) -> Optional[Fire]:
 @_impl("break_recent_low")
 def _t_brl(c: EvalCtx, opt: str, p: dict) -> Optional[Fire]:
     return _break_recent(c, int(opt), int(p["lookback"]), "low")
+
+
+_PIVOT_NO_ENTRY_AFTER_MIN = 15 * 60 + 30  # no pivot entries in the final half hour
+
+
+@_impl("pivot_30m")
+def _t_pivot_30m(c: EvalCtx, opt: str, p: dict) -> Optional[Fire]:
+    """Bar-based 30-min pivot: lower lows, then a reclaim (candle color is ignored).
+
+      flush   `lls` candles whose LOWS stair-step strictly down
+              (lls=3 -> low[-3] > low[-2] > low[-1]); the lowest candle is the pivot
+      arm     latch the pivot candle's HIGH (entry) and LOW (stop/void)
+      extend  a new, lower stair-step moves the pivot DOWN (re-arm)
+      entry   price trades STRICTLY above the pivot high (intrabar), once per day
+      void    price trades below the pivot low before the breakout
+
+    State lives in series.mem, which clears each session, so a latch never
+    crosses days; a late-session cutoff blocks continuation entries near the close.
+    """
+    tf = int(opt)
+    lls = int(p.get("lls", 3))
+    if tf not in TIMEFRAMES or lls < 2:
+        return None
+    s = c.series
+    hk = c._mem_key(f"pv:{tf}:{lls}:hi")
+    lk = c._mem_key(f"pv:{tf}:{lls}:lo")
+    mem = s.mem
+
+    # On a completed tf-candle, (re)detect the stair-step-lower-lows bottom.
+    if s.completed[tf]:
+        cs = s.last_completed(tf, lls)
+        min_flush = float(p.get("min_flush_pct", 1.0))
+        # every flush candle must be from TODAY's regular session: a pattern that
+        # spans yesterday's close is not an intraday flush, and the opening print
+        # "reclaiming" it is a gap, not a pivot.
+        today = (len(cs) == lls and all(
+            x["key"][0] == s.session_date and 570 <= int(x.get("et_min", 0)) < 960 for x in cs))
+        if today and all(cs[i]["low"] < cs[i - 1]["low"] for i in range(1, lls)) and \
+                (max(float(x["high"]) for x in cs) - float(cs[-1]["low"])) \
+                / max(float(x["high"]) for x in cs) * 100.0 >= min_flush:
+            bottom = cs[-1]
+            bl = float(bottom["low"])
+            # arm, or move the pivot DOWN when the flush extends to a lower bottom
+            if mem.get(hk) is None or bl <= float(mem.get(lk, bl)):
+                mem[hk] = float(bottom["high"])
+                mem[lk] = bl
+
+    hi = mem.get(hk)
+    if hi is None:
+        return None
+    lo = float(mem.get(lk, hi))
+    # intrabar void: price trades below the pivot low before breaking out
+    if float(c.bar["low"]) < lo:
+        mem[hk] = None
+        mem[lk] = None
+        return None
+    # intrabar entry: strict break of the pivot candle high, once per day
+    if float(c.bar["high"]) > hi:
+        if c.et_min >= _PIVOT_NO_ENTRY_AFTER_MIN:
+            mem[hk] = None
+            return None
+        if c.once(f"pv:{tf}:{lls}:fire"):
+            mem[hk] = None
+            # Remember how to undo this fire: if the setup's gates reject the
+            # alert, the scanner calls CustomEvaluator.rearm_pivot() and the pivot
+            # stays live until a gate-passing break or a void below the pivot low.
+            mem["pv_last_fire"] = {"fkey": c._mem_key(f"pv:{tf}:{lls}:fire"),
+                                   "hk": hk, "lk": lk, "hi": hi, "lo": lo}
+            return Fire("long", hi, f"{TF_LABEL[tf]} pivot: {lls} lower lows, reclaim {hi:.2f}")
+    return None
 
 
 def _near_last(c: EvalCtx, tf: int, lookback: int, side: str) -> Optional[Fire]:
