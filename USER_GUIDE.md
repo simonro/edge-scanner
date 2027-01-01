@@ -229,63 +229,13 @@ while dragging to turn off snapping.
 | Window | What it shows |
 |---|---|
 | **Scanner** | The live alert stream. Each window has its own filters: setups, direction, minimum score and symbols. Column picker, row tint, and a sound or text-to-speech per window. **Hold** freezes the list while you read it; new alerts are still collected and sound, the button counts them (Resume +3), and Resume shows them |
-| **Chart** | Candles from 1 minute to weekly, with extended hours, 110 indicators and a set of drawing tools. See [Indicators and drawing](#indicators-and-drawing) |
+| **Chart** | Intraday and daily candles with extended hours, VWAP, EMAs, daily SMAs, prior-day and premarket levels |
 | **Rankings** | Ranked lists: RVOL leaders, gainers and losers (from the close or the open), 5-minute movers, premarket gainers, losers and volume, and a new high / low of day stream |
 | **News** | Market-wide news, or news for the linked symbol |
 | **Stock Info** | Live per-symbol state plus fundamentals |
 | **Watchlist** | Editable symbol lists with live columns |
 | **Clock** | Eastern time, session phase, market regime, SPY and feed health |
 | **Setup check** | For one symbol, what every setup did over the last few minutes and which condition passed or failed. Use it to answer "why did (or didn't) this alert fire?" |
-
-### Indicators and drawing
-
-A new chart shows candles only. What goes on it is up to you.
-
-**Extended hours.** **EXT** adds the premarket and after-hours bars on 1m to 1H. The chart tints the
-background behind them, orange before 09:30 and blue after the close (13:00 on a half day). With **EXT**
-off, the 1H bars count from the open: 09:30, 10:30 and so on, with a half-hour bar at 15:30. With it on
-they follow the clock, so the 09:00 bar is half premarket and its tint ends in the middle of it. Session
-VWAP counts only its second half, and the premarket high and low only its first.
-
-On a half day only the charts stop at 13:00. Setups, their VWAP and the clock still count the day to 16:00.
-
-**Indicators.** The chart's **Indicators** button opens a menu with a sub-menu for each kind, and a
-search box over all of them. **Presets** holds the scanner's own nine (session VWAP, EMA 9 and 21,
-volume, SMA 50, 100 and 200, prior day levels, premarket levels): tick one to put it on the chart, click
-it again to take it off. The other 101 are the standard studies (RSI, MACD, Bollinger Bands, Supertrend,
-Ichimoku, pivot points and so on): each click adds one, so a chart can have three averages. The menu
-stays open while you pick; Esc or a click elsewhere closes it.
-
-- Every indicator you pick gets a button in the chart's toolbar. Click it to turn the indicator off
-  and on. The small wheel next to it opens its settings; so does a right-click, or a click on its name
-  on the chart. The nine presets have no settings.
-- An indicator with a scale of its own (RSI, MACD) gets a pane below the candles. Drag the border
-  between two panes to resize them; the chart remembers it.
-- **On this chart**, at the bottom of the menu, lists what the chart has, with settings and a button to
-  remove each. **Start new charts on this screen with these**, in that list, saves the current picks
-  for the next charts you add to that screen. Charts you already have keep theirs.
-
-The studies calculate from the bars on the chart. If a study needs data the scanner has not got, the
-chart says so next to its name. Indicators here are for looking at: they never fire alerts, setups do.
-
-**Drawing.** The **Draw** button opens a row of tools: lines, channel, rectangle, Fibonacci
-retracement, long and short position (distance to target and stop, and the ratio), a price and time
-ruler, anchored VWAP, volume profile, arrow, brush and text. **More** has the rest.
-
-- Pick a tool, then click or drag on the candles. Esc cancels. Click a drawing to select it: change its
-  color, thickness or line, drag it, or press Delete.
-- An anchored VWAP or volume profile starts with the first candle at or after the time you placed it. To
-  anchor one at the open, place it at 09:30 on 30m or below, or on 1H with **EXT** off: it then starts at
-  the open on 1H with **EXT** on too. Placed on that chart's 09:00 candle, it starts at 09:00. On 4H and 1D
-  one from 09:30 starts with the next candle.
-- The magnet snaps to a candle's open, high, low or close. The pencil keeps the tool on after each
-  drawing. The eye hides everything you drew on that chart.
-- Ctrl+Z undoes and Ctrl+Y redoes, on the chart you clicked last.
-- A line keeps its place in trading days, so one drawn on the daily chart sits at the same price on 5m (a half day shifts it a hair).
-  To see it there, use **Ray** or **Extended line** (under More): a plain trend line ends at its second
-  point.
-- Drawings belong to the symbol: they show on every chart and timeframe of it. They are saved on the
-  server, in `data/drawings/`, one file per symbol.
 
 ### Linking windows
 
@@ -513,7 +463,6 @@ Everything the scanner writes lives under `data/` (gitignored).
 | `data/setups/` | Custom setups and setup assignments |
 | `data/universe/profiles/` | Universe filters |
 | `data/layouts/` | Dashboard screens |
-| `data/drawings/` | What you draw on charts, one file per symbol |
 | `data/watchlists.json` | Watchlists |
 
 Alert files older than 5 days are deleted at startup (change with `--keep-days`). Copy them elsewhere if

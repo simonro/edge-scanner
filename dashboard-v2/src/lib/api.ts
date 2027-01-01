@@ -3,27 +3,20 @@ import type {
   SettingsPayload, SettingsStats, SnapshotPayload, StockInfo, ToplistPayload, UniverseMetaPayload, Watchlist,
   MembersResult, ProfilesPayload, UniverseProfile, ToplistsPayload, SetupCheckPayload,
 } from '../types'
-import type { Drawing } from 'lightweight-charts-drawing'
-
-/** An answer from the server that is not a success; `status` tells a refusal from an outage. */
-export class ApiError extends Error {
-  status: number
-  constructor(message: string, status: number) { super(message); this.status = status }
-}
 
 async function json<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init)
   if (!res.ok) {
     // A 404 on /api/v2 means the running scanner predates V2: it has to be restarted
     // to pick up scanner/api_v2.py. Say so instead of a bare "Not Found".
-    if (res.status === 404 && url.startsWith('/api/v2/')) throw new ApiError('scanner needs a restart for V2 endpoints', 404)
+    if (res.status === 404 && url.startsWith('/api/v2/')) throw new Error('scanner needs a restart for V2 endpoints')
     let msg = `HTTP ${res.status}`
     try {
       const b = await res.json()
       if (b?.error) msg = String(b.error)
       else if (b?.detail) msg = String(b.detail)
     } catch { /* ignore */ }
-    throw new ApiError(msg, res.status)
+    throw new Error(msg)
   }
   return res.json() as Promise<T>
 }
@@ -37,8 +30,6 @@ function del<T>(url: string): Promise<T> {
 function post<T>(url: string, body: unknown): Promise<T> {
   return json<T>(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 }
-
-export interface DrawingChange { upsert: Drawing[]; remove: string[] }
 
 export const api = {
   // existing scanner endpoints (:7777)
@@ -64,12 +55,6 @@ export const api = {
     return json<NewsPayload>(`/api/v2/news?${q}`)
   },
   universeMeta: () => json<UniverseMetaPayload>('/api/v2/universe/meta'),
-  drawings: {
-    list: (symbol: string) => json<{ drawings: Drawing[] }>(`/api/v2/drawings/${encodeURIComponent(symbol)}`).then(d => d.drawings),
-    change: (symbol: string, c: DrawingChange, keepalive = false) =>
-      json<{ drawings: Drawing[] }>(`/api/v2/drawings/${encodeURIComponent(symbol)}`,
-        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c), keepalive }).then(d => d.drawings),
-  },
   layouts: {
     list: () => json<{ screens: Screen[] }>('/api/v2/layouts').then(d => d.screens ?? []),
     save: (s: Screen) => put<{ ok: boolean }>(`/api/v2/layouts/${encodeURIComponent(s.id)}`, s),

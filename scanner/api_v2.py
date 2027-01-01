@@ -32,7 +32,7 @@ from scanner.custom_setups import CustomEvaluator, CustomSetupStore, SetupError,
 from scanner.events import EventBuffer
 from scanner.recent_activity import build_setup_check
 from scanner.fundamentals import FundamentalsCache, get_cache as get_fundamentals_cache
-from scanner.json_store import DrawingStore, LayoutStore, WatchlistStore, sanitize_id
+from scanner.json_store import LayoutStore, WatchlistStore, sanitize_id
 from scanner.conditions import catalog_json as conditions_catalog_json
 from scanner.news import NewsClient
 from scanner.profiles import (
@@ -269,7 +269,6 @@ class V2State:
         app_state,
         *,
         layouts_dir: Optional[Path] = None,
-        drawings_dir: Optional[Path] = None,
         watchlists_path: Optional[Path] = None,
         fundamentals_path: Optional[Path] = None,
         news_client: Optional[NewsClient] = None,
@@ -279,7 +278,6 @@ class V2State:
     ) -> None:
         self.app_state = app_state
         self.layouts = LayoutStore(layouts_dir) if layouts_dir else LayoutStore()
-        self.drawings = DrawingStore(drawings_dir) if drawings_dir else DrawingStore()
         self.watchlists = WatchlistStore(watchlists_path) if watchlists_path else WatchlistStore()
         self.fundamentals: FundamentalsCache = (
             get_fundamentals_cache(fundamentals_path) if fundamentals_path else get_fundamentals_cache()
@@ -626,27 +624,6 @@ def register_v2_routes(app: FastAPI, app_state, **state_kw) -> V2State:
     async def v2_layout_delete(screen_id: str) -> JSONResponse:
         return JSONResponse({"ok": v2.layouts.delete(screen_id)})
 
-    # ── chart drawings, per symbol ───────────────────────────────────────────
-
-    @app.get("/api/v2/drawings/{symbol}")
-    async def v2_drawings(symbol: str) -> JSONResponse:
-        try:
-            return JSONResponse({"drawings": v2.drawings.load(symbol)})
-        except ValueError as exc:
-            return JSONResponse({"error": str(exc)}, status_code=400)
-        except OSError as exc:
-            return JSONResponse({"error": str(exc)}, status_code=500)
-
-    @app.post("/api/v2/drawings/{symbol}")
-    async def v2_drawings_change(symbol: str, change: dict = Body(...)) -> JSONResponse:
-        """{"upsert": [drawing, ...], "remove": [id, ...]} -> the symbol's whole list."""
-        try:
-            drawings = v2.drawings.apply(symbol, change.get("upsert", []), change.get("remove", []))
-        except ValueError as exc:
-            return JSONResponse({"error": str(exc)}, status_code=400)
-        except OSError as exc:
-            return JSONResponse({"error": str(exc)}, status_code=500)
-        return JSONResponse({"drawings": drawings})
 
     # ── setups (system names + custom setups + trigger catalog) ─────────────
 

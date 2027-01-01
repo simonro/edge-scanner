@@ -1,5 +1,5 @@
 import type { Bar } from '../types'
-import { etDate, isExtended, isPremarket } from './time'
+import { isPremarket } from './time'
 
 export interface Pt { time: number; value: number }
 type TS = (t: string) => number
@@ -42,27 +42,10 @@ export function smaLatest(bars: Bar[], period: number): number | null {
   return s / period
 }
 
-/** A bar, or its halves when the open is in the middle of it. */
-const pieces = (b: Bar): Bar[] => b.parts ?? [b]
-
-/** VWAP of regular hours, restarting every day. A bar's point is the VWAP at its end, so the
- *  09:00 bar of an hourly chart has one as soon as the market is open. */
-export function calcSessionVWAP(bars: Bar[], ts: TS): Pt[] {
-  let tpv = 0, vol = 0, day = ''
-  return bars.flatMap(b => {
-    const regular = pieces(b).filter(p => !isExtended(p.t))
-    if (!regular.length) return []
-    const d = etDate(b.t)
-    if (d !== day) { day = d; tpv = 0; vol = 0 }
-    for (const p of regular) { tpv += ((p.h + p.l + p.c) / 3) * p.v; vol += p.v }
-    return [{ time: ts(b.t), value: vol > 0 ? tpv / vol : b.c }]
-  })
-}
-
 /** Premarket high/low from today's intraday bars (04:00-09:29 ET). */
 export function pmHighLow(bars: Bar[]): { high: number; low: number } | null {
   let hi = -Infinity, lo = Infinity
-  for (const b of bars.flatMap(pieces)) if (isPremarket(b.t)) { if (b.h > hi) hi = b.h; if (b.l < lo) lo = b.l }
+  for (const b of bars) if (isPremarket(b.t)) { if (b.h > hi) hi = b.h; if (b.l < lo) lo = b.l }
   return isFinite(hi) && isFinite(lo) ? { high: hi, low: lo } : null
 }
 

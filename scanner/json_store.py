@@ -1,4 +1,4 @@
-"""Atomic JSON persistence for Dashboard V2 (layouts, watchlists, chart drawings).
+"""Atomic JSON persistence for Dashboard V2 (layouts + watchlists).
 
 Pattern follows scanner/feedback_store.py: small files, whole-file rewrite on
 every save, tolerant reads. Writes go to a temp file then `os.replace` so a
@@ -19,7 +19,6 @@ from typing import Any, Optional
 log = logging.getLogger(__name__)
 
 _ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
-_SYMBOL_RE = re.compile(r"^[$^]?[A-Z0-9][A-Z0-9.-]{0,15}\Z")   # $SPX and ^VIX are indexes
 
 
 def sanitize_id(raw: object) -> Optional[str]:
@@ -151,79 +150,6 @@ class WatchlistStore:
                 return False
             self._store.write({"watchlists": remaining})
         return True
-
-
-class DrawingStore:
-    """Chart drawings, one file per symbol: data/drawings/<SYMBOL>.json -> {"drawings": [...]}.
-
-    A chart sends what it changed (drawings to add or replace, ids to remove), never
-    its whole list, so two browser tabs on the same symbol cannot wipe each other's work.
-    """
-
-    MAX_PER_SYMBOL = 500
-    MAX_BYTES = 200_000          # one drawing; a long brush stroke is about 50 KB
-
-    def __init__(self, dir: Path = Path("data/drawings")) -> None:
-        self._dir = Path(dir)
-        self._lock = threading.Lock()
-
-    def _path(self, symbol: object) -> Path:
-        sym = symbol.strip().upper() if isinstance(symbol, str) else ""
-        if not _SYMBOL_RE.match(sym):
-            raise ValueError("bad symbol")
-        # The leading "_" keeps tickers such as CON or PRN off Windows' reserved file names.
-        return self._dir / f"_{sym}.json"
-
-    @staticmethod
-    def _load(path: Path) -> list[dict]:
-        """OSError (a locked file, say) is passed on: an empty answer would look like "no drawings"."""
-        try:
-            doc = json.loads(path.read_text(encoding="utf-8"))
-        except FileNotFoundError:
-            return []
-        except ValueError:
-            doc = None
-        lst = doc.get("drawings") if isinstance(doc, dict) else None
-        if isinstance(lst, list):
-            return [d for d in lst if isinstance(d, dict) and sanitize_id(d.get("id"))]
-        # Damaged: the next save would overwrite it, so keep it beside the new one.
-        os.replace(path, path.with_suffix(".damaged"))
-        log.warning("DrawingStore: %s is damaged, kept as .damaged", path.name)
-        return []
-
-    def load(self, symbol: object) -> list[dict]:
-        path = self._path(symbol)
-        with self._lock:
-            return self._load(path)
-
-    def apply(self, symbol: object, upsert: object, remove: object) -> list[dict]:
-        """Add or replace `upsert` by id, drop `remove`, and return the symbol's list.
-        Raises ValueError on input that is not a drawing; nothing is written then."""
-        path = self._path(symbol)
-        if not isinstance(upsert, list) or not isinstance(remove, list):
-            raise ValueError("upsert and remove must be lists")
-        changed: dict[str, dict] = {}
-        for d in upsert:
-            did = sanitize_id(d.get("id")) if isinstance(d, dict) else None
-            if did is None or not isinstance(d.get("kind"), str) or not isinstance(d.get("points"), list):
-                raise ValueError("a drawing needs an id, a kind and points")
-            # allow_nan: NaN is not JSON, and one in the file would break every later answer.
-            if len(json.dumps(d, allow_nan=False)) > self.MAX_BYTES:
-                raise ValueError("this drawing is too large to save")
-            changed[did] = d
-        gone = {r for r in remove if isinstance(r, str)} - changed.keys()
-        with self._lock:
-            before = self._load(path)
-            after = [changed.pop(d["id"], d) for d in before if d["id"] not in gone]
-            after += changed.values()
-            if len(after) > max(self.MAX_PER_SYMBOL, len(before)):
-                raise ValueError(f"{self.MAX_PER_SYMBOL} drawings on one symbol is the limit")
-            if after != before:
-                if after:
-                    _write_json_atomic(path, {"drawings": after})
-                else:
-                    path.unlink(missing_ok=True)
-        return after
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
