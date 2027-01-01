@@ -7,11 +7,11 @@ export interface WindowSize { w: number; h: number; minW: number; minH: number; 
 
 export const WINDOW_TITLES: Record<WindowType, string> = {
   scanner: 'Scanner', chart: 'Chart', toplist: 'Rankings', news: 'News',
-  stockinfo: 'Stock Info', watchlist: 'Watchlist', clock: 'Clock', setupcheck: 'Setup check',
+  stockinfo: 'Stock Info', watchlist: 'Watchlist', clock: 'Clock', setupcheck: 'Setup check', gex: 'GEX',
 }
 
 export const WINDOW_ICONS: Record<WindowType, string> = {
-  scanner: '◎', chart: '⌇', toplist: '≡', news: '¶', stockinfo: 'ℹ', watchlist: '☆', clock: '◷', setupcheck: '✓',
+  scanner: '◎', chart: '⌇', toplist: '≡', news: '¶', stockinfo: 'ℹ', watchlist: '☆', clock: '◷', setupcheck: '✓', gex: 'γ',
 }
 
 // Pixels. `w: 0` means "full workspace width" (the clock strip).
@@ -24,6 +24,7 @@ export const WINDOW_SIZES: Record<WindowType, WindowSize> = {
   watchlist: { w: 460, h: 340, minW: 300, minH: 150 },
   clock: { w: 0, h: 60, minW: 400, minH: 40 },
   setupcheck: { w: 560, h: 420, minW: 360, minH: 180 },
+  gex: { w: 420, h: 720, minW: 280, minH: 260 },
 }
 
 export const SCANNER_DEFAULT_COLUMNS: string[] = ['time', 'symbol', 'dir', 'setup', 'price', 'rvol', 'gap']
@@ -86,14 +87,16 @@ export function windowDefaults(type: WindowType, id: string): WindowConfig {
       return { ...base(id, 'clock'), type: 'clock', showSpy: true }
     case 'setupcheck':
       return { ...base(id, 'setupcheck'), type: 'setupcheck', symbol: null, minutes: 5 }
+    case 'gex':
+      return { ...base(id, 'gex'), type: 'gex', symbol: null, watchlistId: null }
   }
 }
 
 /** Windows that follow a link group / publish symbols. */
 export const USES_LINK: Record<WindowType, boolean> = {
-  scanner: true, chart: true, toplist: true, news: true, stockinfo: true, watchlist: true, clock: false, setupcheck: true,
+  scanner: true, chart: true, toplist: true, news: true, stockinfo: true, watchlist: true, clock: false, setupcheck: true, gex: true,
 }
 /** Windows that can make noise. */
 export const USES_SOUND: Record<WindowType, boolean> = {
-  scanner: true, chart: false, toplist: true, news: false, stockinfo: false, watchlist: false, clock: false, setupcheck: false,
+  scanner: true, chart: false, toplist: true, news: false, stockinfo: false, watchlist: false, clock: false, setupcheck: false, gex: false,
 }

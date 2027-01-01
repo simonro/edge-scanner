@@ -59,6 +59,7 @@ from scanner.fundamentals import start_background_prefetch  # Dashboard V2 Stock
 from scanner import plugins
 from scanner.alert_sink import AlertSink
 from scanner.universe import load_universe
+from scanner.gex import GexService
 
 log = logging.getLogger(__name__)
 
@@ -580,6 +581,16 @@ def main() -> None:
     # profile does not, so it inflated RVOL. A symbol with no bars today has
     # nothing to alert on anyway.)
 
+    # ── 5c-2. GEX levels, fetched only while a GEX window is open (scanner/gex.py)
+    from scanner.api_v2 import price_of as _state_price
+
+    def _gex_price(sym: str):
+        st = scanner._states.get(sym)
+        return _state_price(st) if st is not None else None
+
+    gex = GexService(getattr(feed, "get_option_chain", None), _gex_price)
+    app_state.gex = gex
+
     # ── 5d. Start dashboard API ───────────────────────────────────────────────
     import threading
     import uvicorn
@@ -691,6 +702,7 @@ def main() -> None:
         _hodlod_hook(bar)
 
     scanner._on_bar = _on_bar_diag
+    gex.start()
 
     try:
         scanner.connect()

@@ -12,6 +12,10 @@
   --r-lg: 12px;
   --head-h: 40px;
   --wf-head-h: 28px;
+  /* gamma exposure: positive, negative, and the price where it flips */
+  --gex-pos: #26c6da;
+  --gex-neg: #e58af0;
+  --gex-flip: #ffd54f;
 }
 
 [data-theme="navy"] {
@@ -63,6 +67,9 @@
 }
 
 [data-theme="daylight"] {
+  --gex-pos: #0b7d8c;
+  --gex-neg: #a62bb8;
+  --gex-flip: #9a6b00;
   color-scheme: light;
   --bg:        oklch(0.965 0.003 255);
   --bg-2:      oklch(0.945 0.004 255);
@@ -634,6 +641,9 @@ textarea.input { resize: vertical; line-height: 1.4; }
   --up-soft: #0f3a22; --down-soft: #471c1c; --accent: #8fb7ff;
 }
 [data-theme="paper"] {
+  --gex-pos: #0b7d8c;
+  --gex-neg: #a62bb8;
+  --gex-flip: #9a6b00;
   color-scheme: light;
   --bg: #f6f7f9; --bg-2: #eef0f3; --panel: #ffffff; --panel-2: #f6f7f9; --row-hover: #f0f3f7; --row-sel: #e3ebfb;
   --border: #dfe3e9; --border-soft: #ebeef2; --text: #14181f; --text-dim: #4d5766; --text-faint: #667181;
@@ -731,3 +741,39 @@ html[data-style="ledger"] .badge.custom .badge-t { color: var(--text); }
 html[data-style="ledger"] .setup-cell { display: flex; flex-direction: column; justify-content: center; line-height: 1.25; }
 html[data-style="ledger"] .setup-sub { display: block; color: var(--text-dim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; padding-left: 15px; }
 html[data-style="ledger"] .tbl-row.row-new > div:first-child { color: var(--accent); font-weight: 600; }
+
+/* ============================================================ GEX window */
+.gex { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.gex-main { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 9px 12px 8px; display: flex; flex-direction: column; gap: 9px; }
+.gex-head { font-size: 20px; font-weight: 700; line-height: 1.15; }
+.gex-sub { font-size: 12px; color: var(--text-dim); }
+.gex-pos { color: var(--gex-pos); }
+.gex-neg { color: var(--gex-neg); }
+.gex-flip { color: var(--gex-flip); }
+.gex-ladder { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; flex: none; }
+.gex-ladder > div { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 9px; }
+.gex-ladder > div + div { border-top: 1px solid var(--border-soft); }
+.gex-ladder .now { background: var(--row-sel); font-weight: 600; }
+.gex-ladder i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.gex-ladder .d { width: 54px; text-align: right; color: var(--text-dim); font-size: 11px; }
+.gex-bars-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-bottom: 3px; }
+.gex-bar { display: flex; align-items: center; gap: 8px; height: 19px; font-size: 11px; border-radius: 3px; }
+.gex-bar.now { background: var(--row-sel); }
+.gex-bar .k { width: 50px; text-align: right; color: var(--text-dim); }
+.gex-bar.now .k { color: var(--text); font-weight: 600; }
+.gex-bar .t { flex: 1; position: relative; height: 11px; border-radius: 2px; background: var(--panel-2); }
+.gex-bar .t i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.gex-bar .v { width: 44px; text-align: right; }
+.gex-alert { border-top: 1px solid var(--border-soft); padding-top: 8px; font-size: 12px; color: var(--text-dim); }
+.gex-alert b { color: var(--text); }
+.gex-watch { flex: none; max-height: 46%; overflow-y: auto; border-top: 1px solid var(--border); background: var(--bg); padding: 7px 10px 9px; }
+.gex-watch-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 11px; white-space: nowrap; }
+.gex-watch-head b { font-size: 12px; }
+.gex-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 4px; }
+.gex-tile { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 23px; padding: 0 6px; cursor: pointer;
+  border: 1px solid var(--border); border-left-width: 3px; border-radius: var(--r-sm); background: var(--panel); font-size: 11px; color: var(--text-dim); }
+.gex-tile b { color: var(--text); }
+.gex-tile:hover { background: var(--row-hover); }
+.gex-tile.sel { background: var(--row-sel); }
+.gex-tile.pos { border-left-color: var(--gex-pos); }
+.gex-tile.neg { border-left-color: var(--gex-neg); }

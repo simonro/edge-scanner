@@ -1,7 +1,7 @@
 import type {
   Bar, CheckResult, ClockInfo, CustomSetup, SetupsPayload, EventsPayload, Fundamentals, NewsPayload, PremarketPayload, Screen,
   SettingsPayload, SettingsStats, SnapshotPayload, StockInfo, ToplistPayload, UniverseMetaPayload, Watchlist,
-  MembersResult, ProfilesPayload, UniverseProfile, ToplistsPayload, SetupCheckPayload,
+  MembersResult, ProfilesPayload, UniverseProfile, ToplistsPayload, SetupCheckPayload, GexDetail, GexManyPayload,
 } from '../types'
 
 async function json<T>(url: string, init?: RequestInit): Promise<T> {
@@ -55,6 +55,8 @@ export const api = {
     return json<NewsPayload>(`/api/v2/news?${q}`)
   },
   universeMeta: () => json<UniverseMetaPayload>('/api/v2/universe/meta'),
+  gex: (symbol: string) => json<GexDetail>(`/api/v2/gex/${encodeURIComponent(symbol)}`),
+  gexMany: (symbols: string[]) => json<GexManyPayload>(`/api/v2/gex?symbols=${encodeURIComponent(symbols.join(','))}`),
   layouts: {
     list: () => json<{ screens: Screen[] }>('/api/v2/layouts').then(d => d.screens ?? []),
     save: (s: Screen) => put<{ ok: boolean }>(`/api/v2/layouts/${encodeURIComponent(s.id)}`, s),

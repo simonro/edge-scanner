@@ -9,6 +9,7 @@ import { StockInfoWindow } from './stockinfo/StockInfoWindow'
 import { WatchlistWindow, WatchlistSettings } from './watchlist/WatchlistWindow'
 import { ClockWindow, ClockSettings } from './clock/ClockWindow'
 import { SetupCheckWindow } from './setupcheck/SetupCheckWindow'
+import { GexWindow, GexSettings } from './gex/GexWindow'
 import { SOURCE_SHORT } from '../stores/feedsStore'
 
 export interface Subtitle { text: string; strong?: boolean }
@@ -61,6 +62,11 @@ export const WINDOW_REGISTRY: Record<WindowType, WindowDef> = {
   },
   setupcheck: {
     component: SetupCheckWindow as unknown as WindowDef['component'],
+    subtitle: symSub,
+  },
+  gex: {
+    component: GexWindow as unknown as WindowDef['component'],
+    settings: GexSettings as unknown as WindowDef['settings'],
     subtitle: symSub,
   },
 }
